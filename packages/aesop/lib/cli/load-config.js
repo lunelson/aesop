@@ -13,7 +13,7 @@ const loadConfig = async (configFolder) => {
   const configPath = path.join(configFolder, "config.mjs");
   if (!fs.existsSync(configPath)) {
     debug(`No custom config found at ${configPath}.`);
-    return /** @type {import("../shared/types").Config} */ (merge(defaultConfig));
+    return merge(defaultConfig);
   }
   /** @type {import('../shared/types').UserConfig} */
   let config;
@@ -29,7 +29,7 @@ const loadConfig = async (configFolder) => {
       config.addons.width.options
     );
   }
-  return /** @type {import("../shared/types").Config} */ (mergedConfig);
+  return mergedConfig;
 };
 
 export default loadConfig;

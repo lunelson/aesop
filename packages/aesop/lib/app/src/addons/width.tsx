@@ -3,10 +3,14 @@ import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 import { stories } from "virtual:generated-list";
 
-import { AddonProps, ActionType } from "../../../shared/types";
+import { type AddonProps, type KnownMeta, ActionType } from "../../../shared/types";
 import config from "../get-config";
 import { Width } from "../icons";
 import { Modal } from "../ui";
+
+/** A story's `meta.width` in pixels: a number, or the name of a width option. */
+export const resolveMetaWidth = (width: KnownMeta["width"]): number =>
+  typeof width === "number" ? width : (width && config.addons.width.options[width]) || 0;
 
 export const getQuery = (locationSearch: string) => {
   const urlVal = queryString.parse(locationSearch).width;
@@ -25,14 +29,8 @@ export const Button = ({ globalState, dispatch }: AddonProps) => {
   useHotkeys(config.hotkeys.width, () => setOpen((prev) => !prev), {
     enabled: globalState.hotkeys && config.addons.width.enabled,
   });
-  const storyData = stories[globalState.story];
-  let metaWidth = storyData && storyData.meta ? storyData.meta.meta.width : 0;
+  const metaWidth = resolveMetaWidth(stories[globalState.story]?.meta?.meta?.width);
   let options = config.addons.width.options;
-  Object.keys(options).forEach((key) => {
-    if (key === metaWidth) {
-      metaWidth = options[key];
-    }
-  });
 
   if (metaWidth && !Object.values(options).includes(metaWidth)) {
     options = {

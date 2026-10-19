@@ -1,9 +1,11 @@
-import { propertyKey, staticValue, unwrapTS } from "../static-value.js";
+import { propertyKey, staticObject, staticValue, unwrapTS } from "../static-value.js";
+
+/** @typedef {import('../../../shared/types').StoryMeta} StoryMeta */
 
 /**
  * @param {import("vite").ESTree.Program} program
  * @param {string} name
- * @returns {any}
+ * @returns {import("vite").ESTree.Expression | null | undefined}
  */
 const findTopLevelInit = (program, name) => {
   for (const node of program.body) {
@@ -42,7 +44,7 @@ const getDefaultExport = (result, { program }) => {
         if (typeof title !== "string") throw new Error("Default title must be a string literal.");
         result.exportDefaultProps.title = title;
       } else if (key === "meta") {
-        result.exportDefaultProps.meta = staticValue(prop.value);
+        result.exportDefaultProps.meta = /** @type {StoryMeta} */ (staticObject(prop.value));
       }
     }
   } catch (e) {

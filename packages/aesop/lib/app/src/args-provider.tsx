@@ -1,33 +1,24 @@
 import * as React from "react";
 
-import { ActionType, ControlType, ControlState } from "../../shared/types";
+import {
+  ActionType,
+  ARG_CONTROL_TYPES,
+  ControlType,
+  type Args,
+  type ArgTypes,
+  type ControlState,
+} from "../../shared/types";
 import { getQuery } from "./addons/control";
 import { useAesopContext } from "./context";
-
-const ALLOWED_ARGTYPES = [
-  "select",
-  "multi-select",
-  "radio",
-  "inline-radio",
-  "background",
-  "check",
-  "inline-check",
-  "range",
-  "color",
-  "date",
-  "number",
-  "text",
-  "boolean",
-];
 
 const ArgsProvider = ({
   component,
   args,
   argTypes,
 }: {
-  component: any;
-  args: any;
-  argTypes: any;
+  component: React.FC<any>;
+  args: Args;
+  argTypes: ArgTypes;
 }) => {
   const { globalState, dispatch } = useAesopContext();
   const actionLogger = (name: string) => (event: Event) => {
@@ -86,12 +77,12 @@ const ArgsProvider = ({
           };
           return;
         }
-        if (!argValue.control || !argValue.control.type) {
+        if (!argValue?.control?.type) {
           throw new Error("argTypes should have control type specified");
         }
-        if (ALLOWED_ARGTYPES.indexOf(argValue.control.type) === -1) {
+        if (!(ARG_CONTROL_TYPES as readonly string[]).includes(argValue.control.type)) {
           throw new Error(
-            `only ${ALLOWED_ARGTYPES.join(
+            `only ${ARG_CONTROL_TYPES.join(
               ", ",
             )} argTypes are supported now. For strings, booleans and numbers use just args.`,
           );

@@ -1,6 +1,4 @@
-import * as React from "react";
-
-import type { Config, GlobalState, GlobalAction } from "../../shared/types";
+import type { AddonProps, Config } from "../../shared/types";
 import { Button as ActionButton } from "./addons/action";
 import { Button as AesopButton } from "./addons/aesop";
 import { Button as ControlButton } from "./addons/control";
@@ -14,13 +12,7 @@ import config from "./get-config";
 // Addon buttons are registered here; see CUTS.md for removed addons (a11y).
 type AddonNames = keyof Config["addons"];
 
-const AddonPanel = ({
-  globalState,
-  dispatch,
-}: {
-  globalState: GlobalState;
-  dispatch: React.Dispatch<GlobalAction>;
-}) => {
+const AddonPanel = ({ globalState, dispatch }: AddonProps) => {
   if (
     Object.keys(config.addons).every(
       (addonName) => config.addons[addonName as AddonNames].enabled === false,

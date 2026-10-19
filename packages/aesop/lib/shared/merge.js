@@ -16,7 +16,7 @@ const isPlainObject = (value) => {
  *
  * @template T
  * @param {T} target
- * @param {...unknown} sources
+ * @param {...NoInfer<import("./types").RecursivePartial<T>>} sources
  * @returns {T}
  */
 export default function merge(target, ...sources) {
@@ -26,7 +26,9 @@ export default function merge(target, ...sources) {
     if (!isPlainObject(source)) continue;
     for (const [key, value] of Object.entries(source)) {
       if (value === undefined) continue;
-      result[key] = isPlainObject(value) ? merge(result[key], value) : value;
+      result[key] = isPlainObject(value)
+        ? merge(/** @type {unknown} */ (result[key]), value)
+        : value;
     }
   }
   return /** @type {T} */ (result);

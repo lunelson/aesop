@@ -3,8 +3,8 @@
  * browser by default; `--no-open`, `open: false` and the legacy
  * `open: "none"` (in either Aesop's or Vite's config) turn it off.
  *
- * @param {boolean | string | undefined} viteOpen
- * @param {boolean | string} enabled
+ * @param {import("vite").ServerOptions["open"]} viteOpen
+ * @param {import("../shared/types").Config["open"]} enabled
  * @returns {boolean | string}
  */
 export default function resolveOpen(viteOpen, enabled) {

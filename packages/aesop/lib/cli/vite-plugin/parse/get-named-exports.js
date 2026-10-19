@@ -1,5 +1,6 @@
 import merge from "../../../shared/merge.js";
 import { getEncodedStoryName, storyDelimiter, titleToFileId, kebabCase } from "../naming-utils.js";
+import { exportedName } from "../static-value.js";
 
 const TYPE_ONLY_DECLARATIONS = new Set(["TSTypeAliasDeclaration", "TSInterfaceDeclaration"]);
 
@@ -22,7 +23,7 @@ const getNamedExports = (
   { program, lineAt },
 ) => {
   /**
-   * @param {any} namedExportDeclaration
+   * @param {import("vite").ESTree.Span} namedExportDeclaration
    * @param {string} namedExport
    * @returns {import('../../../shared/types').StoryEntry} result
    */
@@ -66,10 +67,15 @@ const getNamedExports = (
 
   for (const node of program.body) {
     if (node.type !== "ExportNamedDeclaration" || node.exportKind === "type") continue;
-    const declaration = /** @type {any} */ (node.declaration);
+    const declaration = node.declaration;
     if (declaration) {
       // Inline exports, such as: export const Story = () => <h1>Export List</h1>;
-      if (TYPE_ONLY_DECLARATIONS.has(declaration.type) || declaration.declare) continue;
+      if (
+        TYPE_ONLY_DECLARATIONS.has(declaration.type) ||
+        ("declare" in declaration && declaration.declare)
+      ) {
+        continue;
+      }
       if (declaration.type === "VariableDeclaration") {
         for (const declarator of declaration.declarations) {
           if (declarator.id.type !== "Identifier") {
@@ -78,8 +84,8 @@ const getNamedExports = (
           stories.push(namedExportToStory(declaration, declarator.id.name));
         }
       } else if (
-        declaration.type === "ClassDeclaration" ||
-        declaration.type === "FunctionDeclaration"
+        (declaration.type === "ClassDeclaration" || declaration.type === "FunctionDeclaration") &&
+        declaration.id
       ) {
         stories.push(namedExportToStory(declaration, declaration.id.name));
       } else {
@@ -87,10 +93,9 @@ const getNamedExports = (
       }
     } else {
       // Export lists, such as: export { story, story as storyRenamed };
-      for (const specifier of /** @type {any[]} */ (node.specifiers)) {
+      for (const specifier of node.specifiers) {
         if (specifier.exportKind === "type") continue;
-        const namedExport = specifier.exported.name ?? specifier.exported.value;
-        stories.push(namedExportToStory(specifier, namedExport));
+        stories.push(namedExportToStory(specifier, exportedName(specifier.exported)));
       }
     }
   }

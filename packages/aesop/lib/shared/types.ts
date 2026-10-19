@@ -1,9 +1,12 @@
-import { PrismTheme } from "prism-react-renderer";
-import type { UserConfig as ViteUserConfig } from "vite";
+import type { PrismTheme } from "prism-react-renderer";
+import type { ServerOptions } from "vite";
 
-type RecursivePartial<T> = {
-  [P in keyof T]?: RecursivePartial<T[P]>;
-};
+/** Deep partial of plain objects; arrays and functions are replaced whole, as in `merge`. */
+export type RecursivePartial<T> = T extends readonly unknown[] | ((...args: never[]) => unknown)
+  ? T
+  : T extends object
+    ? { [P in keyof T]?: RecursivePartial<T[P]> }
+    : T;
 
 export type ActionState = any[];
 
@@ -20,6 +23,26 @@ export enum ThemeState {
   Auto = "auto",
 }
 
+/** Control types a story's `argTypes` may declare. */
+export const ARG_CONTROL_TYPES = [
+  "select",
+  "multi-select",
+  "radio",
+  "inline-radio",
+  "check",
+  "inline-check",
+  "background",
+  "color",
+  "date",
+  "number",
+  "text",
+  "boolean",
+  "range",
+] as const;
+
+export type ArgControlType = (typeof ARG_CONTROL_TYPES)[number];
+
+/** Control types the controls panel renders, including ones inferred from `args`. */
 export enum ControlType {
   Boolean = "boolean",
   String = "string",
@@ -45,9 +68,9 @@ export type ControlState = {
     max?: number;
     min?: number;
     step?: number;
-    options?: string[];
+    options?: unknown[];
     value: any;
-    type?: ControlType;
+    type?: ControlType | ArgControlType;
     labels?: { [key: string]: string };
   };
 };
@@ -133,12 +156,37 @@ export type AddonProps = {
   globalState: GlobalState;
 };
 
-export type StoryProps = {
-  dispatch: React.Dispatch<GlobalAction>;
-  globalState: GlobalState;
-  parameters: { [key: string]: any };
-  args: { [key: string]: any };
-  argTypes: { [key: string]: any };
+export type StoryParameters = { [key: string]: any };
+
+export type Args<P = { [key: string]: any }> = Partial<P>;
+
+export interface ArgType<K = any> {
+  control?: {
+    name?: string;
+    labels?: { [key: string]: string };
+    type: ArgControlType;
+    min?: number;
+    max?: number;
+    step?: number;
+    [key: string]: any;
+  };
+  mapping?: { [key: string | number]: any };
+  options?: unknown[];
+  defaultValue?: K;
+  description?: string;
+  name?: string;
+  action?: string;
+  [key: string]: any;
+}
+
+export type ArgTypes<P = { [key: string]: any }> = {
+  [key in keyof P]?: ArgType<P[key]>;
+};
+
+export type StoryProps = AddonProps & {
+  parameters: StoryParameters;
+  args: Args;
+  argTypes: ArgTypes;
 };
 
 export type StoryDecorator<P = {}> = (
@@ -158,24 +206,13 @@ export type StoryTreeItem = {
 
 export type StoryTree = StoryTreeItem[];
 
-export type GeneratedStories = {
-  [key: string]: {
-    component: React.FC;
-  };
-};
-
 export type CLIParams = Partial<Config> & {
   theme?: ThemeState;
   config?: string;
 };
 
-export type PluginOptions = {
-  storyGlob: string;
-  configFolder: string;
-};
-
 export type Config = {
-  stories: string;
+  stories: string | string[];
   defaultStory: string;
   storyOrder: StoryOrder;
   appendToHead: string;
@@ -191,7 +228,8 @@ export type Config = {
   mode?: string;
   expandStoryTree?: boolean;
   noWatch: boolean;
-  open: boolean;
+  /** `false` or the legacy `"none"` disables opening the browser. */
+  open: NonNullable<ServerOptions["open"]>;
   hotkeys: {
     fullscreen: string[];
     search: string[];
@@ -272,20 +310,13 @@ export type ParsedStoriesResult = {
   stories: StoryEntry[];
   exportDefaultProps: {
     title?: string;
-    meta: any;
+    meta?: StoryMeta;
   };
-  namedExportToMeta: { [key: string]: any };
+  namedExportToMeta: { [key: string]: StoryMeta };
   namedExportToStoryName: { [key: string]: string };
-  storyParams: { [key: string]: { title?: string; meta: any } };
+  storyParams: { [key: string]: { title?: string; meta?: StoryMeta } };
   fileId: string;
   storySource: string;
-};
-
-export type GetUserViteConfig = {
-  userViteConfig: ViteUserConfig;
-  hasReactPlugin: boolean;
-  hasReactSwcPlugin: boolean;
-  hasTSConfigPathPlugin: boolean;
 };
 
 export type EntryData = {
@@ -307,10 +338,25 @@ export type MetaJsonStory<M extends KnownMeta = KnownMeta> = {
   meta: M;
   locStart: number;
   locEnd: number;
+  filePath: string;
+  namedExport: string;
 };
+
+/** A JSON-like literal read statically from story source. */
+export type StaticValue =
+  | string
+  | number
+  | boolean
+  | null
+  | StaticValue[]
+  | { [key: string]: StaticValue };
 
 export interface KnownMeta {
   iframed?: boolean;
   width?: "xsmall" | "small" | "medium" | "large" | (string & {}) | number;
   mockDate?: string;
+  hotkeys?: boolean;
 }
+
+/** Story `meta` as parsed from source: known keys plus any static values. */
+export type StoryMeta = KnownMeta & { [key: string]: StaticValue | undefined };

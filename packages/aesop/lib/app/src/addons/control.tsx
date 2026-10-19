@@ -2,19 +2,15 @@ import queryString from "query-string";
 import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 
-import type { AddonProps } from "../../../shared/types";
-import {
-  ActionType,
-  ControlState,
-  ControlType,
-  GlobalAction,
-  GlobalState,
-} from "../../../shared/types";
+import type { AddonProps, ControlState } from "../../../shared/types";
+import { ActionType, ControlType } from "../../../shared/types";
 import config from "../get-config";
 import { Controls } from "../icons";
 import { Modal } from "../ui";
 
-const getInputType = (type?: ControlType) => {
+type ControlKind = ControlState[string]["type"];
+
+const getInputType = (type: ControlKind) => {
   switch (type) {
     case ControlType.Boolean:
       return "checkbox";
@@ -27,7 +23,7 @@ const getInputType = (type?: ControlType) => {
   }
 };
 
-const getInputValue = (target: HTMLInputElement, type?: ControlType) => {
+const getInputValue = (target: HTMLInputElement, type: ControlKind) => {
   switch (type) {
     case ControlType.Boolean:
       return target.checked;
@@ -103,15 +99,7 @@ export const getQuery = (locationSearch: string, controlState: ControlState) => 
   return controls;
 };
 
-const Control = ({
-  controlKey,
-  globalState,
-  dispatch,
-}: {
-  controlKey: string;
-  globalState: GlobalState;
-  dispatch: React.Dispatch<GlobalAction>;
-}) => {
+const Control = ({ controlKey, globalState, dispatch }: AddonProps & { controlKey: string }) => {
   const controlState = globalState.control[controlKey];
   const controlName = globalState.control[controlKey].name || controlKey;
 
@@ -150,7 +138,7 @@ const Control = ({
           {(globalState.control[controlKey].options || []).map((option) => {
             const value = globalState.control[controlKey].value;
             const labels = globalState.control[controlKey].labels || {};
-            const label = labels[option] || option;
+            const label = labels[String(option)] || option;
             const isChecked = value === option || value === String(option);
             return (
               <div
@@ -211,7 +199,7 @@ const Control = ({
           {(globalState.control[controlKey].options || []).map((option) => {
             const value = new Set(globalState.control[controlKey].value);
             const labels = globalState.control[controlKey].labels || {};
-            const label = labels[option] || option;
+            const label = labels[String(option)] || option;
             return (
               <div
                 key={`${String(option)}-${controlKey}`}
@@ -292,8 +280,8 @@ const Control = ({
             </option>
             {(globalState.control[controlKey].options || []).map((option) => {
               const labels = globalState.control[controlKey].labels || {};
-              const label = labels[option] || option;
-              return <option key={`${option}-${controlKey}`}>{String(label)}</option>;
+              const label = labels[String(option)] || option;
+              return <option key={`${String(option)}-${controlKey}`}>{String(label)}</option>;
             })}
           </select>
         </td>

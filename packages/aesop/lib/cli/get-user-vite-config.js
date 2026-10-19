@@ -36,10 +36,22 @@ const getCacheDir = (cacheDir) => {
 };
 
 /**
- * @param command {'build' | 'serve'}
- * @param mode {string}
- * @param viteConfig {string | undefined}
- * @return {Promise<import('../shared/types').GetUserViteConfig>}
+ * Whether a plugin with this name is in the (possibly nested) plugin list.
+ * @param {import("vite").PluginOption[] | undefined} plugins
+ * @param {string} name
+ * @returns {boolean}
+ */
+const hasPlugin = (plugins = [], name) =>
+  plugins.some((plugin) =>
+    Array.isArray(plugin)
+      ? hasPlugin(plugin, name)
+      : Boolean(plugin && "name" in plugin && plugin.name === name),
+  );
+
+/**
+ * @param {import("vite").ConfigEnv["command"]} command
+ * @param {string} mode
+ * @param {string | undefined} viteConfig
  */
 export default async (command, mode, viteConfig) => {
   const userViteConfig = await loadConfigFromFile({ command, mode }, viteConfig).then(
@@ -47,7 +59,7 @@ export default async (command, mode, viteConfig) => {
   );
   if (!userViteConfig) {
     return {
-      userViteConfig: {},
+      userViteConfig: /** @type {import("vite").UserConfig} */ ({}),
       hasReactPlugin: false,
       hasReactSwcPlugin: false,
       hasTSConfigPathPlugin: false,
@@ -64,41 +76,12 @@ export default async (command, mode, viteConfig) => {
     userViteConfig.cacheDir = getCacheDir(userViteConfig.cacheDir);
   }
 
-  // detect if user's config has react and TS Config plugins
-  // so we can't avoid adding them through our defaults again
-  const hasReactPlugin = userViteConfig.plugins
-    ? userViteConfig.plugins.some((plugin) => {
-        return Array.isArray(plugin)
-          ? plugin.some(
-              //@ts-ignore
-              (item) => item && item.name && item.name === "vite:react-babel",
-            )
-          : //@ts-ignore
-            plugin && plugin.name && plugin.name === "vite:react-babel";
-      })
-    : false;
-  const hasReactSwcPlugin = userViteConfig.plugins
-    ? userViteConfig.plugins.some((plugin) => {
-        return Array.isArray(plugin)
-          ? plugin.some(
-              //@ts-ignore
-              (item) => item && item.name && item.name === "vite:react-swc",
-            )
-          : //@ts-ignore
-            plugin && plugin.name && plugin.name === "vite:react-swc";
-      })
-    : false;
-  const hasTSConfigPathPlugin = userViteConfig.plugins
-    ? userViteConfig.plugins.some(
-        //@ts-ignore
-        (plugin) => plugin && plugin.name === "vite:tsconfig-paths",
-      )
-    : false;
-
+  // detect the user's react and tsconfig-paths plugins so the
+  // defaults don't add them again
   return {
     userViteConfig,
-    hasReactPlugin,
-    hasReactSwcPlugin,
-    hasTSConfigPathPlugin,
+    hasReactPlugin: hasPlugin(userViteConfig.plugins, "vite:react-babel"),
+    hasReactSwcPlugin: hasPlugin(userViteConfig.plugins, "vite:react-swc"),
+    hasTSConfigPathPlugin: hasPlugin(userViteConfig.plugins, "vite:tsconfig-paths"),
   };
 };

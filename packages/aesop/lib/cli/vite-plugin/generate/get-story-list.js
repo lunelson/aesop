@@ -4,7 +4,7 @@
 const getStoryList = (entryData) => {
   /** @type {string[]} */
   const lines = [];
-  /** @type {{[key: string]: any}} */
+  /** @type {import('../../../shared/types').ParsedStoriesResult["storyParams"]} */
   let storyParams = {};
   Object.keys(entryData).forEach((entry) => {
     storyParams = { ...storyParams, ...entryData[entry].storyParams };

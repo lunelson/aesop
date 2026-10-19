@@ -34,15 +34,9 @@ const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig) => {
   );
   debug("Executed from the aesop monorepo: %s", inaesopMonorepo);
 
-  /** @type {import('vite').ResolveOptions & { tsconfigPaths?: boolean }} */
-  const resolve = {};
-
-  // Vite 8 resolves tsconfig `paths` natively, so we no longer need the
-  // vite-tsconfig-paths plugin. Skip it under Yarn PnP (unsupported) or when
-  // the user already provides their own tsconfig paths plugin.
-  if (!hasTSConfigPathPlugin && !process.versions.pnp) {
-    resolve.tsconfigPaths = true;
-  }
+  // Vite resolves tsconfig `paths` natively unless the user brings
+  // vite-tsconfig-paths.
+  const resolve = { tsconfigPaths: !hasTSConfigPathPlugin };
 
   const storyEntries = (await findStoryFiles(aesopConfig.stories)).map((story) =>
     path.join(process.cwd(), story),

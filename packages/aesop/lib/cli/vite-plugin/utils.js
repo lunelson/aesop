@@ -2,7 +2,7 @@
 export const IMPORT_ROOT = process.env.IMPORT_ROOT || process.cwd();
 
 /**
- * @param message {string}
+ * @param message {unknown}
  */
 export const printError = (message) => console.error("\x1b[31m%s", message);
 

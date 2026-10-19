@@ -1,13 +1,16 @@
 import * as React from "react";
 import { args, argTypes } from "virtual:generated-list";
 
-import type { StoryDecorator } from "../../shared/types";
+import type { StoryDecorator, StoryParameters } from "../../shared/types";
+import type { Story, StoryDefault } from "../exports";
 import ArgsProvider from "./args-provider";
 import { useAesopContext } from "./context";
 
-export default function composeEnhancers(module: any, storyName: string) {
+type StoryModule = { default?: StoryDefault } & { [namedExport: string]: Story };
+
+export default function composeEnhancers(module: StoryModule, storyName: string) {
   let decorators: StoryDecorator[] = [];
-  let parameters: { [key: string]: any } = {};
+  let parameters: StoryParameters = {};
   const props = {
     args: {
       ...args,

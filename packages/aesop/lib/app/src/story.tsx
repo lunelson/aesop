@@ -1,9 +1,10 @@
 import * as React from "react";
 import { stories, Provider } from "virtual:generated-list";
 
-import type { GlobalState, GlobalAction } from "../../shared/types";
+import type { AddonProps } from "../../shared/types";
 import { ActionType } from "../../shared/types";
 import { ModeState } from "../../shared/types";
+import { resolveMetaWidth } from "./addons/width";
 import ErrorBoundary from "./error-boundary";
 import config from "./get-config";
 import { Ring } from "./icons";
@@ -47,26 +48,15 @@ const StoryLoaded = ({ story }: { story: string }) => {
   return null;
 };
 
-const Story = ({
-  globalState,
-  dispatch,
-}: {
-  globalState: GlobalState;
-  dispatch: React.Dispatch<GlobalAction>;
-}) => {
+const Story = ({ globalState, dispatch }: AddonProps) => {
   const storyData = stories[globalState.story];
   const width = globalState.width;
   const storyDataMeta = storyData?.meta?.meta;
   const hotkeys = storyDataMeta ? storyDataMeta.hotkeys : true;
   const mockDate = storyDataMeta ? storyDataMeta.mockDate : undefined;
 
-  const iframeActive: boolean = storyData && storyDataMeta ? storyDataMeta.iframed : false;
-  let metaWidth = storyData && storyDataMeta ? storyDataMeta.width : 0;
-  Object.keys(config.addons.width.options).forEach((key) => {
-    if (key === metaWidth) {
-      metaWidth = config.addons.width.options[key];
-    }
-  });
+  const iframeActive = Boolean(storyDataMeta?.iframed);
+  const metaWidth = resolveMetaWidth(storyDataMeta?.width);
   React.useEffect(() => {
     mockDate ? set(mockDate) : reset();
   }, [mockDate]);

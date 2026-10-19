@@ -7,9 +7,9 @@ import { storyIdToMeta } from "../naming-utils.js";
 export const getMetaJson = (entryData) => {
   /** @type {string[]} */
   let storyIds = [];
-  /** @type {{[key: string]: any}} */
+  /** @type {import('../../../shared/types').ParsedStoriesResult["storyParams"]} */
   let storyParams = {};
-  /** @type {{[key: string]: any}} */
+  /** @type {{[storyId: string]: Pick<import('../../../shared/types').MetaJsonStory, "locStart" | "locEnd" | "filePath" | "namedExport">}} */
   let storyMeta = {};
 
   Object.keys(entryData).forEach((entry) => {
@@ -33,7 +33,7 @@ export const getMetaJson = (entryData) => {
     result.stories[storyId] = {
       ...storyIdToMeta(storyId),
       ...storyMeta[storyId],
-      meta: storyParams[storyId] ? storyParams[storyId].meta : {},
+      meta: storyParams[storyId]?.meta ?? {},
     };
   });
   return result;

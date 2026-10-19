@@ -4,6 +4,7 @@ import path from "path";
 import debugFactory from "debug";
 
 import parseSource from "../parse-source.js";
+import { exportedName } from "../static-value.js";
 import cleanupWindowsPath from "./cleanup-windows-path.js";
 
 const debug = debugFactory("aesop:vite");
@@ -17,16 +18,16 @@ const getExportedNames = (sourceCode, filename) => {
   const names = new Set();
   for (const node of parseSource(sourceCode, filename).program.body) {
     if (node.type !== "ExportNamedDeclaration") continue;
-    const declaration = /** @type {any} */ (node.declaration);
+    const declaration = node.declaration;
     if (declaration?.type === "VariableDeclaration") {
       for (const declarator of declaration.declarations) {
         if (declarator.id.type === "Identifier") names.add(declarator.id.name);
       }
-    } else if (declaration?.id) {
+    } else if (declaration?.id?.type === "Identifier") {
       names.add(declaration.id.name);
     }
-    for (const specifier of /** @type {any[]} */ (node.specifiers)) {
-      names.add(specifier.exported.name ?? specifier.exported.value);
+    for (const specifier of node.specifiers) {
+      names.add(exportedName(specifier.exported));
     }
   }
   return names;

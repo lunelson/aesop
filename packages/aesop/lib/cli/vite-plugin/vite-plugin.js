@@ -17,6 +17,7 @@ const debug = debugFactory("aesop:vite");
  * @param config {import("../../shared/types").Config}
  * @param configFolder {string}
  * @param mode {string}
+ * @returns {import("vite").Plugin}
  */
 function aesopPlugin(config, configFolder, mode) {
   const headHtmlPath = path.join(configFolder, "head.html");
@@ -28,19 +29,12 @@ function aesopPlugin(config, configFolder, mode) {
   );
   return {
     name: "aesop:core",
-    /**
-     * @param {string} id
-     */
     resolveId(id) {
       if (id === GENERATED_LIST_ID) {
         return RESOLVED_GENERATED_LIST_ID;
       }
       return null;
     },
-    /**
-     * @param {string} html
-     * @param {any} ctx
-     */
     transformIndexHtml(html, ctx) {
       if (ctx.path === "/index.html") {
         if (fs.existsSync(headHtmlPath)) {
@@ -53,10 +47,6 @@ function aesopPlugin(config, configFolder, mode) {
       }
       return html;
     },
-    /**
-     * @param {string} code
-     * @param {string} id
-     */
     async transform(code, id) {
       // We instrument stories with a simple eventemitter like code so
       // addons can subscribe (story-hmr `watchers`) and re-run on HMR updates
@@ -83,21 +73,18 @@ function aesopPlugin(config, configFolder, mode) {
       }
       return { code, map: null };
     },
-    /**
-     * @param {string} id
-     */
     async load(id) {
       if (id === RESOLVED_GENERATED_LIST_ID) {
         debug(`transforming: ${id}`);
         try {
           debug("Initial generation of the list");
           return getGeneratedList(await discoverStories(config.stories), configFolder, config);
-        } catch (/** @type {any} */ e) {
+        } catch (e) {
           printError("\nStory discovering failed:\n");
           printError(e);
           printError("\nMore info: https://github.com/lunelson/aesop#story-format");
           if (mode === "production") throw e;
-          return getErrorList(e.message, config);
+          return getErrorList(e instanceof Error ? e.message : String(e), config);
         }
       }
       return;

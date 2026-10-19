@@ -81,8 +81,8 @@ export default function devServerPlugin(config) {
             story.locEnd = 0;
           }
           checksum = JSON.stringify(metaJson);
-        } catch (/** @type {any} */ error) {
-          checksum = `error:${error.message}`;
+        } catch (error) {
+          checksum = `error:${String(error)}`;
         }
         return { files: new Set(files.map((file) => path.resolve(file))), checksum };
       };
