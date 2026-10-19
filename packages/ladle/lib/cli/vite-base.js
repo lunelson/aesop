@@ -8,7 +8,6 @@ import ladlePlugin from "./vite-plugin/vite-plugin.js";
 import debug from "./debug.js";
 import mergeViteConfigs from "./merge-vite-configs.js";
 import getUserViteConfig from "./get-user-vite-config.js";
-import mdxPlugin from "./vite-plugin/mdx-plugin.js";
 
 /**
  * @param ladleConfig {import("../shared/types").Config}
@@ -121,7 +120,6 @@ const getBaseViteConfig = async (ladleConfig, configFolder, viteConfig) => {
         "lodash.merge",
         "query-string",
         "prism-react-renderer",
-        "@mdx-js/react",
         "@ladle/react-context",
         ...(inladleMonorepo ? [] : ["@ladle/react"]),
       ],
@@ -134,7 +132,6 @@ const getBaseViteConfig = async (ladleConfig, configFolder, viteConfig) => {
       ],
     },
     plugins: [
-      mdxPlugin({ mode: viteConfig.mode || "production" }),
       ladlePlugin(ladleConfig, configFolder, viteConfig.mode || ""),
       !hasReactPlugin && !hasReactSwcPlugin && react(),
     ],
