@@ -25,6 +25,8 @@ The repo uses Vite+ (`vp`); docs are in `node_modules/vite-plus/docs`.
   Vite. It reads stories from the `virtual:generated-list` module that
   `lib/cli/vite-plugin` generates from parsed story files.
 - `lib/shared` is imported by both sides; keep it free of Node and DOM APIs.
+  `lib/shared/types.ts` owns the shared types; `lib/app/exports.ts`
+  re-exports the public ones.
 - Package code imports from `vite`; `vite-plus` is repo tooling only (tests
   import from `vite-plus/test`).
 
@@ -35,4 +37,7 @@ back in. Add an entry when removing a feature; start there when restoring one.
 
 ## Releases
 
-`./release.sh` publishes to npm. Run it only when the user asks.
+`./release.sh` publishes to npm. Run it only when the user asks. It emits
+declarations into `packages/aesop/typings-for-build`, and `publishConfig` in
+`packages/aesop/package.json` points the published types there; check the
+result with `vp pm pack`.

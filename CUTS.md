@@ -45,8 +45,8 @@ installs its own dependencies.
   when disabled (`lib/cli/empty-module.js`), and an `optimizeDeps` entry.
 - **Kept:** the `axe-playwright` check of our own UI in the `addons` e2e suite.
 - **Plug-in points:** the button list in `addon-panel.tsx`, and the `watchers`
-  in `app/src/story-hmr.ts`, which every story module notifies on hot update
-  (a11y was the only subscriber). For a heavy optional dependency, load it with
+  in `app/src/story-hmr.ts`, which every module matched by `config.stories`
+  notifies on hot update (a11y was the only subscriber). For a heavy optional dependency, load it with
   a lazy `import()` inside the addon, the way a11y loaded `axe-core`.
 
 ## `@vitejs/plugin-react-swc` fallback
@@ -85,6 +85,9 @@ installs its own dependencies.
   (`lib/cli/vite-plugin/parse-source.js`) and the virtual module is emitted as
   plain strings. Oxc has no Flow support, so Flow-annotated `.js` stories no
   longer parse; `.js`/`.jsx` are parsed as JSX and `.ts`/`.tsx` as TSX.
+  Ladle also enabled Babel's experimental syntax plugins (`doExpressions`,
+  `functionBind`, `exportDefaultFrom`, `partialApplication`,
+  `throwExpressions`); story files using those proposals no longer parse.
 - **Plug-in points:** `parseSource`, which could strip Flow types (for example
   with `flow-remove-types`) before parsing.
 
@@ -100,3 +103,21 @@ installs its own dependencies.
 - **Now:** its generic coverage, runtime-injected styles and `CSSStyleSheet`
   rules mirrored into the iframe by `synchronize-head.tsx`, lives in
   `e2e/addons` as the dependency-free `runtime-styles` story and spec.
+
+## `useLink` hook
+
+- **What:** `useLink()` returned a function that navigated to a story ID
+  through the Aesop context. Ladle had already marked it deprecated.
+- **Now:** use `linkTo(storyId)`, which returns a click handler and works
+  outside React components.
+
+## Compiled-app publish path
+
+- **What:** the release ran scripts that rewrote `package.json` types before
+  publishing and restored them afterwards, and the `types` script compiled
+  `lib/app` into `typings-for-build/app` (with a rewritten `index.html`).
+  `get-app-root.js` served that compiled copy when it existed.
+- **Now:** the app always ships and runs as the TSX source in `lib/app`, which
+  Vite transforms. `typings-for-build` holds declarations only, and
+  `publishConfig` in `packages/aesop/package.json` points the published
+  `types`/`exports` at them.

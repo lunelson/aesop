@@ -15,12 +15,12 @@ echo "export const World = () => <p>Hey</p>;" > src/hello.stories.tsx
 pnpm aesop serve
 ```
 
-| Command         | What it does                                      |
-| --------------- | ------------------------------------------------- |
-| `aesop serve`   | Dev server with HMR (default port 61000)          |
-| `aesop build`   | Static production build into `build/`             |
-| `aesop preview` | Serves the production build (default port 8080)   |
-| `aesop help`    | Lists every command; `aesop help <cmd>` its flags |
+| Command         | What it does                                        |
+| --------------- | --------------------------------------------------- |
+| `aesop serve`   | Dev server with HMR (default port 61000); `dev` too |
+| `aesop build`   | Static production build into `build/`               |
+| `aesop preview` | Serves the production build (default port 8080)     |
+| `aesop help`    | Lists every command; `aesop help <cmd>` its flags   |
 
 ## Story format
 
@@ -109,32 +109,60 @@ export default {
 };
 ```
 
-| Option                | Default                              | Notes                                                                                                            |
-| --------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `stories`             | `"src/**/*.stories.{js,jsx,ts,tsx}"` | Glob or array of globs; `!` negates                                                                              |
-| `defaultStory`        | first story                          | Story ID shown at `/`                                                                                            |
-| `storyOrder`          | alphabetical                         | `(ids) => ids`, or an array of IDs and `*` wildcards                                                             |
-| `port`                | `61000`                              | Dev server port                                                                                                  |
-| `previewPort`         | `8080`                               | `aesop preview` port                                                                                             |
-| `host`, `previewHost` | Vite's default                       | Bind address                                                                                                     |
-| `hmrHost`, `hmrPort`  | same as the dev server               | Only needed behind proxies                                                                                       |
-| `open`                | `true`                               | Open the browser on `serve`/`preview`                                                                            |
-| `noWatch`             | `false`                              | Disable HMR and story-file watching                                                                              |
-| `outDir`              | `"build"`                            | Build output                                                                                                     |
-| `base`                | `undefined`                          | Public base path                                                                                                 |
-| `viteConfig`          | auto-detected                        | Path to a Vite config file                                                                                       |
-| `appendToHead`        | `""`                                 | Markup appended to `<head>`                                                                                      |
-| `expandStoryTree`     | `false`                              | Expand the sidebar tree initially                                                                                |
-| `hotkeys`             | see `default-config.js`              | Arrays of key combos per action                                                                                  |
-| `addons`              | all enabled                          | `control`, `theme`, `mode`, `rtl`, `source`, `action`, `width`, `aesop`; each takes `enabled` and `defaultState` |
-| `onDevServerStart`    | no-op                                | `(url) => void`                                                                                                  |
+| Option                | Default                              | Notes                                                                        |
+| --------------------- | ------------------------------------ | ---------------------------------------------------------------------------- |
+| `stories`             | `"src/**/*.stories.{js,jsx,ts,tsx}"` | Glob or array of globs; `!` negates                                          |
+| `defaultStory`        | first story                          | Story ID shown at `/`                                                        |
+| `storyOrder`          | alphabetical                         | `(ids) => ids`, or an array of IDs and `*` wildcards                         |
+| `port`                | `61000`                              | Dev server port                                                              |
+| `previewPort`         | `8080`                               | `aesop preview` port                                                         |
+| `host`, `previewHost` | Vite's default                       | Bind address                                                                 |
+| `hmrHost`, `hmrPort`  | same as the dev server               | Only needed behind proxies                                                   |
+| `open`                | `true`                               | Open the browser on `serve`/`preview`                                        |
+| `noWatch`             | `false`                              | Disable HMR and story-file watching                                          |
+| `outDir`              | `"build"`                            | Build output                                                                 |
+| `mode`                | Vite's default                       | Vite mode: `development` for `serve`, `production` for `build` and `preview` |
+| `base`                | `undefined`                          | Public base path                                                             |
+| `viteConfig`          | auto-detected                        | Path to a Vite config file                                                   |
+| `appendToHead`        | `""`                                 | Markup appended to `<head>`                                                  |
+| `expandStoryTree`     | `false`                              | Expand the sidebar tree initially                                            |
+| `hotkeys`             | see `default-config.js`              | Arrays of key combos per action                                              |
+| `addons`              | all enabled                          | See [Addons](#addons)                                                        |
+| `i18n`                | see `default-config.js`              | `buildTooltip`: the tip printed after `aesop build`                          |
+| `onDevServerStart`    | no-op                                | `(url) => void`                                                              |
 
 Defaults live in
 [`packages/aesop/lib/shared/default-config.js`](packages/aesop/lib/shared/default-config.js).
 Your config is deep-merged over them; arrays replace rather than merge.
 
-CLI flags (`--port`, `--stories`, `--config`, `--viteConfig`, `--base`,
-`--mode`, `--outDir`, `--noWatch`, `--no-open`) override the config file.
+CLI flags override the config file:
+
+| Command               | Flags                                                                                                                        |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `serve` (alias `dev`) | `-h, --host`, `-p, --port`, `--stories`, `--theme`, `--config`, `--viteConfig`, `--base`, `--mode`, `--noWatch`, `--no-open` |
+| `build`               | `-o, --outDir`, `--stories`, `--theme`, `--config`, `--viteConfig`, `--base`, `--mode`                                       |
+| `preview`             | `-o, --outDir`, `-h, --host`, `-p, --port`, `--config`, `--viteConfig`, `--base`, `--mode`, `--no-open`                      |
+
+`--config` is the config folder (default `.aesop`), `--theme` sets the initial
+theme (`light`, `dark` or `auto`), and `preview`'s `--host`/`--port` set
+`previewHost`/`previewPort`.
+
+### Addons
+
+Every addon takes `enabled`. The rest of each addon's options:
+
+| Addon     | Options                                                                                        |
+| --------- | ---------------------------------------------------------------------------------------------- |
+| `control` | `defaultState`: initial control values                                                         |
+| `theme`   | `defaultState`: `"light"`, `"dark"` or `"auto"`                                                |
+| `mode`    | `defaultState`: `"full"` or `"preview"` (story only, no UI)                                    |
+| `rtl`     | `defaultState`: `boolean`                                                                      |
+| `source`  | `defaultState`: `boolean`; `themeLight`, `themeDark`: Prism themes for the source panel        |
+| `action`  | `defaultState`: initial logged actions                                                         |
+| `width`   | `options`: named widths in pixels; `defaultState`: initial width in pixels (`0` is full width) |
+| `aesop`   | none (the help button)                                                                         |
+
+`width.options` replaces the default widths rather than merging with them.
 
 Vite config notes: Aesop owns `root`, `configFile`, `server.port` and
 `build.outDir`. Use absolute paths in plugins, because Aesop's Vite root is its
