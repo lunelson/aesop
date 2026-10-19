@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Story } from "@ladle/react";
+import type { Story } from "@lunelson/aesop";
 
 export const Big: Story = () => {
   const [val, setVal] = useState(true);

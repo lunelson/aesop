@@ -17,8 +17,8 @@ test("meta.json is correctly using defaults and overrides", async ({
   expect(await meta.json()).toEqual(
     expect.objectContaining({
       about: {
-        github: "https://github.com/tajo/ladle",
-        homepage: "https://www.ladle.dev",
+        github: "https://github.com/lunelson/aesop",
+        homepage: "https://github.com/lunelson/aesop",
         version: 1,
       },
       stories: {

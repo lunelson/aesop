@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 // we can't create tests asynchronously, thus using the sync-fetch lib
 import fetch from "sync-fetch";
 
-// URL where Ladle is served
+// URL where Aesop is served
 const url = "http://127.0.0.1:61110";
 
 // set different viewport
@@ -13,8 +13,8 @@ const url = "http://127.0.0.1:61110";
 // run tests with browser open
 // test.use({ headless: false });
 
-// fetch Ladle's meta file
-// https://ladle.dev/docs/meta
+// fetch Aesop's meta file
+// https://aesop.dev/docs/meta
 const stories = fetch(`${url}/meta.json`).json().stories;
 
 // iterate through stories

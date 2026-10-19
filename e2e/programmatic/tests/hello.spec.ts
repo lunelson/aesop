@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
-// @ts-ignore Cannot find module '@ladle/react/meta' or its corresponding type declarations.
-import getMeta from "@ladle/react/meta";
+// @ts-ignore Cannot find module '@lunelson/aesop/meta' or its corresponding type declarations.
+import getMeta from "@lunelson/aesop/meta";
 
 test("provider passes context and renders wrapper", async ({ page }) => {
   await page.goto("/");
@@ -13,8 +13,8 @@ test("getMeta export returns JS object identical to `meta.json` ", async () => {
   expect(await meta).toEqual(
     expect.objectContaining({
       about: {
-        homepage: "https://www.ladle.dev",
-        github: "https://github.com/tajo/ladle",
+        homepage: "https://github.com/lunelson/aesop",
+        github: "https://github.com/lunelson/aesop",
         version: 1,
       },
       stories: {
@@ -46,8 +46,8 @@ test("meta.json has a single story ok", async ({ request }) => {
   expect(await meta.json()).toEqual(
     expect.objectContaining({
       about: {
-        homepage: "https://www.ladle.dev",
-        github: "https://github.com/tajo/ladle",
+        homepage: "https://github.com/lunelson/aesop",
+        github: "https://github.com/lunelson/aesop",
         version: 1,
       },
       stories: {

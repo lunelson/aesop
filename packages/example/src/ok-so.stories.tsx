@@ -1,4 +1,4 @@
-import type { StoryDefault, Story } from "@ladle/react";
+import type { StoryDefault, Story } from "@lunelson/aesop";
 import identity from "./syntax";
 
 export default {

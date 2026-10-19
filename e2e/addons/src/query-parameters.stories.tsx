@@ -1,4 +1,4 @@
-import type { Story } from "@ladle/react";
+import type { Story } from "@lunelson/aesop";
 import { useEffect, useState } from "react";
 
 export const QueryParameters: Story = () => {

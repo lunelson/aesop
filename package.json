@@ -1,9 +1,8 @@
 {
-  "name": "ladle",
+  "name": "aesop-monorepo",
   "version": "0.0.0",
-  "main": "index.js",
-  "repository": "git@github.com:tajo/ladle.git",
-  "author": "Vojtech Miksu <vojtech@miksu.cz>",
+  "repository": "git+https://github.com/lunelson/aesop.git",
+  "author": "Lu Nelson",
   "license": "MIT",
   "private": true,
   "packageManager": "pnpm@11.9.0",
@@ -17,7 +16,7 @@
   },
   "workspaces": [
     "packages/example",
-    "packages/ladle",
+    "packages/aesop",
     "e2e/addons",
     "e2e/babel",
     "e2e/config",

@@ -15,8 +15,8 @@
     "test": "pnpm test-dev && pnpm test-prod"
   },
   "dependencies": {
-    "@ladle/playwright-config": "workspace:*",
-    "@ladle/react": "workspace:*",
+    "aesop-playwright-config": "workspace:*",
+    "@lunelson/aesop": "workspace:*",
     "@playwright/test": "^1.61.1",
     "cross-env": "^10.1.0",
     "react": "^19.2.7",

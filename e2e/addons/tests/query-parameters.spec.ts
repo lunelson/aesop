@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("when directly open the story, remain non-ladle query parameters", async ({
+test("when directly open the story, remain non-aesop query parameters", async ({
   page,
 }) => {
   await page.goto("/?story=query-parameters--query-parameters");
@@ -11,7 +11,7 @@ test("when directly open the story, remain non-ladle query parameters", async ({
   expect(url).toContain("foo=bar");
 });
 
-test("when click the menu and open the story, remain non-ladle query parameters", async ({
+test("when click the menu and open the story, remain non-aesop query parameters", async ({
   page,
 }) => {
   await page.goto("/?story=hello--world"); // Open a some story
@@ -24,7 +24,7 @@ test("when click the menu and open the story, remain non-ladle query parameters"
   expect(url).toContain("foo=bar");
 });
 
-test("when move a story from the query parameters story, remove non-ladle query parameters", async ({
+test("when move a story from the query parameters story, remove non-aesop query parameters", async ({
   page,
 }) => {
   // Open the query parameters story
@@ -38,10 +38,10 @@ test("when move a story from the query parameters story, remove non-ladle query 
   await page.waitForTimeout(1000);
   const url = page.url();
   expect(url).toContain("story=hello--linked");
-  expect(url).not.toContain("foo=bar"); // The non-ladle query parameter is removed
+  expect(url).not.toContain("foo=bar"); // The non-aesop query parameter is removed
 });
 
-test("preserve user query params after ladle query param update", async ({
+test("preserve user query params after aesop query param update", async ({
   page,
 }) => {
   await page.goto("/?story=query-parameters--query-parameters");

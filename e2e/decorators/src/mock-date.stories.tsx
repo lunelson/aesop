@@ -1,4 +1,4 @@
-import type { Story } from "@ladle/react";
+import type { Story } from "@lunelson/aesop";
 
 export const Active: Story = () => {
   const date = new Date();

@@ -26,16 +26,16 @@
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
     "paths": {
-      "virtual:generated-list": ["./packages/ladle/types/generated-list.d.ts"],
+      "virtual:generated-list": ["./packages/aesop/types/generated-list.d.ts"],
       "@/*": ["./e2e/config-ts/src/to/*"]
     }
   },
   "include": [
     "css.d.ts",
-    "packages/*/.ladle/*",
+    "packages/*/.aesop/*",
     "packages/*/lib/**/*",
     "packages/*/src/**/*",
-    "e2e/*/.ladle/*",
+    "e2e/*/.aesop/*",
     "e2e/*/src/*",
     "e2e/*/tests/*",
     "type-tests/*"

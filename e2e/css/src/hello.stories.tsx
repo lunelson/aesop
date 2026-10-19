@@ -1,4 +1,4 @@
-import type { Story } from "@ladle/react";
+import type { Story } from "@lunelson/aesop";
 
 // @ts-ignore
 import classes from "./more.module.css";

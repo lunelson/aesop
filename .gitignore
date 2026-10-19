@@ -8,7 +8,7 @@ yarn-error.log
 cjs
 .turbo
 .pnpm-store
-packages/ladle/typings-for-build
+packages/aesop/typings-for-build
 e2e/*/test-results
 .claude/worktrees
 

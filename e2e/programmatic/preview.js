@@ -1,4 +1,4 @@
-import preview from "@ladle/react/preview";
+import preview from "@lunelson/aesop/preview";
 
 preview({
   previewPort: 61105,

@@ -1,5 +1,5 @@
-import type { Story } from "@ladle/react";
-import { action, linkTo } from "@ladle/react";
+import type { Story } from "@lunelson/aesop";
+import { action, linkTo } from "@lunelson/aesop";
 
 export const Controls: Story<{
   label: string;

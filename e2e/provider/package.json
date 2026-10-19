@@ -4,17 +4,17 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "serve": "ladle serve -p 61106",
-    "serve-prod": "ladle preview -p 61106",
-    "build": "ladle build",
+    "serve": "aesop serve -p 61106",
+    "serve-prod": "aesop preview -p 61106",
+    "build": "aesop build",
     "lint": "echo 'no lint'",
     "test-dev": "cross-env TYPE=dev pnpm exec playwright test",
     "test-prod": "cross-env TYPE=prod pnpm exec playwright test",
     "test": "pnpm test-dev && pnpm test-prod"
   },
   "dependencies": {
-    "@ladle/playwright-config": "workspace:*",
-    "@ladle/react": "workspace:*",
+    "aesop-playwright-config": "workspace:*",
+    "@lunelson/aesop": "workspace:*",
     "@playwright/test": "^1.61.1",
     "cross-env": "^10.1.0",
     "react": "^19.2.7",

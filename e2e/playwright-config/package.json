@@ -1,5 +1,5 @@
 {
-  "name": "@ladle/playwright-config",
+  "name": "aesop-playwright-config",
   "version": "0.2.71",
   "license": "MIT",
   "private": true,

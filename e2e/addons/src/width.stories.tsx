@@ -1,4 +1,4 @@
-import type { Story } from "@ladle/react";
+import type { Story } from "@lunelson/aesop";
 import "./styles.css";
 
 export const Iframed: Story = () => <h1>Iframed</h1>;

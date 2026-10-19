@@ -1,0 +1,705 @@
+:root {
+  --aesop-bg-color-primary: #fff;
+  --aesop-bg-color-secondary: #f4f4f4;
+  --aesop-color-primary: #000;
+  --aesop-color-secondary: #bbb;
+  --aesop-color-hover: #545454;
+  --aesop-color-accent: #276ef1;
+  --aesop-ring-size: 64px;
+  --aesop-ring-thickness: 6px;
+  --aesop-mode-overflow: hidden;
+  --aesop-mode-height: 100vh;
+  --aesop-main-padding: 3em;
+  --aesop-main-padding-mobile: 1em;
+  --reach-dialog: 1;
+  --aesop-blueprint: #aaa;
+}
+[data-theme="dark"] {
+  --aesop-bg-color-primary: #141414;
+  --aesop-bg-color-secondary: #1f1f1f;
+  --aesop-color-primary: #f6f6f6;
+  --aesop-color-secondary: #bbb;
+  --aesop-color-hover: #e2e2e2;
+  --aesop-color-accent: #276ef1;
+  --aesop-blueprint: #1f1f1f;
+}
+[data-mode="single-scroll"],
+[data-mode="preview"] {
+  --aesop-mode-overflow: visible;
+  --aesop-mode-height: 100%;
+}
+[data-iframed] {
+  --aesop-main-padding: 0;
+  --aesop-main-padding-mobile: 0;
+  --aesop-main-padding: 0;
+}
+
+.aesop-wrapper,
+html,
+body {
+  margin: 0;
+}
+
+[data-iframed]:not([data-iframed="0"]) .aesop-main {
+  display: grid;
+  grid-template-columns: minmax(64px, 1fr) auto minmax(64px, 1fr);
+  overflow: auto;
+  background-color: var(--aesop-blueprint);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size:
+    100px 100px,
+    100px 100px,
+    20px 20px,
+    20px 20px;
+  background-position:
+    -2px -2px,
+    -2px -2px,
+    -1px -1px,
+    -1px -1px;
+}
+
+.aesop-iframe {
+  height: 100%;
+  border: 0;
+  background-color: var(--aesop-bg-color-primary);
+}
+
+[data-iframed]:not([data-iframed="0"]) .aesop-iframe {
+  grid-column: 2;
+  height: calc(100% - 128px);
+  min-height: 500px;
+  margin-top: 64px;
+  margin-bottom: 64px;
+  box-shadow:
+    rgba(0, 0, 0, 0.25) 0px 54px 55px,
+    rgba(0, 0, 0, 0.12) 0px -12px 30px,
+    rgba(0, 0, 0, 0.12) 0px 4px 6px,
+    rgba(0, 0, 0, 0.17) 0px 12px 13px,
+    rgba(0, 0, 0, 0.09) 0px -3px 5px;
+}
+
+.aesop-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1000;
+  width: 100%;
+  height: 100%;
+  background-color: var(--aesop-bg-color-primary);
+}
+
+.aesop-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.aesop-aside img,
+.aesop-aside svg {
+  display: inline;
+  vertical-align: baseline;
+}
+
+.aesop-main {
+  flex: 1 1 auto;
+  padding: var(--aesop-main-padding-mobile);
+}
+
+.aesop-error-content {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  color: var(--aesop-color-primary);
+}
+
+.aesop-link {
+  color: var(--aesop-color-accent);
+}
+
+.aesop-aside {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  background-color: var(--aesop-bg-color-primary);
+  color: var(--aesop-color-primary);
+  padding: 1.5em;
+}
+
+.aesop-aside input {
+  padding: 0.5em 0em;
+  width: 100%;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  border-color: var(--aesop-color-hover);
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-radius: 0;
+  background-color: var(--aesop-bg-color-primary);
+  font-size: 1em;
+  color: var(--aesop-color-primary);
+  margin-bottom: 0.5em;
+}
+
+.aesop-aside input:focus {
+  outline: none;
+  color: var(--aesop-color-accent);
+  border-color: var(--aesop-color-accent);
+}
+
+.aesop-aside ul {
+  padding: 0;
+  margin: 0.8em 0.75em 0 0.75em;
+}
+
+.aesop-aside li {
+  list-style-type: none;
+  margin: 0.8em 0.35em;
+}
+
+.aesop-aside li {
+  list-style-type: none;
+  margin: 0.8em 0.35em;
+}
+
+.aesop-aside li:focus {
+  outline: none;
+}
+
+.aesop-aside li:focus-visible > div {
+  outline: 2px solid var(--aesop-color-accent);
+  outline-offset: 2px;
+}
+
+.aesop-aside a {
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--aesop-color-primary);
+}
+
+.aesop-aside a:hover {
+  color: var(--aesop-color-hover);
+}
+
+.aesop-aside a:focus {
+  outline: none;
+}
+
+.aesop-aside a:focus-visible {
+  outline: 2px solid var(--aesop-color-accent);
+  outline-offset: 2px;
+}
+
+.aesop-aside .aesop-active a {
+  font-weight: 700;
+}
+
+.aesop-addons {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--aesop-color-primary);
+  padding: 0;
+  margin: 0;
+  position: relative;
+  bottom: 0;
+  margin-inline-start: 1em;
+  margin-inline-end: 1em;
+  margin-bottom: 2em;
+}
+
+.aesop-addons ul {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.aesop-addons li {
+  background-color: var(--aesop-bg-color-secondary);
+  box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.16);
+  border-bottom: none;
+  border-top-left-radius: 0.25em;
+  border-top-right-radius: 0.25em;
+  border-bottom-left-radius: 0.25em;
+  border-bottom-right-radius: 0.25em;
+  list-style-type: none;
+  margin: 0.35em;
+  width: auto;
+  height: 2.5em;
+}
+
+.aesop-addons > ul > li > button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  margin: 0;
+  padding: 0.3em;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: normal;
+  cursor: pointer;
+  border-radius: 4px;
+  outline: none;
+}
+
+.aesop-addons > ul > li > button > label {
+  display: block;
+  cursor: pointer;
+  line-height: 24px;
+  font-size: 18px;
+  margin-inline-start: 0.5em;
+  padding-top: 0.1em;
+}
+
+.aesop-addon-modal-body > button {
+  border: 0;
+  font-size: 14px;
+  border-radius: 4px;
+  padding: 0.25em 0.5em;
+  margin: 1em 0em;
+  background: var(--aesop-color-accent);
+  color: #fff;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.aesop-addons > ul > li > button > .aesop-badge {
+  font-style: normal;
+  min-width: 1.6em;
+  margin-left: 1em;
+  height: 1.6em;
+  border-radius: 0.8em;
+  background-color: #fa3e3e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.8em;
+  color: white;
+}
+
+.aesop-addon-modal-body select,
+.aesop-addon-modal-body input,
+.aesop-addon-modal-body textarea {
+  font-size: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--aesop-color-primary);
+  padding: 0.5em 0.75em;
+  margin: 0;
+  background: var(--aesop-bg-color-primary);
+  color: var(--aesop-color-primary);
+}
+
+.aesop-addon-modal-body input[type="range"] {
+  padding: 0;
+  margin: 0 0.5em;
+  vertical-align: middle;
+}
+
+.aesop-addon-modal-body > button:hover {
+  color: #ccc;
+}
+
+.aesop-addon-tooltip {
+  box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.16);
+  display: none;
+  white-space: nowrap;
+  background: var(--aesop-bg-color-secondary);
+  color: var(--aesop-color-primary);
+  border-radius: 4px;
+  margin-top: -96px;
+  inset-inline-start: 5px;
+  padding: 10px;
+  position: absolute;
+  z-index: 1000;
+}
+
+.aesop-addon-source-lineno {
+  display: table-cell;
+  text-align: right;
+  padding-right: 0.25em;
+  padding-left: 0.25em;
+  user-select: none;
+  opacity: 0.5;
+}
+
+.aesop-addons > ul > li > .aesop-active {
+  color: var(--aesop-color-accent);
+}
+
+.aesop-addons > ul > li > .source-active,
+.aesop-addons > ul > li > .width-active {
+  color: var(--aesop-color-accent);
+}
+
+.aesop-addons > ul > li > button:focus-visible {
+  border: 2px solid var(--aesop-color-accent);
+}
+
+.aesop-addons > ul > li > button:hover {
+  box-shadow: none;
+  color: var(--aesop-color-accent);
+}
+
+.aesop-controls-table td {
+  padding: 0.25em 1em 0.25em 0em;
+}
+
+.aesop-controls-table input {
+  margin: 0;
+}
+
+.aesop-controls-table input[type="radio"] {
+  margin-right: 0.3em;
+}
+
+.aesop-controls-table span {
+  margin-right: 1em;
+}
+
+.aesop-controls-table select {
+  min-width: 177px;
+}
+
+.aesop-controls-table textarea {
+  min-width: 172px;
+  min-height: 3em;
+}
+
+.aesop-controls-table {
+  margin-bottom: 1em;
+}
+
+.aesop-ring-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  visibility: hidden;
+  animation: aesop-ring-fadein 1.5s;
+  animation-fill-mode: forwards;
+  animation-delay: 0.5s; /* no spinner flickering for fast load times */
+}
+
+@keyframes aesop-ring-fadein {
+  from {
+    visibility: visible;
+    opacity: 0;
+  }
+  to {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+.aesop-ring {
+  display: inline-block;
+  position: relative;
+  width: var(--aesop-ring-size);
+  height: var(--aesop-ring-size);
+}
+
+.aesop-ring div {
+  box-sizing: border-box;
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: var(--aesop-ring-thickness) solid var(--aesop-color-secondary);
+  border-radius: 50%;
+  animation: aesop-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  border-color: var(--aesop-color-secondary) transparent transparent transparent;
+}
+
+.aesop-ring div:nth-child(1) {
+  animation-delay: -0.45s;
+}
+
+.aesop-ring div:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.aesop-ring div:nth-child(3) {
+  animation-delay: -0.15s;
+}
+
+@keyframes aesop-ring {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+div[data-reach-dialog-content][data-testid="aesop-dialog"] {
+  box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.16);
+  outline: none;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  background-color: var(--aesop-bg-color-secondary);
+  color: var(--aesop-color-primary);
+  border-radius: 4px;
+  padding: 1.2em 2em 0.8em 2em;
+  margin: 21px;
+  position: absolute;
+  bottom: 0px;
+  overflow: none;
+}
+
+div[data-reach-dialog-content][data-testid="aesop-dialog"] a {
+  color: var(--aesop-color-accent);
+}
+
+div[data-reach-dialog-overlay][data-testid="aesop-dialog-overlay"] {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: auto;
+  z-index: 2147483647;
+}
+
+.aesop-button {
+  box-sizing: border-box;
+  box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.16);
+  border: 1px solid var(--aesop-color-secondary);
+  margin: 1px 8px;
+  padding: 0.5em;
+  width: auto;
+  cursor: pointer;
+  overflow: visible;
+  background: inherit;
+  color: inherit;
+  border-radius: 4px;
+  font: inherit;
+  line-height: normal;
+  -webkit-font-smoothing: inherit;
+  -moz-osx-font-smoothing: inherit;
+  -webkit-appearance: none;
+}
+
+.aesop-button:hover {
+  background: var(--aesop-bg-color-secondary);
+  color: var(--aesop-color-accent);
+}
+
+.aesop-button:focus {
+  outline: none;
+}
+
+.aesop-button:focus-visible {
+  border: 2px solid var(--aesop-color-accent) !important;
+  margin: 0px 7px;
+}
+
+q.aesop-code,
+code.aesop-markdown {
+  tab-size: 2;
+  padding: 0.2em 0.4em;
+  margin: 0;
+  line-height: 2;
+  font-size: 85%;
+  background-color: var(--aesop-bg-color-secondary);
+  border: 1px solid var(--aesop-color-hover);
+  color: var(--aesop-color-primary);
+  border-radius: 6px;
+  font-family:
+    SFMono-Regular,
+    Consolas,
+    Liberation Mono,
+    Menlo,
+    monospace;
+}
+
+h1.aesop-markdown,
+h2.aesop-markdown,
+h3.aesop-markdown,
+h4.aesop-markdown,
+h5.aesop-markdown,
+h6.aesop-markdown {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--aesop-color-primary);
+}
+
+p.aesop-markdown,
+ul.aesop-markdown,
+ol.aesop-markdown {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  color: var(--aesop-color-primary);
+}
+
+a.aesop-markdown {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  color: var(--aesop-color-accent);
+}
+
+blockquote.aesop-markdown {
+  border-left: 6px solid var(--aesop-color-secondary);
+  padding-left: 24px;
+  margin-left: 0;
+}
+
+.aesop-addon-modal-body {
+  max-height: 80vh;
+  overflow: auto;
+  tab-size: 2;
+}
+
+.aesop-addon-modal-body ul {
+  list-style: square;
+  overflow: auto;
+  margin: 8px;
+  padding-left: 40px;
+}
+
+.aesop-resize-handle {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  html,
+  body {
+    height: 100%;
+  }
+
+  .aesop-wrapper {
+    min-height: 100%;
+    margin: 0;
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  [data-mode="full"] html,
+  [data-mode="full"] body,
+  [data-mode="full"] .aesop-wrapper {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .aesop-resize-handle {
+    transition: box-shadow 0.15s ease-in;
+    display: block;
+    width: 16px;
+    height: 100%;
+    cursor: col-resize;
+    background-color: var(--aesop-bg-color-secondary);
+  }
+
+  .aesop-resize-handle:hover {
+    box-shadow: inset 3px 0 0 0 var(--aesop-color-accent);
+  }
+
+  [data-reversed] .aesop-resize-handle:hover {
+    box-shadow: inset -3px 0 0 0 var(--aesop-color-accent);
+  }
+
+  .aesop-resize-active {
+    box-shadow: inset 3px 0 0 0 var(--aesop-color-accent);
+  }
+
+  [data-reversed] .aesop-resize-active {
+    box-shadow: inset -3px 0 0 0 var(--aesop-color-accent);
+  }
+
+  .aesop-aside {
+    box-sizing: content-box;
+  }
+
+  .aesop-main {
+    padding: var(--aesop-main-padding);
+    align-self: stretch;
+  }
+
+  .aesop-aside {
+    font-size: 16px;
+    flex: 0 0 12em;
+    padding: 3em 2em;
+    padding-left: calc(2em - 16px);
+    min-width: 15em;
+    background-color: var(--aesop-bg-color-secondary);
+    align-self: stretch;
+  }
+
+  [data-reversed] .aesop-aside {
+    padding-left: 2em;
+    padding-right: calc(2em - 16px);
+  }
+
+  [data-mode="full"] .aesop-main,
+  [data-mode="full"] .aesop-aside {
+    overflow: auto;
+  }
+
+  .aesop-aside ul {
+    margin: 0;
+    user-select: none;
+    margin-inline-start: 0.75em;
+  }
+
+  .aesop-aside li {
+    margin: 0.35em 0.35em;
+    line-height: 18px;
+  }
+
+  .aesop-aside input {
+    line-height: 1;
+    background-color: var(--aesop-bg-color-secondary);
+  }
+
+  .aesop-aside input::placeholder {
+    user-select: none;
+  }
+
+  .aesop-addons {
+    position: fixed;
+    margin-bottom: 0;
+    z-index: 2147483647;
+  }
+
+  .aesop-addons ul {
+    flex-direction: row;
+  }
+
+  .aesop-addons li {
+    margin: 0 0.35em 0 0.35em;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    width: 2.5em;
+  }
+
+  .aesop-addons > ul > li > button > label {
+    display: none;
+  }
+
+  div[data-reach-dialog-content][data-testid="aesop-dialog"] {
+    position: fixed;
+    bottom: 49px;
+    inset-inline-start: 21px;
+    margin-inline-end: 21px;
+    max-width: 40em;
+    margin: 0;
+  }
+
+  .aesop-addons > ul > li > button:hover .aesop-addon-tooltip {
+    display: block;
+  }
+
+  .aesop-addons > ul > li > button > .aesop-badge {
+    position: absolute;
+    margin-left: 3.1em;
+    top: -0.7em;
+    font-size: 0.7em;
+  }
+}

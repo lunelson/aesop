@@ -1,4 +1,4 @@
-import getPlaywrightConfig from "@ladle/playwright-config";
+import getPlaywrightConfig from "aesop-playwright-config";
 
 export default getPlaywrightConfig({
   port: 61100,

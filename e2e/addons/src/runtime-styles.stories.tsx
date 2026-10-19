@@ -1,4 +1,4 @@
-import type { Story } from "@ladle/react";
+import type { Story } from "@lunelson/aesop";
 import { useEffect } from "react";
 
 // Emulates a CSS-in-JS engine (Styletron, Emotion, styled-components):

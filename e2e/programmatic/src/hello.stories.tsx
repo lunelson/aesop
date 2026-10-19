@@ -1,4 +1,4 @@
-import type { Story } from "@ladle/react";
+import type { Story } from "@lunelson/aesop";
 
 export const World: Story = () => {
   return <h1>Hello World</h1>;

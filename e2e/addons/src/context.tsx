@@ -1,8 +1,8 @@
 // @ts-ignore
-import { useLadleContext } from "@ladle/react";
+import { useAesopContext } from "@lunelson/aesop";
 
 function Context() {
-  const { globalState } = useLadleContext();
+  const { globalState } = useAesopContext();
   return <div id="context-div">{JSON.stringify(globalState)}</div>;
 }
 

@@ -1,5 +1,5 @@
-import type { Story } from "@ladle/react";
-import { action } from "@ladle/react";
+import type { Story } from "@lunelson/aesop";
+import { action } from "@lunelson/aesop";
 
 export const Basic: Story<{
   onClick: () => void;

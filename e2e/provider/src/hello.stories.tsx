@@ -1,6 +1,6 @@
-import type { Story } from "@ladle/react";
+import type { Story } from "@lunelson/aesop";
 import { useContext } from "react";
-import { MyContext } from "../.ladle/components";
+import { MyContext } from "../.aesop/components";
 
 export const World: Story = () => {
   const value = useContext(MyContext);

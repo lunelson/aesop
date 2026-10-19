@@ -4,13 +4,13 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "serve": "ladle serve",
-    "build": "ladle build",
+    "serve": "aesop serve",
+    "build": "aesop build",
     "lint": "echo 'no lint'",
     "test": "echo 'no test'"
   },
   "dependencies": {
-    "@ladle/react": "workspace:*",
+    "@lunelson/aesop": "workspace:*",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   }
