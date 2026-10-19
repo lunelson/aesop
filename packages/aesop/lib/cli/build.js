@@ -4,14 +4,12 @@ import { promises as fs } from "fs";
 import path from "path";
 import { performance } from "perf_hooks";
 
-import { globby } from "globby";
-
 import applyCLIConfig from "./apply-cli-config.js";
 import debug from "./debug.js";
 import getAppId from "./get-app-id.js";
 import getFolderSize from "./get-folder-size.js";
 import { getMetaJsonString } from "./vite-plugin/generate/get-meta-json.js";
-import { getEntryData } from "./vite-plugin/parse/get-entry-data.js";
+import { discoverStories } from "./vite-plugin/parse/get-entry-data.js";
 import viteProd from "./vite-prod.js";
 
 /**
@@ -23,9 +21,7 @@ const build = async (params = {}) => {
   process.env["VITE_AESOP_APP_ID"] = getAppId();
   const { configFolder, config } = await applyCLIConfig(params);
   await viteProd(config, configFolder);
-  const entryData = await getEntryData(
-    await globby(Array.isArray(config.stories) ? config.stories : [config.stories]),
-  );
+  const entryData = await discoverStories(config.stories);
   const jsonContent = getMetaJsonString(entryData);
   await fs.writeFile(path.join(process.cwd(), config.outDir, "meta.json"), jsonContent);
   console.log("✓  Meta.json successfully created.");

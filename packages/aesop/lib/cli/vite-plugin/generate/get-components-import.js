@@ -32,14 +32,16 @@ const getExportedNames = (sourceCode, filename) => {
   return names;
 };
 
+const defaultProvider = `export const Provider = ({children}) => /*#__PURE__*/createElement(Fragment, null, children);\n`;
+const defaultStorySourceHeader = `export const StorySourceHeader = ({ path }) => /*#__PURE__*/createElement('div', { style: { paddingTop: "2em" }}, /*#__PURE__*/createElement('code', { className: "aesop-code" }, path));\n`;
+const defaultArgs = `export const args = {};\n`;
+const defaultArgTypes = `export const argTypes = {};\n`;
+export const defaultComponents = `${defaultProvider}${defaultStorySourceHeader}${defaultArgs}${defaultArgTypes}`;
+
 /**
  * @param {string} configFolder
  */
 const getComponents = (configFolder) => {
-  let defaultProvider = `export const Provider = ({children}) => /*#__PURE__*/createElement(Fragment, null, children);\n`;
-  let defaultStorySourceHeader = `export const StorySourceHeader = ({ path }) => /*#__PURE__*/createElement('div', { style: { paddingTop: "2em" }}, /*#__PURE__*/createElement('code', { className: "aesop-code" }, path));\n`;
-  let defaultArgs = `export const args = {};\n`;
-  let defaultArgTypes = `export const argTypes = {};\n`;
   const componentsPaths = [
     path.join(configFolder, "components.tsx"),
     path.join(configFolder, "components.ts"),
@@ -52,7 +54,7 @@ const getComponents = (configFolder) => {
 
   if (!firstFoundComponentsPath) {
     debug(`Custom components.{tsx,ts,jsx,js} not found.`);
-    return `${defaultProvider}${defaultStorySourceHeader}${defaultArgs}${defaultArgTypes}`;
+    return defaultComponents;
   }
 
   const sourceCode = fs.readFileSync(firstFoundComponentsPath, "utf8");
@@ -69,7 +71,7 @@ const getComponents = (configFolder) => {
   if (!isStorySourceHeader && !isProvider && !isArgs && !isArgTypes) {
     return `import '${cleanupWindowsPath(
       path.join(configFolder, filename),
-    )}';\n${defaultProvider}${defaultStorySourceHeader}${defaultArgs}${defaultArgTypes}`;
+    )}';\n${defaultComponents}`;
   }
 
   let output = "";

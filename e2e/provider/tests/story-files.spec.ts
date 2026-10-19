@@ -23,6 +23,25 @@ if (process.env.TYPE === "dev") {
     await expect(page.getByRole("treeitem", { name: "Added" })).toHaveCount(0);
   });
 
+  test("a duplicate story ID shows the error page until it is removed", async ({
+    page,
+    request,
+  }) => {
+    await page.goto("/?story=hello--world");
+    await page.waitForSelector("[data-storyloaded]");
+
+    fs.writeFileSync(
+      file,
+      `export default { title: "Hello" };\nexport const World = () => <p>clash</p>;\n`,
+    );
+    await expect(page.getByRole("heading", { name: /Story discovery failed/ })).toBeVisible();
+    await expect(page.locator("pre")).toContainText("same ID hello--world");
+    expect((await request.get("/meta.json")).status()).toBe(500);
+
+    fs.rmSync(file);
+    await expect(page.locator("[data-storyloaded]")).toBeAttached();
+  });
+
   test("dev server serves meta.json", async ({ request }) => {
     const response = await request.get("/meta.json");
     expect(response.headers()["content-type"]).toContain("application/json");

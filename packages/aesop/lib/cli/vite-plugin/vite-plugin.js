@@ -2,30 +2,25 @@ import fs from "fs";
 import path from "path";
 
 import debugFactory from "debug";
-import { globby } from "globby";
 
 import getAppRoot from "../get-app-root.js";
 import cleanupWindowsPath from "./generate/cleanup-windows-path.js";
+import { defaultComponents } from "./generate/get-components-import.js";
 import getGeneratedList from "./generate/get-generated-list.js";
-import { getEntryData } from "./parse/get-entry-data.js";
-import { detectDuplicateStoryNames, printError } from "./utils.js";
+import { discoverStories } from "./parse/get-entry-data.js";
+import { printError } from "./utils.js";
 
 const debug = debugFactory("aesop:vite");
 
 /**
  * @param errorMessage {string}
  */
-const defaultListModule = (errorMessage) => `
-import { lazy } from "react";
-import * as React from "react";
-export const list = [];
+export const errorListModule = (errorMessage) => `import { createElement, Fragment } from "react";
 export const config = {};
 export const stories = {};
 export const storySource = {};
-export const errorMessage = \`${errorMessage}\`;
-export const Provider = ({ children }) =>
-  /*#__PURE__*/ React.createElement(React.Fragment, null, children);
-`;
+export const errorMessage = ${JSON.stringify(errorMessage)};
+${defaultComponents}`;
 
 /**
  * @param config {import("../../shared/types").Config}
@@ -101,11 +96,11 @@ function aesopPlugin(config, configFolder, mode) {
         debug(`transforming: ${id}`);
         try {
           debug("Initial generation of the list");
-          const entryData = await getEntryData(
-            await globby(Array.isArray(config.stories) ? config.stories : [config.stories]),
+          return await getGeneratedList(
+            await discoverStories(config.stories),
+            configFolder,
+            config,
           );
-          detectDuplicateStoryNames(entryData);
-          return await getGeneratedList(entryData, configFolder, config);
         } catch (/** @type {any} */ e) {
           printError("\nStory discovering failed:\n");
           printError(e);
@@ -113,7 +108,7 @@ function aesopPlugin(config, configFolder, mode) {
           if (mode === "production") {
             process.exit(1);
           }
-          return /** @type {string} */ (defaultListModule(e.message));
+          return errorListModule(e.message);
         }
       }
       return;

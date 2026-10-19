@@ -3,13 +3,13 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 import react from "@vitejs/plugin-react";
-import { globby } from "globby";
 import { mergeConfig } from "vite";
 
 import debug from "./debug.js";
 import getAppRoot from "./get-app-root.js";
 import getUserViteConfig from "./get-user-vite-config.js";
 import devServerPlugin from "./vite-plugin/dev-server.js";
+import { findStoryFiles } from "./vite-plugin/parse/get-entry-data.js";
 import aesopPlugin from "./vite-plugin/vite-plugin.js";
 
 /**
@@ -44,9 +44,9 @@ const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig) => {
     resolve.tsconfigPaths = true;
   }
 
-  const storyEntries = (
-    await globby(Array.isArray(aesopConfig.stories) ? aesopConfig.stories : [aesopConfig.stories])
-  ).map((story) => path.join(process.cwd(), story));
+  const storyEntries = (await findStoryFiles(aesopConfig.stories)).map((story) =>
+    path.join(process.cwd(), story),
+  );
 
   /**
    * @type {import('vite').InlineConfig}

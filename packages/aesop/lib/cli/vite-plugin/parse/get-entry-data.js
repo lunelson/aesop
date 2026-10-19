@@ -2,15 +2,33 @@ import fs from "fs";
 import path from "path";
 
 import debugFactory from "debug";
+import { glob } from "tinyglobby";
 
 import { getFileId } from "../naming-utils.js";
 import parseSource from "../parse-source.js";
-import { IMPORT_ROOT } from "../utils.js";
+import { detectDuplicateStoryNames, IMPORT_ROOT } from "../utils.js";
 import getDefaultExport from "./get-default-export.js";
 import getNamedExports from "./get-named-exports.js";
 import getStorynameAndMeta from "./get-storyname-and-meta.js";
 
 const debug = debugFactory("aesop:vite");
+
+/**
+ * Story file paths relative to the working directory.
+ * @param {string | string[]} stories
+ */
+export const findStoryFiles = (stories) => glob(stories);
+
+/**
+ * Finds, parses and validates every story file. Throws on parse errors and
+ * duplicate story IDs.
+ * @param {string | string[]} stories
+ */
+export const discoverStories = async (stories) => {
+  const entryData = await getEntryData(await findStoryFiles(stories));
+  detectDuplicateStoryNames(entryData);
+  return entryData;
+};
 
 /**
  * @param {string[]} entries
