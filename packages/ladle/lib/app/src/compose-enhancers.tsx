@@ -37,6 +37,7 @@ export default function composeEnhancers(module: any, storyName: string) {
 
   return function RenderDecoratedStory() {
     const { globalState } = useLadleContext();
+    // Per-story wrappers (e.g. the removed MSW addon, see CUTS.md) go here.
     const WithArgs = React.useMemo(
       () =>
         function RenderWithArgs() {

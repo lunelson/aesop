@@ -1,5 +1,5 @@
 import path from "path";
-import react from "@vitejs/plugin-react-swc";
+import react from "@vitejs/plugin-react";
 import fs from "fs";
 import { globby } from "globby";
 import { fileURLToPath } from "url";
@@ -131,6 +131,7 @@ const getBaseViteConfig = async (ladleConfig, configFolder, viteConfig) => {
         ...storyEntries,
       ],
     },
+    // Story-format plugins (e.g. the removed MDX plugin, see CUTS.md) go here.
     plugins: [
       ladlePlugin(ladleConfig, configFolder, viteConfig.mode || ""),
       !hasReactPlugin && !hasReactSwcPlugin && react(),

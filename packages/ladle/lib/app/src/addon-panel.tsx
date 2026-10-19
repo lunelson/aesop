@@ -10,6 +10,7 @@ import { Button as LadleButton } from "./addons/ladle";
 import { Button as WidthButton } from "./addons/width";
 import config from "./get-config";
 
+// Addon buttons are registered here; see CUTS.md for removed addons (a11y).
 type AddonNames = keyof Config["addons"];
 
 const AddonPanel = ({

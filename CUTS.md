@@ -1,0 +1,70 @@
+# Cuts
+
+Features removed from the Ladle baseline when this fork was made. Each entry
+says what the feature did, where it was wired, and where it would plug back in.
+The last upstream commit is `592a3fc` (tajo/ladle `main`, 2026-06-28); any
+removed file can be recovered with `git show 592a3fc:<path>`.
+
+None of these were removed because the idea is wrong. They were removed to keep
+the core small. Anything here can come back, ideally as an opt-in addon that
+installs its own dependencies.
+
+## MDX stories
+
+- **What:** `*.stories.mdx` files compiled to CSF, the `Meta`, `Story` and
+  `Description` doc-block components, `useMDXComponents`, and an `MDXProvider`
+  that highlighted code blocks in stories.
+- **Wiring:** `lib/cli/vite-plugin/mdx-plugin.js` (Vite plugin),
+  `lib/cli/vite-plugin/mdx-to-stories.js` (MDX output to CSF, Babel),
+  `parse/get-entry-data.js` (`.mdx` branch), `app/src/story.tsx`
+  (`MDXProvider`), `app/exports.ts`.
+- **Dependencies dropped:** `@mdx-js/mdx`, `@mdx-js/react`, `remark-gfm`,
+  `rehype-raw`, `rehype-class-names`, `vfile`, `source-map`.
+- **Plug-in points:** the `plugins` array in `lib/cli/vite-base.js`, and the
+  story-module parse step in `parse/get-entry-data.js`.
+
+## MSW (Mock Service Worker)
+
+- **What:** per-story `msw` request handlers, a worker started in the browser,
+  the `msw-node` API export, and a step that copied `mockServiceWorker.js` into
+  `publicDir`.
+- **Wiring:** `app/src/msw.tsx` (a wrapper around each story),
+  `app/src/compose-enhancers.tsx`, `lib/cli/copy-msw-worker.js`,
+  `api/msw-node.js`, `msw` aliases and `optimizeDeps` entries in `vite-base.js`,
+  `addons.msw` config.
+- **Plug-in points:** the story wrapper chain in `compose-enhancers.tsx` (the
+  `RenderWithArgs` component), and the `plugins`/`optimizeDeps` lists in
+  `vite-base.js`.
+
+## a11y addon (axe-core)
+
+- **What:** a panel button that ran `axe-core` against the rendered story and
+  listed violations, re-running on story hot updates.
+- **Wiring:** `app/src/addons/a11y.tsx`, `app/src/addon-panel.tsx`, the `a11y`
+  hotkey, `addons.a11y` config, an `axe-core` alias pointing at an empty module
+  when disabled (`lib/cli/empty-module.js`), and an `optimizeDeps` entry.
+- **Kept:** the `axe-playwright` check of our own UI in the `addons` e2e suite.
+- **Plug-in points:** the button list in `addon-panel.tsx`, and the `watchers`
+  in `app/src/story-hmr.ts`, which every story module notifies on hot update
+  (a11y was the only subscriber). For a heavy optional dependency, load it with
+  a lazy `import()` inside the addon, the way a11y loaded `axe-core`.
+
+## `@vitejs/plugin-react-swc` fallback
+
+- **What:** when the user's Vite config had no React plugin, Ladle added
+  `@vitejs/plugin-react-swc`.
+- **Now:** the fallback is `@vitejs/plugin-react`, which is Oxc-based on Vite 8. A user who configures `plugin-react-swc` themselves is still detected and
+  left alone.
+
+## Docusaurus website
+
+- **What:** the `packages/website` documentation site (ladle.dev).
+- **Now:** documentation lives in the README.
+
+## baseweb e2e fixture
+
+- **What:** a suite that rendered Base Web components (Styletron CSS-in-JS)
+  with and without the width iframe.
+- **Now:** its generic coverage, runtime-injected styles and `CSSStyleSheet`
+  rules mirrored into the iframe by `synchronize-head.tsx`, lives in
+  `e2e/addons` as the dependency-free `runtime-styles` story and spec.

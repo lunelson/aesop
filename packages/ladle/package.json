@@ -44,7 +44,6 @@
     "@babel/types": "^8.0.0",
     "@ladle/react-context": "^1.0.1",
     "@vitejs/plugin-react": "^6.0.3",
-    "@vitejs/plugin-react-swc": "^4.3.1",
     "boxen": "^8.0.1",
     "chokidar": "^5.0.0",
     "classnames": "^2.5.1",
