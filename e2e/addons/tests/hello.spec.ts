@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("navigate to a different story through useLink", async ({ page }) => {
+test("navigate to a different story through linkTo", async ({ page }) => {
   await page.goto("/?story=hello--world");
   const button = page.locator("#btn");
   await button.click();

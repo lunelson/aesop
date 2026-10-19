@@ -43,8 +43,3 @@ export const getMetaJson = (entryData) => {
  * @param entryData {import('../../../shared/types').EntryData}
  */
 export const getMetaJsonString = (entryData) => JSON.stringify(getMetaJson(entryData), null, "  ");
-
-/**
- * @param entryData {import('../../../shared/types').EntryData}
- */
-export const getMetaJsonObject = (entryData) => getMetaJson(entryData);

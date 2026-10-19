@@ -1,6 +1,6 @@
 import path from "path";
 
-import { getMetaJsonObject } from "./generate/get-meta-json.js";
+import { getMetaJson } from "./generate/get-meta-json.js";
 import { RESOLVED_GENERATED_LIST_ID } from "./generated-list-id.js";
 import { discoverStories, findStoryFiles } from "./parse/get-entry-data.js";
 
@@ -38,7 +38,7 @@ export default function devServerPlugin(config) {
         const url = (req.url ?? "/").split("?")[0];
         if (req.method === "GET" && url === `${base}meta.json`) {
           try {
-            const metaJson = getMetaJsonObject(await discoverStories(storyGlobs));
+            const metaJson = getMetaJson(await discoverStories(storyGlobs));
             res.setHeader("Content-Type", "application/json; charset=utf-8");
             res.end(JSON.stringify(metaJson));
           } catch (error) {
@@ -60,11 +60,6 @@ export default function devServerPlugin(config) {
             return;
           }
         }
-        if (req.method === "HEAD") {
-          res.statusCode = 200;
-          res.end();
-          return;
-        }
         next();
       });
 
@@ -75,7 +70,7 @@ export default function devServerPlugin(config) {
         const files = await findStoryFiles(storyGlobs);
         let checksum;
         try {
-          const metaJson = getMetaJsonObject(await discoverStories(storyGlobs));
+          const metaJson = getMetaJson(await discoverStories(storyGlobs));
           for (const story of Object.values(metaJson.stories)) {
             story.locStart = 0;
             story.locEnd = 0;

@@ -18,25 +18,47 @@
   },
   "files": [
     "lib",
-    "api",
     "typings-for-build"
   ],
   "type": "module",
   "types": "./lib/app/exports.ts",
   "exports": {
     ".": "./lib/app/exports.ts",
-    "./serve": "./api/serve.js",
-    "./preview": "./api/preview.js",
-    "./build": "./api/build.js",
-    "./meta": "./api/meta.js"
+    "./serve": "./lib/cli/serve.js",
+    "./preview": "./lib/cli/preview.js",
+    "./build": "./lib/cli/build.js",
+    "./meta": "./lib/cli/get-meta.js"
   },
   "publishConfig": {
+    "types": "./typings-for-build/app/exports.d.ts",
+    "exports": {
+      ".": {
+        "types": "./typings-for-build/app/exports.d.ts",
+        "default": "./lib/app/exports.ts"
+      },
+      "./serve": {
+        "types": "./typings-for-build/cli/serve.d.ts",
+        "default": "./lib/cli/serve.js"
+      },
+      "./preview": {
+        "types": "./typings-for-build/cli/preview.d.ts",
+        "default": "./lib/cli/preview.js"
+      },
+      "./build": {
+        "types": "./typings-for-build/cli/build.d.ts",
+        "default": "./lib/cli/build.js"
+      },
+      "./meta": {
+        "types": "./typings-for-build/cli/get-meta.d.ts",
+        "default": "./lib/cli/get-meta.js"
+      }
+    },
     "access": "public"
   },
   "scripts": {
     "cli": "node ./lib/cli/cli.js",
     "serve": "node ./lib/cli/cli.js serve",
-    "types": "tsc --project tsconfig.typesoutput.json && cp ./typings-for-build/app/exports.d.ts ./typings-for-build/app/exports.d.cts && cp -r -n ./lib/app ./typings-for-build/ || true && ./scripts/update-index-path.js"
+    "types": "rm -rf typings-for-build && tsc -p tsconfig.typesoutput.json"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^6.0.3",

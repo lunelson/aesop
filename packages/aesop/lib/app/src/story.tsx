@@ -6,9 +6,9 @@ import { ActionType } from "../../shared/types";
 import { ModeState } from "../../shared/types";
 import { resolveMetaWidth } from "./addons/width";
 import ErrorBoundary from "./error-boundary";
+import { Frame } from "./frame";
 import config from "./get-config";
 import { Ring } from "./icons";
-import { Frame } from "./iframe";
 import { set, reset } from "./mock-date";
 import StoryNotFound from "./story-not-found";
 import SynchronizeHead from "./synchronize-head";
@@ -28,13 +28,7 @@ const StoryFrame = ({
 }) => {
   if ((!active && width === 0) || mode === ModeState.Preview) return children;
   return (
-    <Frame
-      title={`Story ${story}`}
-      initialContent={`<!DOCTYPE html><html><head><base target="_parent" /></head><body style="margin:0"><div id="root"></div></body></html>`}
-      mountTarget="#root"
-      className="aesop-iframe"
-      style={{ width: width || "100%" }}
-    >
+    <Frame title={`Story ${story}`} width={width}>
       {children}
     </Frame>
   );

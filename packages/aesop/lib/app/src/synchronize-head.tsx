@@ -1,33 +1,55 @@
-// detecting parent's document.head changes, so we can apply the same CSS for
-// the iframe, for CSS in JS using CSSStyleSheet API we transform it into
-// style tags and append them to the iframe's document.head
-// also re-fire hotkeys events from iframe to parent
+// copies the parent's <style>/<link> stylesheets into the iframe as
+// document.head changes, mirrors rules CSS-in-JS writes through the CSSOM,
+// and re-fires hotkey events from the iframe to the parent
 
 import * as React from "react";
 
-import { useFrame } from "./iframe";
+import { useFrame } from "./frame";
 import { redirectKeyup, redirectKeydown } from "./redirect-events";
-const CSS_ATTR = "data-debug-css";
+const CSS_ATTR = "data-mirrored-css";
 
-function addStyleElement(rule: string, doc: Document, index?: number): number {
-  const existingTags = doc.head.querySelectorAll(`style[${CSS_ATTR}]`);
-  const tag = doc.createElement("style");
-  tag.setAttribute(CSS_ATTR, "true");
-  tag.appendChild(doc.createTextNode(rule));
-  if (index && existingTags[index]) {
-    existingTags[index].after(tag);
-    return index + 1;
-  } else {
-    doc.head.appendChild(tag);
-    return existingTags.length;
-  }
-}
-
-function deleteStyleElement(doc: Document, index?: number) {
-  const existingTags = doc.head.querySelectorAll(`style[${CSS_ATTR}]`);
-  if (index != undefined && existingTags[index]) {
-    existingTags[index].remove();
-  }
+/**
+ * Keeps a copy of each parent-document stylesheet written through the CSSOM
+ * in the iframe, with the same rule indexes as the source sheet.
+ */
+function createSheetMirror(iframeDocument: Document) {
+  const mirrors = new WeakMap<CSSStyleSheet, CSSStyleSheet>();
+  const isParentSheet = (sheet: CSSStyleSheet) => sheet.ownerNode?.ownerDocument === document;
+  const mirrorOf = (sheet: CSSStyleSheet) => {
+    let mirror = mirrors.get(sheet);
+    if (!mirror) {
+      const tag = iframeDocument.createElement("style");
+      tag.setAttribute(CSS_ATTR, "");
+      iframeDocument.head.appendChild(tag);
+      mirror = tag.sheet as CSSStyleSheet;
+      for (const rule of sheet.cssRules) mirror.insertRule(rule.cssText, mirror.cssRules.length);
+      mirrors.set(sheet, mirror);
+    }
+    return mirror;
+  };
+  return {
+    /** Mirrors sheets whose rules only exist in the CSSOM, not in their text. */
+    mirrorExisting() {
+      for (const sheet of document.styleSheets) {
+        const owner = sheet.ownerNode;
+        if (
+          owner instanceof HTMLStyleElement &&
+          !owner.textContent?.trim() &&
+          sheet.cssRules.length
+        ) {
+          mirrorOf(sheet);
+        }
+      }
+    },
+    inserted(sheet: CSSStyleSheet, rule: string, index: number) {
+      if (!isParentSheet(sheet)) return;
+      if (mirrors.has(sheet)) mirrorOf(sheet).insertRule(rule, index);
+      else mirrorOf(sheet);
+    },
+    deleted(sheet: CSSStyleSheet, index: number) {
+      mirrors.get(sheet)?.deleteRule(index);
+    },
+  };
 }
 
 const SynchronizeHead = ({
@@ -65,29 +87,28 @@ const SynchronizeHead = ({
   };
 
   React.useEffect(() => {
+    if (!active || iframeDocument === document) return;
+    const mirror = createSheetMirror(iframeDocument);
+    mirror.mirrorExisting();
+    const proto = window.CSSStyleSheet.prototype;
     // oxlint-disable-next-line typescript/unbound-method
-    const originalInsertRule = window.CSSStyleSheet.prototype.insertRule;
+    const originalInsertRule = proto.insertRule;
     // oxlint-disable-next-line typescript/unbound-method
-    const originalDeleteRule = window.CSSStyleSheet.prototype.deleteRule;
+    const originalDeleteRule = proto.deleteRule;
 
-    window.CSSStyleSheet.prototype.insertRule = function (rule, index) {
-      const retVal = addStyleElement(rule, document, index);
-      if (active && iframeDocument) {
-        return addStyleElement(rule, iframeDocument, index);
-      }
-      return retVal;
+    proto.insertRule = function (rule, index) {
+      const inserted = originalInsertRule.call(this, rule, index);
+      mirror.inserted(this, rule, inserted);
+      return inserted;
     };
-
-    window.CSSStyleSheet.prototype.deleteRule = function (index) {
-      deleteStyleElement(document, index);
-      if (active && iframeDocument) {
-        deleteStyleElement(iframeDocument, index);
-      }
+    proto.deleteRule = function (index) {
+      originalDeleteRule.call(this, index);
+      mirror.deleted(this, index);
     };
 
     return () => {
-      window.CSSStyleSheet.prototype.insertRule = originalInsertRule;
-      window.CSSStyleSheet.prototype.deleteRule = originalDeleteRule;
+      proto.insertRule = originalInsertRule;
+      proto.deleteRule = originalDeleteRule;
     };
   }, [active, iframeDocument]);
 

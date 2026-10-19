@@ -29,12 +29,6 @@ export { useAesopContext, ActionType, ThemeState, ModeState };
 export type { StoryDecorator, Args, ArgType, ArgTypes, StoryParameters };
 export type ControlType = ArgControlType;
 
-// deprecated, linkTo is just easier to use
-export const useLink = () => {
-  const { dispatch } = useAesopContext();
-  return (value: string) => dispatch({ type: ActionType.UpdateStory, value });
-};
-
 export const linkTo = (value: string) => {
   const dispatch = (window as any).aesopDispatch as React.Dispatch<GlobalAction>;
   return () => dispatch({ type: ActionType.UpdateStory, value });

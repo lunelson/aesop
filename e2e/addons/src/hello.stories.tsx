@@ -1,15 +1,14 @@
 import type { Story } from "@lunelson/aesop";
-import { useLink } from "@lunelson/aesop";
+import { linkTo } from "@lunelson/aesop";
 
 import Context from "./context";
 
 export const World: Story = () => {
-  const link = useLink();
   return (
     <>
       <Context />
       <h1>Hello World</h1>
-      <button id="btn" onClick={() => link("hello--linked")}>
+      <button id="btn" onClick={linkTo("hello--linked")}>
         Go to Linked Story
       </button>
     </>
