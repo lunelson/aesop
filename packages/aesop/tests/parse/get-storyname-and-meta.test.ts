@@ -4,9 +4,7 @@ import getStorynameAndMeta from "../../lib/cli/vite-plugin/parse/get-storyname-a
 import { parseWithFn, getOutput } from "./utils";
 
 test("No storyName or meta", async () => {
-  expect(parseWithFn(`export default {}`, {}, getStorynameAndMeta, "Program")).toEqual(
-    getOutput({}),
-  );
+  expect(parseWithFn(`export default {}`, {}, getStorynameAndMeta)).toEqual(getOutput({}));
 });
 
 test("Storynames defined", async () => {
@@ -20,7 +18,6 @@ storyB.storyName = 'storyRenamedB';
 `,
       {},
       getStorynameAndMeta,
-      "Program",
     ),
   ).toEqual(
     getOutput({
@@ -48,7 +45,6 @@ storyB.meta = {
 `,
       {},
       getStorynameAndMeta,
-      "Program",
     ),
   ).toEqual(
     getOutput({
@@ -74,7 +70,6 @@ storyA.storyName = true;
 `,
       {},
       getStorynameAndMeta,
-      "Program",
     ),
   ).toThrow(`storyA.storyName in file.js must be a string literal.`);
 });
@@ -88,7 +83,6 @@ storyA.meta = true;
 `,
       {},
       getStorynameAndMeta,
-      "Program",
     ),
   ).toThrow(`storyA.meta in file.js must be an object expression.`);
 });
@@ -104,7 +98,17 @@ storyA.meta = {
 `,
       {},
       getStorynameAndMeta,
-      "Program",
     ),
   ).toThrow(`storyA.meta in file.js must be serializable.`);
+});
+
+test("Meta with as const", async () => {
+  expect(
+    parseWithFn(
+      `Cat.meta = { size: -2, tags: ["a"] } as const;`,
+      {},
+      getStorynameAndMeta,
+      "foo.stories.ts",
+    ),
+  ).toEqual(getOutput({ namedExportToMeta: { Cat: { size: -2, tags: ["a"] } } }));
 });

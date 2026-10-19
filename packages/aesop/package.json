@@ -39,12 +39,6 @@
     "types": "tsc --project tsconfig.typesoutput.json && cp ./typings-for-build/app/exports.d.ts ./typings-for-build/app/exports.d.cts && cp -r -n ./lib/app ./typings-for-build/ || true && ./scripts/update-index-path.js"
   },
   "dependencies": {
-    "@babel/code-frame": "^8.0.0",
-    "@babel/generator": "^8.0.0",
-    "@babel/parser": "^8.0.0",
-    "@babel/template": "^8.0.0",
-    "@babel/traverse": "^8.0.0",
-    "@babel/types": "^8.0.0",
     "@vitejs/plugin-react": "^6.0.3",
     "boxen": "^8.0.1",
     "classnames": "^2.5.1",
@@ -59,10 +53,6 @@
     "vite": "^8.1.0"
   },
   "devDependencies": {
-    "@types/babel__code-frame": "^7.27.0",
-    "@types/babel__generator": "^7.27.0",
-    "@types/babel__template": "^7.4.4",
-    "@types/babel__traverse": "^7.28.0",
     "@types/debug": "^4.1.13",
     "@types/node": "^26.0.1",
     "react": "^19.2.7",

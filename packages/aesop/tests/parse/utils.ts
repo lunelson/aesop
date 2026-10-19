@@ -1,6 +1,4 @@
-import traverse from "@babel/traverse";
-
-import getAst from "../../lib/cli/vite-plugin/get-ast.js";
+import parseSource from "../../lib/cli/vite-plugin/parse-source.js";
 import type { ParsedStoriesResult } from "../../lib/shared/types";
 
 export const getOutput = (input: Partial<ParsedStoriesResult>): ParsedStoriesResult => ({
@@ -22,13 +20,10 @@ export const getOutput = (input: Partial<ParsedStoriesResult>): ParsedStoriesRes
 export const parseWithFn = (
   code: string,
   input: Partial<ParsedStoriesResult>,
-  fn: any,
-  visitor: string,
+  fn: (result: ParsedStoriesResult, parsed: ReturnType<typeof parseSource>) => void,
   filename = "foo.stories.js",
 ): ParsedStoriesResult => {
-  const end = structuredClone(getOutput(input));
-  (traverse as any)(getAst(code, filename) as any, {
-    [visitor]: fn.bind(this, end),
-  });
-  return end;
+  const result = structuredClone(getOutput(input));
+  fn(result, parseSource(code, filename));
+  return result;
 };

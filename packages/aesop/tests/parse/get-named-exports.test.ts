@@ -4,9 +4,7 @@ import getNamedExports from "../../lib/cli/vite-plugin/parse/get-named-exports.j
 import { parseWithFn, getOutput } from "./utils";
 
 test("No named exports", async () => {
-  expect(parseWithFn(`export default {}`, {}, getNamedExports, "ExportNamedDeclaration")).toEqual(
-    getOutput({}),
-  );
+  expect(parseWithFn(`export default {}`, {}, getNamedExports)).toEqual(getOutput({}));
 });
 
 test("Basic named exports", async () => {
@@ -17,7 +15,6 @@ test("Basic named exports", async () => {
       `,
       {},
       getNamedExports,
-      "ExportNamedDeclaration",
     ),
   ).toEqual(
     getOutput({
@@ -42,15 +39,7 @@ test("Basic named exports", async () => {
 });
 
 test("Basic named exports in typescript", async () => {
-  expect(
-    parseWithFn(
-      `export const MyStory = () => null;`,
-      {},
-      getNamedExports,
-      "ExportNamedDeclaration",
-      "foo.tsx",
-    ),
-  ).toEqual(
+  expect(parseWithFn(`export const MyStory = () => null;`, {}, getNamedExports, "foo.tsx")).toEqual(
     getOutput({
       stories: [
         {
@@ -75,7 +64,6 @@ test("Named export renamed through storyNames", async () => {
         },
       },
       getNamedExports,
-      "ExportNamedDeclaration",
     ),
   ).toEqual(
     getOutput({
@@ -107,7 +95,6 @@ test("Named export with added story meta", async () => {
         },
       },
       getNamedExports,
-      "ExportNamedDeclaration",
     ),
   ).toEqual(
     getOutput({
@@ -148,7 +135,6 @@ test("Named export with added default meta", async () => {
         },
       },
       getNamedExports,
-      "ExportNamedDeclaration",
     ),
   ).toEqual(
     getOutput({
@@ -196,7 +182,6 @@ test("Named export with added default and story meta", async () => {
         },
       },
       getNamedExports,
-      "ExportNamedDeclaration",
     ),
   ).toEqual(
     getOutput({
@@ -236,12 +221,7 @@ test("Named export with added default and story meta", async () => {
 
 test("Class Named Export", async () => {
   expect(
-    parseWithFn(
-      `export class MyClassStory extends React.Component { }`,
-      {},
-      getNamedExports,
-      "ExportNamedDeclaration",
-    ),
+    parseWithFn(`export class MyClassStory extends React.Component { }`, {}, getNamedExports),
   ).toEqual(
     getOutput({
       stories: [
@@ -258,14 +238,7 @@ test("Class Named Export", async () => {
 });
 
 test("Function Named Export", async () => {
-  expect(
-    parseWithFn(
-      `export function FunctionStory() { }`,
-      {},
-      getNamedExports,
-      "ExportNamedDeclaration",
-    ),
-  ).toEqual(
+  expect(parseWithFn(`export function FunctionStory() { }`, {}, getNamedExports)).toEqual(
     getOutput({
       stories: [
         {
@@ -290,7 +263,6 @@ export {
 };`,
       {},
       getNamedExports,
-      "ExportNamedDeclaration",
     ),
   ).toEqual(
     getOutput({
@@ -312,4 +284,26 @@ export {
       ],
     }),
   );
+});
+
+test("Type-only exports are not stories", async () => {
+  expect(
+    parseWithFn(
+      `export type Props = { a: string };
+export interface Other {}
+export type { Props as P };
+export const Story = () => null;`,
+      {},
+      getNamedExports,
+      "foo.stories.tsx",
+    ).stories.map((story) => story.namedExport),
+  ).toEqual(["Story"]);
+});
+
+test("Every declarator in an export is a story", async () => {
+  expect(
+    parseWithFn(`export const A = () => null, B = () => null;`, {}, getNamedExports).stories.map(
+      (story) => story.namedExport,
+    ),
+  ).toEqual(["A", "B"]);
 });

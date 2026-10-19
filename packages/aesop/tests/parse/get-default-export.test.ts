@@ -4,9 +4,7 @@ import getDefaultExport from "../../lib/cli/vite-plugin/parse/get-default-export
 import { parseWithFn, getOutput } from "./utils";
 
 test("No default export", async () => {
-  expect(
-    parseWithFn(`const haha = true;`, {}, getDefaultExport, "ExportDefaultDeclaration"),
-  ).toEqual(
+  expect(parseWithFn(`const haha = true;`, {}, getDefaultExport)).toEqual(
     getOutput({
       exportDefaultProps: { title: undefined, meta: undefined },
     }),
@@ -14,14 +12,7 @@ test("No default export", async () => {
 });
 
 test("Get default export title", async () => {
-  expect(
-    parseWithFn(
-      `export default { title: 'Title'}`,
-      {},
-      getDefaultExport,
-      "ExportDefaultDeclaration",
-    ),
-  ).toEqual(
+  expect(parseWithFn(`export default { title: 'Title'}`, {}, getDefaultExport)).toEqual(
     getOutput({
       exportDefaultProps: { title: "Title", meta: undefined },
     }),
@@ -30,12 +21,7 @@ test("Get default export title", async () => {
 
 test("Get default export meta", async () => {
   expect(
-    parseWithFn(
-      `export default { meta: { some: 'foo', flag: true } }`,
-      {},
-      getDefaultExport,
-      "ExportDefaultDeclaration",
-    ),
+    parseWithFn(`export default { meta: { some: 'foo', flag: true } }`, {}, getDefaultExport),
   ).toEqual(
     getOutput({
       exportDefaultProps: {
@@ -52,7 +38,6 @@ test("Get simple reference ", async () => {
       `const params = { meta: { some: 'foo', flag: true } }; export default params;`,
       {},
       getDefaultExport,
-      "ExportDefaultDeclaration",
     ),
   ).toEqual(
     getOutput({
@@ -65,14 +50,32 @@ test("Get simple reference ", async () => {
 });
 
 test("Throw an error if default export is not serializable", async () => {
-  expect(() =>
+  expect(() => parseWithFn(`export default { title: () => true }`, {}, getDefaultExport)).toThrow(
+    `Can't parse the default title and meta of file.js. Meta must be serializable and title a string literal.`,
+  );
+});
+
+test("Unwrap satisfies on a referenced default export", async () => {
+  expect(
     parseWithFn(
-      `export default { title: () => true }`,
+      `const meta = { title: "Title", meta: { a: 1 } } satisfies StoryDefault;\nexport default meta;`,
       {},
       getDefaultExport,
-      "ExportDefaultDeclaration",
+      "foo.stories.tsx",
     ),
-  ).toThrow(
-    `Can't parse the default title and meta of file.js. Meta must be serializable and title a string literal.`,
+  ).toEqual(getOutput({ exportDefaultProps: { title: "Title", meta: { a: 1 } } }));
+});
+
+test("Keep quotes and backslashes in meta strings as written", async () => {
+  expect(
+    parseWithFn(`export default { meta: { label: 'Say "hi" \\\\ bye' } }`, {}, getDefaultExport),
+  ).toEqual(
+    getOutput({ exportDefaultProps: { title: undefined, meta: { label: 'Say "hi" \\ bye' } } }),
+  );
+});
+
+test("Ignore default exports that are not objects", async () => {
+  expect(parseWithFn(`export default function Page() {}`, {}, getDefaultExport)).toEqual(
+    getOutput({}),
   );
 });

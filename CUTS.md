@@ -76,6 +76,18 @@ installs its own dependencies.
   routes (`meta.json`, `base` redirects) are a `configureServer` middleware in
   `lib/cli/vite-plugin/dev-server.js`, which also watches story files.
 
+## Babel story parsing and Flow
+
+- **What:** story files were parsed with `@babel/parser` (with the `flow`
+  plugin for `.js`/`.jsx`), walked with `@babel/traverse`, and the generated
+  story list was built with `@babel/generator` and `@babel/template`.
+- **Now:** stories are parsed with Vite's bundled Oxc parser
+  (`lib/cli/vite-plugin/parse-source.js`) and the virtual module is emitted as
+  plain strings. Oxc has no Flow support, so Flow-annotated `.js` stories no
+  longer parse; `.js`/`.jsx` are parsed as JSX and `.ts`/`.tsx` as TSX.
+- **Plug-in points:** `parseSource`, which could strip Flow types (for example
+  with `flow-remove-types`) before parsing.
+
 ## Docusaurus website
 
 - **What:** the `packages/website` documentation site (ladle.dev).

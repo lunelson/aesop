@@ -1,9 +1,13 @@
 import merge from "../../../shared/merge.js";
 import { getEncodedStoryName, storyDelimiter, titleToFileId, kebabCase } from "../naming-utils.js";
 
+const TYPE_ONLY_DECLARATIONS = new Set(["TSTypeAliasDeclaration", "TSInterfaceDeclaration"]);
+
 /**
+ * Turns every value export into a story.
+ *
  * @param {import('../../../shared/types').ParsedStoriesResult} result
- * @param {any} astPath
+ * @param {import('../parse-source.js').ParsedSource} parsed
  */
 const getNamedExports = (
   {
@@ -15,7 +19,7 @@ const getNamedExports = (
     stories,
     entry,
   },
-  astPath,
+  { program, lineAt },
 ) => {
   /**
    * @param {any} namedExportDeclaration
@@ -54,40 +58,41 @@ const getNamedExports = (
       storyId,
       componentName,
       namedExport,
-      locStart: namedExportDeclaration.loc.start.line,
-      locEnd: namedExportDeclaration.loc.end.line,
+      locStart: lineAt(namedExportDeclaration.start),
+      locEnd: lineAt(namedExportDeclaration.end),
     };
     return story;
   };
 
-  /**
-   * @type {string}
-   */
-  // Inline exports, such as: export const Story = () => <h1>Export List</h1>;
-  if (astPath.node?.declaration?.type) {
-    let namedExport;
-    const namedExportDeclaration = astPath.node?.declaration;
-    if (namedExportDeclaration.type === "ClassDeclaration") {
-      namedExport = namedExportDeclaration.id.name;
-    } else if (namedExportDeclaration.type === "VariableDeclaration") {
-      namedExport = namedExportDeclaration.declarations[0].id.name;
-    } else if (namedExportDeclaration.type === "FunctionDeclaration") {
-      namedExport = namedExportDeclaration.id.name;
+  for (const node of program.body) {
+    if (node.type !== "ExportNamedDeclaration" || node.exportKind === "type") continue;
+    const declaration = /** @type {any} */ (node.declaration);
+    if (declaration) {
+      // Inline exports, such as: export const Story = () => <h1>Export List</h1>;
+      if (TYPE_ONLY_DECLARATIONS.has(declaration.type) || declaration.declare) continue;
+      if (declaration.type === "VariableDeclaration") {
+        for (const declarator of declaration.declarations) {
+          if (declarator.id.type !== "Identifier") {
+            throw new Error(`Named export in ${entry} must be variable, class or function.`);
+          }
+          stories.push(namedExportToStory(declaration, declarator.id.name));
+        }
+      } else if (
+        declaration.type === "ClassDeclaration" ||
+        declaration.type === "FunctionDeclaration"
+      ) {
+        stories.push(namedExportToStory(declaration, declaration.id.name));
+      } else {
+        throw new Error(`Named export in ${entry} must be variable, class or function.`);
+      }
     } else {
-      throw new Error(`Named export in ${entry} must be variable, class or function.`);
+      // Export lists, such as: export { story, story as storyRenamed };
+      for (const specifier of /** @type {any[]} */ (node.specifiers)) {
+        if (specifier.exportKind === "type") continue;
+        const namedExport = specifier.exported.name ?? specifier.exported.value;
+        stories.push(namedExportToStory(specifier, namedExport));
+      }
     }
-    const story = namedExportToStory(namedExportDeclaration, namedExport);
-    stories.push(story);
-  } else if (astPath.node?.specifiers.length > 0) {
-    // It's an export block export, such as: { story, story as storyRenamed };
-    astPath.node?.specifiers.forEach(
-      /** type * @param {any} specifier */
-      (specifier) => {
-        const namedExport = specifier.exported.name;
-        const story = namedExportToStory(specifier, namedExport);
-        stories.push(story);
-      },
-    );
   }
 };
 

@@ -1,10 +1,9 @@
 import path from "path";
 
-import * as t from "@babel/types";
-
-import { template, generate } from "../babel.js";
 import { IMPORT_ROOT } from "../utils.js";
 import cleanupWindowsPath from "./cleanup-windows-path.js";
+
+const IDENTIFIER = /^[\p{ID_Start}$_][\p{ID_Continue}$\u200C\u200D]*$/u;
 
 /**
  * @param entryData {import('../../../shared/types').EntryData}
@@ -12,22 +11,16 @@ import cleanupWindowsPath from "./cleanup-windows-path.js";
 const getStoryImports = (entryData) => {
   let storyImports = `import { lazy, createElement, Fragment } from "react";\n`;
   storyImports += `import composeEnhancers from "/src/compose-enhancers";\n`;
-  const lazyImport = template(`
-    const %%component%% = lazy(() =>
-     import(%%source%%).then((module) => {
-        return { default: composeEnhancers(module, %%story%%) };
-      })
-    );
-  `);
 
   Object.keys(entryData).forEach((entry) => {
+    const source = JSON.stringify(cleanupWindowsPath(path.join(IMPORT_ROOT, entry)));
     entryData[entry].stories.forEach(({ componentName, namedExport }) => {
-      const ast = lazyImport({
-        source: t.stringLiteral(cleanupWindowsPath(path.join(IMPORT_ROOT, entry))),
-        component: t.identifier(componentName),
-        story: t.stringLiteral(namedExport),
-      });
-      storyImports += `\n${generate(ast).code}`;
+      if (!IDENTIFIER.test(componentName)) {
+        throw new Error(
+          `Story "${namedExport}" in ${entry} can't be encoded as "${componentName}".`,
+        );
+      }
+      storyImports += `\nconst ${componentName} = lazy(() => import(${source}).then((module) => ({ default: composeEnhancers(module, ${JSON.stringify(namedExport)}) })));`;
     });
   });
 

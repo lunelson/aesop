@@ -3,9 +3,8 @@ import path from "path";
 
 import debugFactory from "debug";
 
-import { traverse } from "../babel.js";
-import getAst from "../get-ast.js";
 import { getFileId } from "../naming-utils.js";
+import parseSource from "../parse-source.js";
 import { IMPORT_ROOT } from "../utils.js";
 import getDefaultExport from "./get-default-export.js";
 import getNamedExports from "./get-named-exports.js";
@@ -47,17 +46,10 @@ export const getSingleEntry = async (entry) => {
     storySource: code.replace(/\r/g, ""),
     fileId: getFileId(entry),
   };
-  //@ts-ignore
-  const ast = getAst(code, entry);
-  traverse(ast, {
-    Program: getStorynameAndMeta.bind(this, result),
-  });
-  traverse(ast, {
-    ExportDefaultDeclaration: getDefaultExport.bind(this, result),
-  });
-  traverse(ast, {
-    ExportNamedDeclaration: getNamedExports.bind(this, result),
-  });
+  const parsed = parseSource(code, entry);
+  getStorynameAndMeta(result, parsed);
+  getDefaultExport(result, parsed);
+  getNamedExports(result, parsed);
   debug(`Parsed data for ${entry}:`);
   // make story order deterministic
   result.stories = result.stories.sort((a, b) => {

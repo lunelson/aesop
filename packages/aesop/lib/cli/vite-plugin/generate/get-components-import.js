@@ -3,31 +3,33 @@ import path from "path";
 
 import debugFactory from "debug";
 
-import { traverse } from "../babel.js";
-import getAst from "../get-ast.js";
+import parseSource from "../parse-source.js";
 import cleanupWindowsPath from "./cleanup-windows-path.js";
 
 const debug = debugFactory("aesop:vite");
 
 /**
- * @param {string} namedExport
  * @param {string} sourceCode
  * @param {string} filename
+ * @returns {Set<string>}
  */
-const checkIfNamedExportExists = (namedExport, sourceCode, filename) => {
-  let exists = false;
-  const ast = getAst(sourceCode, filename);
-  traverse(ast, {
-    /**
-     * @param {any} astPath
-     */
-    ExportNamedDeclaration: (astPath) => {
-      if (astPath.node.declaration.declarations[0].id.name === namedExport) {
-        exists = true;
+const getExportedNames = (sourceCode, filename) => {
+  const names = new Set();
+  for (const node of parseSource(sourceCode, filename).program.body) {
+    if (node.type !== "ExportNamedDeclaration") continue;
+    const declaration = /** @type {any} */ (node.declaration);
+    if (declaration?.type === "VariableDeclaration") {
+      for (const declarator of declaration.declarations) {
+        if (declarator.id.type === "Identifier") names.add(declarator.id.name);
       }
-    },
-  });
-  return exists;
+    } else if (declaration?.id) {
+      names.add(declaration.id.name);
+    }
+    for (const specifier of /** @type {any[]} */ (node.specifiers)) {
+      names.add(specifier.exported.name ?? specifier.exported.value);
+    }
+  }
+  return names;
 };
 
 /**
@@ -58,10 +60,11 @@ const getComponents = (configFolder) => {
 
   firstFoundComponentsPath && debug(`${configFolder}/${filename} found.`);
 
-  const isProvider = checkIfNamedExportExists("Provider", sourceCode, filename);
-  const isStorySourceHeader = checkIfNamedExportExists("StorySourceHeader", sourceCode, filename);
-  const isArgs = checkIfNamedExportExists("args", sourceCode, filename);
-  const isArgTypes = checkIfNamedExportExists("argTypes", sourceCode, filename);
+  const exportedNames = getExportedNames(sourceCode, filename);
+  const isProvider = exportedNames.has("Provider");
+  const isStorySourceHeader = exportedNames.has("StorySourceHeader");
+  const isArgs = exportedNames.has("args");
+  const isArgTypes = exportedNames.has("argTypes");
 
   if (!isStorySourceHeader && !isProvider && !isArgs && !isArgTypes) {
     return `import '${cleanupWindowsPath(
