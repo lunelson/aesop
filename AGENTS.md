@@ -1,0 +1,38 @@
+# Aesop
+
+Hard fork of Ladle (a React component workbench). The published package is
+`packages/aesop`; `packages/example` is a playground and `e2e/*` are Playwright
+fixtures, one per feature area.
+
+## Verification loop
+
+The repo uses Vite+ (`vp`); docs are in `node_modules/vite-plus/docs`.
+
+1. `vp check --fix` — format, lint and type check. Fix what it reports.
+2. `vp test` — unit tests in `packages/aesop/tests`. `vp test -u` rewrites
+   codegen snapshots; read the snapshot diff before accepting it.
+3. `CI=1 vp run e2e` — builds, then runs every fixture's suite in dev and prod
+   mode. Run it for changes under `lib/cli` or `lib/app`. First run needs
+   `vp exec playwright install chromium`. For one fixture:
+   `cd e2e/<name> && vp run test-dev`.
+
+## Layout and boundaries
+
+- `lib/cli` is Node-side plain JS with JSDoc types (type-checked). It runs
+  Vite with `configFile: false` and the Vite root set to the package directory,
+  so story paths are relative to the user's cwd, never to the root.
+- `lib/app` is the browser UI, shipped as TSX source and compiled by the user's
+  Vite. It reads stories from the `virtual:generated-list` module that
+  `lib/cli/vite-plugin` generates from parsed story files.
+- `lib/shared` is imported by both sides; keep it free of Node and DOM APIs.
+- Package code imports from `vite`; `vite-plus` is repo tooling only (tests
+  import from `vite-plus/test`).
+
+## Cuts
+
+`CUTS.md` records every feature removed from Ladle and where it would plug
+back in. Add an entry when removing a feature; start there when restoring one.
+
+## Releases
+
+`./release.sh` publishes to npm. Run it only when the user asks.

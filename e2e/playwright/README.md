@@ -1,16 +1,11 @@
-# Visual Snapshots with Playwright
+# Visual snapshots with Playwright
 
-This package demonstrates how you can quickly automate visual snapshots with Ladle and Playwright to cover all your stories.
-
-Read the [post](https://ladle.dev/blog/visual-snapshots) for more information. (The actual source code here a slightly different since it has a double purpose as an e2e test.)
-
-## Run it
-
-Clone this repo, navigate to this folder and run:
+Builds the fixture stories, then visits every story listed in `meta.json` and
+compares a screenshot against the committed snapshot. It doubles as an e2e
+suite and as an example of covering all stories with visual tests.
 
 ```sh
-pnpm install
-pnpm build #build ladle
-pnpm test #run tests
-pnpm test:update #update snapshots if there are changes
+vp run build        # build the static app
+vp run test         # compare snapshots (dev and prod)
+vp run test:update  # accept new snapshots
 ```
