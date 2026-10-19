@@ -3,11 +3,8 @@ import { Highlight } from "prism-react-renderer";
 import queryString from "query-string";
 import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
-import {
-  stories,
-  storySource,
-  StorySourceHeader,
-} from "virtual:generated-list";
+import { stories, storySource, StorySourceHeader } from "virtual:generated-list";
+
 import { ActionType, AddonProps, GlobalState } from "../../../shared/types";
 import config from "../get-config";
 import { Source } from "../icons";
@@ -35,8 +32,7 @@ export const CodeHighlight = ({
   locEnd?: number;
   className?: string;
 }) => {
-  const withLoc =
-    typeof locStart !== "undefined" && typeof locEnd !== "undefined";
+  const withLoc = typeof locStart !== "undefined" && typeof locEnd !== "undefined";
   const match = /language-(\w+)/.exec(className || "");
 
   if (match) {
@@ -46,11 +42,7 @@ export const CodeHighlight = ({
       <Highlight
         code={children.trim()}
         language={language}
-        theme={
-          theme === "dark"
-            ? config.addons.source.themeDark
-            : config.addons.source.themeLight
-        }
+        theme={theme === "dark" ? config.addons.source.themeDark : config.addons.source.themeLight}
       >
         {({ className, style, tokens, getTokenProps }) => (
           <div
@@ -80,11 +72,7 @@ export const CodeHighlight = ({
       <Highlight
         code={children.trim()}
         language={language}
-        theme={
-          theme === "dark"
-            ? config.addons.source.themeDark
-            : config.addons.source.themeLight
-        }
+        theme={theme === "dark" ? config.addons.source.themeDark : config.addons.source.themeLight}
       >
         {({ className, style, tokens, getLineProps, getTokenProps }) => (
           <pre
@@ -150,12 +138,7 @@ const CodeFrame = ({ globalState }: { globalState: GlobalState }) => {
   return (
     <>
       <StorySourceHeader path={entry} locStart={locStart} locEnd={locEnd} />
-      <CodeHighlight
-        theme={globalState.theme}
-        language="tsx"
-        locEnd={locEnd}
-        locStart={locStart}
-      >
+      <CodeHighlight theme={globalState.theme} language="tsx" locEnd={locEnd} locStart={locStart}>
         {decodeURIComponent(storySource[globalState.story])}
       </CodeHighlight>
     </>

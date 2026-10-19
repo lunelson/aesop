@@ -1,6 +1,6 @@
-import btraverse from "@babel/traverse";
-import btemplate from "@babel/template";
 import bgenerate from "@babel/generator";
+import btemplate from "@babel/template";
+import btraverse from "@babel/traverse";
 
 export const traverse =
   //@ts-ignore

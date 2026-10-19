@@ -1,5 +1,7 @@
 import { isAbsolute, join } from "path";
+
 import { loadConfigFromFile } from "vite";
+
 import debug from "./debug.js";
 
 // vite.config.js paths are relative to the project root
@@ -40,10 +42,9 @@ const getCacheDir = (cacheDir) => {
  * @return {Promise<import('../shared/types').GetUserViteConfig>}
  */
 export default async (command, mode, viteConfig) => {
-  const userViteConfig = await loadConfigFromFile(
-    { command, mode },
-    viteConfig,
-  ).then((loaded) => loaded?.config);
+  const userViteConfig = await loadConfigFromFile({ command, mode }, viteConfig).then(
+    (loaded) => loaded?.config,
+  );
   if (!userViteConfig) {
     return {
       userViteConfig: {},

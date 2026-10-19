@@ -1,7 +1,8 @@
 import fs from "fs";
 import path from "path";
-import merge from "lodash.merge";
 import { pathToFileURL } from "url";
+
+import merge from "lodash.merge";
 
 /**
  * @param config {import("../../../shared/types").Config}
@@ -22,9 +23,7 @@ const aesopConfigToClientConfig = (config) => {
             : config.storyOrder.toString(),
         }
       : {}),
-    ...(config.expandStoryTree
-      ? { expandStoryTree: config.expandStoryTree }
-      : {}),
+    ...(config.expandStoryTree ? { expandStoryTree: config.expandStoryTree } : {}),
   };
 };
 

@@ -9,14 +9,9 @@ const getDefaultExport = (result, astPath) => {
   try {
     let objNode = astPath.node.declaration;
     if (astPath.node.declaration.type === "Identifier") {
-      objNode =
-        astPath.scope.bindings[astPath.node.declaration.name].path.node.init;
+      objNode = astPath.scope.bindings[astPath.node.declaration.name].path.node.init;
     }
-    if (
-      ["TSAsExpression", "TSSatisfiesExpression"].includes(
-        astPath.node.declaration.type,
-      )
-    ) {
+    if (["TSAsExpression", "TSSatisfiesExpression"].includes(astPath.node.declaration.type)) {
       objNode = astPath.node.declaration.expression;
     }
     objNode &&

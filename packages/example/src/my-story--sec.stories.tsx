@@ -6,9 +6,7 @@ export const Lol: Story = () => {
   return (
     <div>
       <h1>LOL fam</h1>
-      <button onClick={() => setVal(false)}>
-        button {val ? "true" : "false"}
-      </button>
+      <button onClick={() => setVal(false)}>button {val ? "true" : "false"}</button>
     </div>
   );
 };
@@ -18,9 +16,7 @@ export const Ok: Story = () => {
   return (
     <div>
       <h1>Yellowasd</h1>
-      <button onClick={() => setVal(false)}>
-        button {val ? "true" : "false"}
-      </button>
+      <button onClick={() => setVal(false)}>button {val ? "true" : "false"}</button>
     </div>
   );
 };

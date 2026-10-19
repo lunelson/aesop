@@ -87,33 +87,22 @@ cloneableTags[argsTag] =
   cloneableTags[uint16Tag] =
   cloneableTags[uint32Tag] =
     true;
-cloneableTags[errorTag] =
-  cloneableTags[funcTag] =
-  cloneableTags[weakMapTag] =
-    false;
+cloneableTags[errorTag] = cloneableTags[funcTag] = cloneableTags[weakMapTag] = false;
 
 /** Detect free variable `global` from Node.js. */
-var freeGlobal =
-  typeof global == "object" && global && global.Object === Object && global;
+var freeGlobal = typeof global == "object" && global && global.Object === Object && global;
 
 /** Detect free variable `self`. */
-var freeSelf =
-  typeof self == "object" && self && self.Object === Object && self;
+var freeSelf = typeof self == "object" && self && self.Object === Object && self;
 
 /** Used as a reference to the global object. */
 var root = freeGlobal || freeSelf || Function("return this")();
 
 /** Detect free variable `exports`. */
-var freeExports =
-  typeof exports == "object" && exports && !exports.nodeType && exports;
+var freeExports = typeof exports == "object" && exports && !exports.nodeType && exports;
 
 /** Detect free variable `module`. */
-var freeModule =
-  freeExports &&
-  typeof module == "object" &&
-  module &&
-  !module.nodeType &&
-  module;
+var freeModule = freeExports && typeof module == "object" && module && !module.nodeType && module;
 
 /** Detect the popular CommonJS extension `module.exports`. */
 var moduleExports = freeModule && freeModule.exports === freeExports;
@@ -319,9 +308,7 @@ var coreJsData = root["__core-js_shared__"];
 
 /** Used to detect methods masquerading as native. */
 var maskSrcKey = (function () {
-  var uid = /[^.]+$/.exec(
-    (coreJsData && coreJsData.keys && coreJsData.keys.IE_PROTO) || "",
-  );
+  var uid = /[^.]+$/.exec((coreJsData && coreJsData.keys && coreJsData.keys.IE_PROTO) || "");
   return uid ? "Symbol(src)_1." + uid : "";
 })();
 
@@ -344,10 +331,7 @@ var reIsNative = RegExp(
     funcToString
       .call(hasOwnProperty)
       .replace(reRegExpChar, "\\$&")
-      .replace(
-        /hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g,
-        "$1.*?",
-      ) +
+      .replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g, "$1.*?") +
     "$",
 );
 
@@ -456,9 +440,7 @@ function hashGet(key) {
  */
 function hashHas(key) {
   var data = this.__data__;
-  return nativeCreate
-    ? data[key] !== undefined
-    : hasOwnProperty.call(data, key);
+  return nativeCreate ? data[key] !== undefined : hasOwnProperty.call(data, key);
 }
 
 /**
@@ -793,8 +775,7 @@ Stack.prototype.set = stackSet;
 function arrayLikeKeys(value, inherited) {
   // Safari 8.1 makes `arguments.callee` enumerable in strict mode.
   // Safari 9 makes `arguments.length` enumerable in strict mode.
-  var result =
-    isArray(value) || isArguments(value) ? baseTimes(value.length, String) : [];
+  var result = isArray(value) || isArguments(value) ? baseTimes(value.length, String) : [];
 
   var length = result.length,
     skipIndexes = !!length;
@@ -931,11 +912,7 @@ function baseClone(value, isDeep, isFull, customizer, key, object, stack) {
       subValue = value[key];
     }
     // Recursively populate clone (susceptible to call stack limits).
-    assignValue(
-      result,
-      key,
-      baseClone(subValue, isDeep, isFull, customizer, key, value, stack),
-    );
+    assignValue(result, key, baseClone(subValue, isDeep, isFull, customizer, key, value, stack));
   });
   return result;
 }
@@ -991,8 +968,7 @@ function baseIsNative(value) {
   if (!isObject(value) || isMasked(value)) {
     return false;
   }
-  var pattern =
-    isFunction(value) || isHostObject(value) ? reIsNative : reIsHostCtor;
+  var pattern = isFunction(value) || isHostObject(value) ? reIsNative : reIsHostCtor;
   return pattern.test(toSource(value));
 }
 
@@ -1056,11 +1032,7 @@ function cloneArrayBuffer(arrayBuffer) {
  */
 function cloneDataView(dataView, isDeep) {
   var buffer = isDeep ? cloneArrayBuffer(dataView.buffer) : dataView.buffer;
-  return new dataView.constructor(
-    buffer,
-    dataView.byteOffset,
-    dataView.byteLength,
-  );
+  return new dataView.constructor(buffer, dataView.byteOffset, dataView.byteLength);
 }
 
 /**
@@ -1125,11 +1097,7 @@ function cloneSymbol(symbol) {
  */
 function cloneTypedArray(typedArray, isDeep) {
   var buffer = isDeep ? cloneArrayBuffer(typedArray.buffer) : typedArray.buffer;
-  return new typedArray.constructor(
-    buffer,
-    typedArray.byteOffset,
-    typedArray.length,
-  );
+  return new typedArray.constructor(buffer, typedArray.byteOffset, typedArray.length);
 }
 
 /**
@@ -1212,9 +1180,7 @@ function getAllKeys(object) {
  */
 function getMapData(map, key) {
   var data = map.__data__;
-  return isKeyable(key)
-    ? data[typeof key == "string" ? "string" : "hash"]
-    : data.map;
+  return isKeyable(key) ? data[typeof key == "string" ? "string" : "hash"] : data.map;
 }
 
 /**
@@ -1237,9 +1203,7 @@ function getNative(object, key) {
  * @param {Object} object The object to query.
  * @returns {Array} Returns the array of symbols.
  */
-var getSymbols = nativeGetSymbols
-  ? overArg(nativeGetSymbols, Object)
-  : stubArray;
+var getSymbols = nativeGetSymbols ? overArg(nativeGetSymbols, Object) : stubArray;
 
 /**
  * Gets the `toStringTag` of `value`.
@@ -1294,11 +1258,7 @@ function initCloneArray(array) {
     result = array.constructor(length);
 
   // Add properties assigned by `RegExp#exec`.
-  if (
-    length &&
-    typeof array[0] == "string" &&
-    hasOwnProperty.call(array, "index")
-  ) {
+  if (length && typeof array[0] == "string" && hasOwnProperty.call(array, "index")) {
     result.index = array.index;
     result.input = array.input;
   }
@@ -1401,10 +1361,7 @@ function isIndex(value, length) {
  */
 function isKeyable(value) {
   var type = typeof value;
-  return type == "string" ||
-    type == "number" ||
-    type == "symbol" ||
-    type == "boolean"
+  return type == "string" || type == "number" || type == "symbol" || type == "boolean"
     ? value !== "__proto__"
     : value === null;
 }
@@ -1534,8 +1491,7 @@ function isArguments(value) {
   return (
     isArrayLikeObject(value) &&
     hasOwnProperty.call(value, "callee") &&
-    (!propertyIsEnumerable.call(value, "callee") ||
-      objectToString.call(value) == argsTag)
+    (!propertyIsEnumerable.call(value, "callee") || objectToString.call(value) == argsTag)
   );
 }
 
@@ -1692,12 +1648,7 @@ function isFunction(value) {
  * // => false
  */
 function isLength(value) {
-  return (
-    typeof value == "number" &&
-    value > -1 &&
-    value % 1 == 0 &&
-    value <= MAX_SAFE_INTEGER
-  );
+  return typeof value == "number" && value > -1 && value % 1 == 0 && value <= MAX_SAFE_INTEGER;
 }
 
 /**

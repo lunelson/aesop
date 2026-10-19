@@ -1,9 +1,7 @@
+import queryString from "query-string";
 import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
-import { Controls } from "../icons";
-import { Modal } from "../ui";
-import config from "../get-config";
-import queryString from "query-string";
+
 import type { AddonProps } from "../../../shared/types";
 import {
   ActionType,
@@ -12,6 +10,9 @@ import {
   GlobalAction,
   GlobalState,
 } from "../../../shared/types";
+import config from "../get-config";
+import { Controls } from "../icons";
+import { Modal } from "../ui";
 
 const getInputType = (type?: ControlType) => {
   switch (type) {
@@ -46,10 +47,7 @@ const coerceString = (value: string, options?: any[]) => {
   return isBoolean ? (value === "false" ? false : true) : value;
 };
 
-export const getQuery = (
-  locationSearch: string,
-  controlState: ControlState,
-) => {
+export const getQuery = (locationSearch: string, controlState: ControlState) => {
   const params = queryString.parse(locationSearch);
   const controls: { [key: string]: any } = {};
   // we first need controls being initialized from stories so we know types
@@ -85,18 +83,12 @@ export const getQuery = (
           case ControlType.InlineRadio:
           case ControlType.Select:
           case ControlType.Background:
-            realValue = coerceString(
-              decodeURI(argValue),
-              controlState[argKey].options,
-            );
+            realValue = coerceString(decodeURI(argValue), controlState[argKey].options);
             break;
           case ControlType.InlineCheck:
           case ControlType.MultiSelect:
           case ControlType.Check:
-            realValue = coerceString(
-              JSON.parse(decodeURI(argValue)),
-              controlState[argKey].options,
-            );
+            realValue = coerceString(JSON.parse(decodeURI(argValue)), controlState[argKey].options);
             break;
         }
         controls[argKey] = {
@@ -166,8 +158,7 @@ const Control = ({
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  ...(globalState.control[controlKey].type ===
-                  ControlType.InlineRadio
+                  ...(globalState.control[controlKey].type === ControlType.InlineRadio
                     ? { paddingRight: "0.5em" }
                     : {}),
                 }}
@@ -194,9 +185,7 @@ const Control = ({
                   }}
                   checked={isChecked}
                 />
-                <label htmlFor={`${controlKey}-${String(option)}`}>
-                  {String(label)}
-                </label>
+                <label htmlFor={`${controlKey}-${String(option)}`}>{String(label)}</label>
               </div>
             );
           })}
@@ -229,8 +218,7 @@ const Control = ({
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  ...(globalState.control[controlKey].type ===
-                  ControlType.InlineCheck
+                  ...(globalState.control[controlKey].type === ControlType.InlineCheck
                     ? { paddingRight: "0.5em" }
                     : {}),
                 }}
@@ -260,10 +248,7 @@ const Control = ({
                     });
                   }}
                 />
-                <label
-                  htmlFor={`${controlKey}-${String(option)}`}
-                  style={{ marginLeft: "0.3em" }}
-                >
+                <label htmlFor={`${controlKey}-${String(option)}`} style={{ marginLeft: "0.3em" }}>
                   {String(label)}
                 </label>
               </div>
@@ -289,19 +274,14 @@ const Control = ({
             onChange={(e) => {
               const labels = globalState.control[controlKey].labels || {};
               const newValue =
-                Object.keys(labels).find(
-                  (key) => labels[key] === e.target.value,
-                ) || e.target.value;
+                Object.keys(labels).find((key) => labels[key] === e.target.value) || e.target.value;
               dispatch({
                 type: ActionType.UpdateControl,
                 value: {
                   ...globalState.control,
                   [controlKey]: {
                     ...globalState.control[controlKey],
-                    value: coerceString(
-                      newValue,
-                      globalState.control[controlKey].options,
-                    ),
+                    value: coerceString(newValue, globalState.control[controlKey].options),
                   },
                 },
               });
@@ -313,9 +293,7 @@ const Control = ({
             {(globalState.control[controlKey].options || []).map((option) => {
               const labels = globalState.control[controlKey].labels || {};
               const label = labels[option] || option;
-              return (
-                <option key={`${option}-${controlKey}`}>{String(label)}</option>
-              );
+              return <option key={`${option}-${controlKey}`}>{String(label)}</option>;
             })}
           </select>
         </td>
@@ -418,10 +396,7 @@ const Control = ({
                 ...globalState.control,
                 [controlKey]: {
                   ...globalState.control[controlKey],
-                  value: getInputValue(
-                    e.target,
-                    globalState.control[controlKey].type,
-                  ),
+                  value: getInputValue(e.target, globalState.control[controlKey].type),
                 },
               },
             })
@@ -456,9 +431,7 @@ export const Button = ({ globalState, dispatch }: AddonProps) => {
         <Controls />
         <span className="aesop-addon-tooltip">{text}</span>
         <label>Story Controls</label>
-        {activeControls.length ? (
-          <div className="aesop-badge">{activeControls.length}</div>
-        ) : null}
+        {activeControls.length ? <div className="aesop-badge">{activeControls.length}</div> : null}
         <Modal
           isOpen={open}
           close={() => setOpen(false)}

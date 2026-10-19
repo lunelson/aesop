@@ -1,16 +1,12 @@
 import { test, expect } from "vite-plus/test";
+
 import getNamedExports from "../../lib/cli/vite-plugin/parse/get-named-exports.js";
 import { parseWithFn, getOutput } from "./utils";
 
 test("No named exports", async () => {
-  expect(
-    parseWithFn(
-      `export default {}`,
-      {},
-      getNamedExports,
-      "ExportNamedDeclaration",
-    ),
-  ).toEqual(getOutput({}));
+  expect(parseWithFn(`export default {}`, {}, getNamedExports, "ExportNamedDeclaration")).toEqual(
+    getOutput({}),
+  );
 });
 
 test("Basic named exports", async () => {

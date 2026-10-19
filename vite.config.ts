@@ -48,7 +48,8 @@ export default defineConfig({
       "react/purity": "off",
       "react/refs": "off",
       "react/set-state-in-effect": "off",
-      "react-hooks/exhaustive-deps": "warn",
+      // its autofix drops dependencies, which changes when effects re-run
+      "react-hooks/exhaustive-deps": "off",
     },
     options: {
       typeAware: true,

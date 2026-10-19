@@ -1,13 +1,15 @@
 import fs from "fs";
 import path from "path";
+
 import debugFactory from "debug";
+
 import { traverse } from "../babel.js";
-import { getFileId } from "../naming-utils.js";
 import getAst from "../get-ast.js";
-import getDefaultExport from "./get-default-export.js";
-import getStorynameAndMeta from "./get-storyname-and-meta.js";
-import getNamedExports from "./get-named-exports.js";
+import { getFileId } from "../naming-utils.js";
 import { IMPORT_ROOT } from "../utils.js";
+import getDefaultExport from "./get-default-export.js";
+import getNamedExports from "./get-named-exports.js";
+import getStorynameAndMeta from "./get-storyname-and-meta.js";
 
 const debug = debugFactory("aesop:vite");
 

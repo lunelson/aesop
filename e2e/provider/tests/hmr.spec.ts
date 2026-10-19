@@ -1,5 +1,6 @@
-import { test, expect } from "@playwright/test";
 import fs from "fs";
+
+import { test, expect } from "@playwright/test";
 
 const before = `export const WithState = () => {
   return (

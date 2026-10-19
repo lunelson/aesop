@@ -1,11 +1,7 @@
-import cloneDeep from "../../deps/lodash.clonedeep.js";
 import merge from "lodash.merge";
-import {
-  getEncodedStoryName,
-  storyDelimiter,
-  titleToFileId,
-  kebabCase,
-} from "../naming-utils.js";
+
+import cloneDeep from "../../deps/lodash.clonedeep.js";
+import { getEncodedStoryName, storyDelimiter, titleToFileId, kebabCase } from "../naming-utils.js";
 
 /**
  * @param {import('../../../shared/types').ParsedStoriesResult} result
@@ -55,10 +51,7 @@ const getNamedExports = (
         meta: namedExportToMeta[namedExport],
       });
     }
-    const componentName = getEncodedStoryName(
-      kebabCase(storyNamespace),
-      kebabCase(storyName),
-    );
+    const componentName = getEncodedStoryName(kebabCase(storyNamespace), kebabCase(storyName));
     const story = {
       storyId,
       componentName,
@@ -83,9 +76,7 @@ const getNamedExports = (
     } else if (namedExportDeclaration.type === "FunctionDeclaration") {
       namedExport = namedExportDeclaration.id.name;
     } else {
-      throw new Error(
-        `Named export in ${entry} must be variable, class or function.`,
-      );
+      throw new Error(`Named export in ${entry} must be variable, class or function.`);
     }
     const story = namedExportToStory(namedExportDeclaration, namedExport);
     stories.push(story);

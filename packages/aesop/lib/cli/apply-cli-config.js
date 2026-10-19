@@ -1,6 +1,8 @@
-import debug from "./debug.js";
 import path from "path";
+
 import merge from "lodash.merge";
+
+import debug from "./debug.js";
 import loadConfig from "./load-config.js";
 
 /**

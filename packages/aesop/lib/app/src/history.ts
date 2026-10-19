@@ -1,9 +1,10 @@
 import { createBrowserHistory } from "history";
 import queryString from "query-string";
+
 import type { GlobalState } from "../../shared/types";
 import { ControlType } from "../../shared/types";
-import config from "./get-config";
 import debug from "./debug";
+import config from "./get-config";
 
 export const history = createBrowserHistory();
 export { Action } from "history";
@@ -67,12 +68,8 @@ export const getHref = (params: Partial<GlobalState>) => {
           typeof arg.value === "string" ? arg.value : JSON.stringify(arg.value),
         );
         try {
-          const isValueDefault =
-            JSON.stringify(arg.value) === JSON.stringify(arg.defaultValue);
-          if (
-            !isValueDefault &&
-            JSON.stringify(value) !== JSON.stringify(arg.defaultValue)
-          ) {
+          const isValueDefault = JSON.stringify(arg.value) === JSON.stringify(arg.defaultValue);
+          if (!isValueDefault && JSON.stringify(value) !== JSON.stringify(arg.defaultValue)) {
             encodedParams[`arg-${argKey}`] = value;
           }
         } catch (e) {}

@@ -1,8 +1,8 @@
 {
   "name": "test-playwright",
   "version": "0.0.67",
-  "license": "MIT",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "serve": "aesop serve -p 61110",
     "serve-prod": "aesop preview -p 61110",
@@ -14,10 +14,10 @@
     "test:update": "cross-env TYPE=update playwright test -u"
   },
   "dependencies": {
-    "aesop-playwright-config": "workspace:*",
     "@lunelson/aesop": "workspace:*",
     "@playwright/test": "^1.61.1",
     "@types/sync-fetch": "^0.4.4",
+    "aesop-playwright-config": "workspace:*",
     "cross-env": "^10.1.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

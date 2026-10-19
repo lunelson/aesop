@@ -1,9 +1,9 @@
 import * as React from "react";
-import { GlobalState, GlobalAction, Config } from "../lib/shared/types";
-import { Args, ArgTypes } from "../lib/app/exports";
 
-type ReactNodeWithoutObject =
-  React.ReactElement | string | number | boolean | null | undefined;
+import { Args, ArgTypes } from "../lib/app/exports";
+import { GlobalState, GlobalAction, Config } from "../lib/shared/types";
+
+type ReactNodeWithoutObject = React.ReactElement | string | number | boolean | null | undefined;
 
 declare module "virtual:generated-list" {
   export const list: string[];

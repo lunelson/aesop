@@ -1,5 +1,7 @@
-import { build } from "vite";
 import path from "path";
+
+import { build } from "vite";
+
 import getBaseViteConfig from "./vite-base.js";
 
 /**

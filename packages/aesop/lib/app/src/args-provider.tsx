@@ -1,7 +1,8 @@
 import * as React from "react";
-import { useAesopContext } from "./context";
-import { getQuery } from "./addons/control";
+
 import { ActionType, ControlType, ControlState } from "../../shared/types";
+import { getQuery } from "./addons/control";
+import { useAesopContext } from "./context";
 
 const ALLOWED_ARGTYPES = [
   "select",
@@ -107,11 +108,9 @@ const ArgsProvider = ({
           name: argValue.name,
           type: argValue.control.type,
           labels: argValue.control.labels,
-          defaultValue:
-            args[argKey] === undefined ? argValue.defaultValue : args[argKey],
+          defaultValue: args[argKey] === undefined ? argValue.defaultValue : args[argKey],
           options: argValue.options,
-          value:
-            args[argKey] === undefined ? argValue.defaultValue : args[argKey],
+          value: args[argKey] === undefined ? argValue.defaultValue : args[argKey],
           description: argValue.description || argKey,
           min: argValue.control.min,
           max: argValue.control.max,
@@ -129,8 +128,7 @@ const ArgsProvider = ({
       if (
         Object.keys(controls).some(
           (key) =>
-            !globalState.control[key] ||
-            controls[key].value !== globalState.control[key].value,
+            !globalState.control[key] || controls[key].value !== globalState.control[key].value,
         )
       ) {
         dispatch({
@@ -163,9 +161,7 @@ const ArgsProvider = ({
   const props: any = {};
   Object.keys(globalState.control).forEach((key) => {
     if (Array.isArray(globalState.control[key].value)) {
-      props[key] = globalState.control[key].value.map((value: any) =>
-        mappingValue(key, value),
-      );
+      props[key] = globalState.control[key].value.map((value: any) => mappingValue(key, value));
     } else {
       props[key] = mappingValue(key, globalState.control[key].value);
     }

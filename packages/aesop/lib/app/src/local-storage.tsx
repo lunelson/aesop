@@ -14,10 +14,7 @@ export const updateSettings = (settings: Settings) => {
   try {
     if (storageValue) storageSettings = JSON.parse(storageValue);
   } catch (e) {}
-  localStorage.setItem(
-    storageKey,
-    JSON.stringify({ ...storageSettings, ...settings }),
-  );
+  localStorage.setItem(storageKey, JSON.stringify({ ...storageSettings, ...settings }));
 };
 
 export const getSettings = (): Settings => {

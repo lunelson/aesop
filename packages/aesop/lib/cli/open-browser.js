@@ -2,11 +2,12 @@
 // adapted from https://github.com/facebook/create-react-app/blob/main/packages/react-dev-utils/openBrowser.js
 
 import { execSync } from "child_process";
-import spawn from "cross-spawn";
-import open from "open";
+import { createRequire } from "module";
 import { dirname } from "path";
 import { fileURLToPath } from "url";
-import { createRequire } from "module";
+
+import spawn from "cross-spawn";
+import open from "open";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -24,9 +25,7 @@ function getBrowserEnv() {
   // It is specific to the operating system.
   // See https://github.com/sindresorhus/open#app for documentation.
   const value = process.env.BROWSER;
-  const args = process.env.BROWSER_ARGS
-    ? process.env.BROWSER_ARGS.split(" ")
-    : [];
+  const args = process.env.BROWSER_ARGS ? process.env.BROWSER_ARGS.split(" ") : [];
   let action;
   if (!value) {
     // Default.
@@ -49,9 +48,7 @@ function executeNodeScript(scriptPath, url) {
   child.on("close", (code) => {
     if (code !== 0) {
       console.log();
-      console.log(
-        "The script specified as BROWSER environment variable failed.",
-      );
+      console.log("The script specified as BROWSER environment variable failed.");
       console.log(scriptPath + " exited with code " + code + ".");
       console.log();
       return;
@@ -66,8 +63,7 @@ function startBrowserProcess(browser, url, args) {
   // Chrome with AppleScript. This lets us reuse an
   // existing tab when possible instead of creating a new one.
   const shouldTryOpenChromiumWithAppleScript =
-    process.platform === "darwin" &&
-    (typeof browser !== "string" || browser === OSX_CHROME);
+    process.platform === "darwin" && (typeof browser !== "string" || browser === OSX_CHROME);
 
   if (shouldTryOpenChromiumWithAppleScript) {
     // Will use the first open browser found from list
@@ -98,11 +94,7 @@ function startBrowserProcess(browser, url, args) {
           }
         }
         execSync(
-          'osascript openChrome.applescript "' +
-            encodeURI(url) +
-            '" "' +
-            chromiumBrowser +
-            '"',
+          'osascript openChrome.applescript "' + encodeURI(url) + '" "' + chromiumBrowser + '"',
           {
             cwd,
             stdio: "ignore",

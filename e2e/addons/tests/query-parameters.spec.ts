@@ -1,8 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("when directly open the story, remain non-aesop query parameters", async ({
-  page,
-}) => {
+test("when directly open the story, remain non-aesop query parameters", async ({ page }) => {
   await page.goto("/?story=query-parameters--query-parameters");
   await page.waitForSelector("[data-storyloaded]");
   await page.waitForTimeout(1000);
@@ -41,9 +39,7 @@ test("when move a story from the query parameters story, remove non-aesop query 
   expect(url).not.toContain("foo=bar"); // The non-aesop query parameter is removed
 });
 
-test("preserve user query params after aesop query param update", async ({
-  page,
-}) => {
+test("preserve user query params after aesop query param update", async ({ page }) => {
   await page.goto("/?story=query-parameters--query-parameters");
   await page.waitForSelector("[data-storyloaded]");
   const button = page.locator('[data-testid="addon-width"]');

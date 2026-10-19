@@ -1,15 +1,16 @@
 import * as React from "react";
-import SynchronizeHead from "./synchronize-head";
-import ErrorBoundary from "./error-boundary";
 import { stories, Provider } from "virtual:generated-list";
-import { Ring } from "./icons";
+
 import type { GlobalState, GlobalAction } from "../../shared/types";
 import { ActionType } from "../../shared/types";
-import config from "./get-config";
-import StoryNotFound from "./story-not-found";
 import { ModeState } from "../../shared/types";
+import ErrorBoundary from "./error-boundary";
+import config from "./get-config";
+import { Ring } from "./icons";
 import { Frame } from "./iframe";
 import { set, reset } from "./mock-date";
+import StoryNotFound from "./story-not-found";
+import SynchronizeHead from "./synchronize-head";
 
 const StoryFrame = ({
   children,
@@ -59,8 +60,7 @@ const Story = ({
   const hotkeys = storyDataMeta ? storyDataMeta.hotkeys : true;
   const mockDate = storyDataMeta ? storyDataMeta.mockDate : undefined;
 
-  const iframeActive: boolean =
-    storyData && storyDataMeta ? storyDataMeta.iframed : false;
+  const iframeActive: boolean = storyData && storyDataMeta ? storyDataMeta.iframed : false;
   let metaWidth = storyData && storyDataMeta ? storyDataMeta.width : 0;
   Object.keys(config.addons.width.options).forEach((key) => {
     if (key === metaWidth) {
@@ -111,10 +111,7 @@ const Story = ({
             mode={globalState.mode}
           >
             <SynchronizeHead
-              active={
-                (iframeActive || width > 0) &&
-                globalState.mode !== ModeState.Preview
-              }
+              active={(iframeActive || width > 0) && globalState.mode !== ModeState.Preview}
               rtl={globalState.rtl}
               width={width}
             >

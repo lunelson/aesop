@@ -1,45 +1,30 @@
 import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
-import {
-  stories as unsortedStories,
-  errorMessage,
-} from "virtual:generated-list";
-import Story from "./story";
-import NoStories from "./no-stories";
-import NoStoriesError from "./no-stories-error";
-import Navigation from "./sidebar/main";
+import { stories as unsortedStories, errorMessage } from "virtual:generated-list";
+
+import { ModeState, GlobalState, ActionType, ControlState } from "../../shared/types";
 import AddonPanel from "./addon-panel";
-import { modifyParams, history, Action, resetParams } from "./history";
-import reducer from "./reducer";
-import {
-  ModeState,
-  GlobalState,
-  ActionType,
-  ControlState,
-} from "../../shared/types";
-import debug from "./debug";
-import config from "./get-config";
-import { getQuery as getQueryTheme } from "./addons/theme";
+import { getQuery as getQueryControl } from "./addons/control";
 import { getQuery as getQueryMode } from "./addons/mode";
 import { getQuery as getQueryRtl } from "./addons/rtl";
 import { getQuery as getQuerySource } from "./addons/source";
-import { getQuery as getQueryControl } from "./addons/control";
+import { getQuery as getQueryTheme } from "./addons/theme";
 import { getQuery as getQueryWidth } from "./addons/width";
 import { Context } from "./context";
-import {
-  getQueryStory,
-  storyIdToTitle,
-  isQueryStorySet,
-  sortStories,
-} from "./story-name";
+import debug from "./debug";
+import config from "./get-config";
+import { modifyParams, history, Action, resetParams } from "./history";
+import NoStories from "./no-stories";
+import NoStoriesError from "./no-stories-error";
+import reducer from "./reducer";
+import Navigation from "./sidebar/main";
+import Story from "./story";
+import { getQueryStory, storyIdToTitle, isQueryStorySet, sortStories } from "./story-name";
 
 const stories = sortStories(Object.keys(unsortedStories), config.storyOrder);
 debug("Stories found", stories);
 
-const getUrlState = (
-  search: string,
-  globalState?: GlobalState,
-): GlobalState => ({
+const getUrlState = (search: string, globalState?: GlobalState): GlobalState => ({
   theme: getQueryTheme(search),
   mode: getQueryMode(search),
   story: getQueryStory(search, config.defaultStory),
@@ -71,10 +56,7 @@ const App = () => {
     () => {
       dispatch({
         type: ActionType.UpdateMode,
-        value:
-          globalState.mode === ModeState.Full
-            ? ModeState.Preview
-            : ModeState.Full,
+        value: globalState.mode === ModeState.Full ? ModeState.Preview : ModeState.Full,
       });
     },
     {
@@ -84,8 +66,7 @@ const App = () => {
   );
   React.useEffect(() => {
     // @ts-ignore
-    document.getElementsByClassName("aesop-background")[0].style.background =
-      customBackground;
+    document.getElementsByClassName("aesop-background")[0].style.background = customBackground;
   }, [customBackground]);
 
   React.useEffect(() => {
@@ -122,9 +103,7 @@ const App = () => {
       if (globalState.mode === ModeState.Preview) {
         document.getElementById("aesop-root")?.removeAttribute("class");
       } else {
-        document
-          .getElementById("aesop-root")
-          ?.setAttribute("class", "aesop-wrapper");
+        document.getElementById("aesop-root")?.setAttribute("class", "aesop-wrapper");
       }
     }
   }, [globalState]);
@@ -135,14 +114,10 @@ const App = () => {
       if (action === Action.Pop) {
         const controls: ControlState = {};
         Object.keys(globalState.control).forEach((control) => {
-          const urlControl = getUrlState(location.search, globalState).control[
-            control
-          ];
+          const urlControl = getUrlState(location.search, globalState).control[control];
           controls[control] = {
             ...globalState.control[control],
-            value: urlControl
-              ? urlControl.value
-              : globalState.control[control].defaultValue,
+            value: urlControl ? urlControl.value : globalState.control[control].defaultValue,
           };
         });
         const newState = getUrlState(location.search, globalState);
@@ -151,8 +126,7 @@ const App = () => {
           value: {
             ...newState,
             control: controls,
-            controlInitialized:
-              globalState.story === newState.story ? true : false,
+            controlInitialized: globalState.story === newState.story ? true : false,
           },
         });
       }

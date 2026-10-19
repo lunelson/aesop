@@ -1,20 +1,18 @@
-import * as React from "react";
 import queryString from "query-string";
+import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
-import config from "../get-config";
-import { AddonProps, ActionType } from "../../../shared/types";
 import { stories } from "virtual:generated-list";
-import { Modal } from "../ui";
+
+import { AddonProps, ActionType } from "../../../shared/types";
+import config from "../get-config";
 import { Width } from "../icons";
+import { Modal } from "../ui";
 
 export const getQuery = (locationSearch: string) => {
   const urlVal = queryString.parse(locationSearch).width;
   let res = 0;
   Object.keys(config.addons.width.options).forEach((key) => {
-    if (
-      key === urlVal ||
-      parseInt(urlVal as string, 10) === config.addons.width.options[key]
-    ) {
+    if (key === urlVal || parseInt(urlVal as string, 10) === config.addons.width.options[key]) {
       res = config.addons.width.options[key];
     }
   });
@@ -63,9 +61,7 @@ export const Button = ({ globalState, dispatch }: AddonProps) => {
           <p>Select story width</p>
           <div>
             <input
-              onChange={() =>
-                dispatch({ type: ActionType.UpdateWidth, value: 0 })
-              }
+              onChange={() => dispatch({ type: ActionType.UpdateWidth, value: 0 })}
               type="radio"
               id={`width-unset`}
               name="width"

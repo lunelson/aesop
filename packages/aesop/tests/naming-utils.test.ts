@@ -1,4 +1,5 @@
 import { test, expect } from "vite-plus/test";
+
 import { kebabCase } from "../lib/cli/vite-plugin/naming-utils.js";
 
 test("kebabCase", () => {

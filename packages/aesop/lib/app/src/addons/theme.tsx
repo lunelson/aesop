@@ -1,8 +1,9 @@
 import queryString from "query-string";
 import { useHotkeys } from "react-hotkeys-hook";
+
+import { ThemeState, AddonProps, ActionType } from "../../../shared/types";
 import config from "../get-config";
 import { Bulb } from "../icons";
-import { ThemeState, AddonProps, ActionType } from "../../../shared/types";
 
 export const getQuery = (locationSearch: string) => {
   const theme = queryString.parse(locationSearch).theme as string;
@@ -22,10 +23,7 @@ export const Button = ({ globalState, dispatch }: AddonProps) => {
   const darkText = "Switch to dark theme.";
   const lightText = "Switch to light theme.";
   const changeTheme = () => {
-    const newTheme =
-      globalState.theme === ThemeState.Light
-        ? ThemeState.Dark
-        : ThemeState.Light;
+    const newTheme = globalState.theme === ThemeState.Light ? ThemeState.Dark : ThemeState.Light;
     document.documentElement.setAttribute("data-theme", newTheme);
     dispatch({ type: ActionType.UpdateTheme, value: newTheme });
   };
@@ -35,9 +33,7 @@ export const Button = ({ globalState, dispatch }: AddonProps) => {
   return (
     <li>
       <button
-        aria-label={
-          globalState.theme === ThemeState.Light ? darkText : lightText
-        }
+        aria-label={globalState.theme === ThemeState.Light ? darkText : lightText}
         title={globalState.theme === ThemeState.Light ? darkText : lightText}
         onClick={changeTheme}
         type="button"
@@ -47,10 +43,7 @@ export const Button = ({ globalState, dispatch }: AddonProps) => {
           {globalState.theme === ThemeState.Light ? darkText : lightText}
         </span>
         <label>
-          Switch to{" "}
-          {globalState.theme === ThemeState.Light
-            ? ThemeState.Dark
-            : ThemeState.Light}{" "}
+          Switch to {globalState.theme === ThemeState.Light ? ThemeState.Dark : ThemeState.Light}{" "}
           theme
         </label>
       </button>

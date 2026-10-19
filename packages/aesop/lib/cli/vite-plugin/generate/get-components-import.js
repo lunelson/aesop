@@ -1,6 +1,8 @@
 import fs from "fs";
 import path from "path";
+
 import debugFactory from "debug";
+
 import { traverse } from "../babel.js";
 import getAst from "../get-ast.js";
 import cleanupWindowsPath from "./cleanup-windows-path.js";
@@ -57,11 +59,7 @@ const getComponents = (configFolder) => {
   firstFoundComponentsPath && debug(`${configFolder}/${filename} found.`);
 
   const isProvider = checkIfNamedExportExists("Provider", sourceCode, filename);
-  const isStorySourceHeader = checkIfNamedExportExists(
-    "StorySourceHeader",
-    sourceCode,
-    filename,
-  );
+  const isStorySourceHeader = checkIfNamedExportExists("StorySourceHeader", sourceCode, filename);
   const isArgs = checkIfNamedExportExists("args", sourceCode, filename);
   const isArgTypes = checkIfNamedExportExists("argTypes", sourceCode, filename);
 

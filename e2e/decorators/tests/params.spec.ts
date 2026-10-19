@@ -10,9 +10,7 @@ test("storyName is used when creating story ids", async ({ page }) => {
   await expect(page.locator("main")).toHaveText("second");
 });
 
-test("meta.json is correctly using defaults and overrides", async ({
-  request,
-}) => {
+test("meta.json is correctly using defaults and overrides", async ({ request }) => {
   const meta = await request.get("http://127.0.0.1:61103/meta.json");
   expect(await meta.json()).toEqual(
     expect.objectContaining({

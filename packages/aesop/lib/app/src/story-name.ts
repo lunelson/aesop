@@ -1,4 +1,5 @@
 import queryString from "query-string";
+
 import type { StoryTree, StoryOrder } from "../../shared/types";
 
 export const storyDelimiter = "-";
@@ -24,18 +25,9 @@ export const storyIdToTitle = (s: string) => {
     .join(" - ");
 };
 
-export const getStoryTree = (
-  stories: string[],
-  selectedStory: string,
-  allExpanded?: boolean,
-) => {
+export const getStoryTree = (stories: string[], selectedStory: string, allExpanded?: boolean) => {
   const tree: StoryTree = [];
-  const addIntoTree = (
-    _tree: StoryTree,
-    parts: string[],
-    selectedParts: string[],
-    id: string,
-  ) => {
+  const addIntoTree = (_tree: StoryTree, parts: string[], selectedParts: string[], id: string) => {
     const first = parts.shift();
     let isExpanded = allExpanded ? true : false;
     let passSelectedParts: string[] = [];
@@ -99,9 +91,7 @@ const storySort = (a: string, b: string) => {
 
 export const sortStories = (stories: string[], storyOrder: StoryOrder) => {
   const initialSort = stories.sort(storySort);
-  const configSort = Array.isArray(storyOrder)
-    ? storyOrder
-    : storyOrder(initialSort);
+  const configSort = Array.isArray(storyOrder) ? storyOrder : storyOrder(initialSort);
   const finalSort = new Set<string>();
   configSort.forEach((storyOrig) => {
     const story = storyOrig.toLowerCase();

@@ -1,10 +1,9 @@
 import traverse from "@babel/traverse";
+
 import getAst from "../../lib/cli/vite-plugin/get-ast.js";
 import type { ParsedStoriesResult } from "../../lib/shared/types";
 
-export const getOutput = (
-  input: Partial<ParsedStoriesResult>,
-): ParsedStoriesResult => ({
+export const getOutput = (input: Partial<ParsedStoriesResult>): ParsedStoriesResult => ({
   entry: "file.js",
   stories: [],
   namedExportToMeta: {},

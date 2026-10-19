@@ -15,15 +15,11 @@ interface FrameContextType {
   window: Window | undefined;
 }
 
-export const FrameContext: Context<FrameContextType> =
-  React.createContext<FrameContextType>({
-    document: doc,
-    window: win,
-  });
+export const FrameContext: Context<FrameContextType> = React.createContext<FrameContextType>({
+  document: doc,
+  window: win,
+});
 
 export const useFrame = (): FrameContextType => useContext(FrameContext);
 
-export const {
-  Provider: FrameContextProvider,
-  Consumer: FrameContextConsumer,
-} = FrameContext;
+export const { Provider: FrameContextProvider, Consumer: FrameContextConsumer } = FrameContext;

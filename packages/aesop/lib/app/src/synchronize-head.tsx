@@ -4,6 +4,7 @@
 // also re-fire hotkeys events from iframe to parent
 
 import * as React from "react";
+
 import { useFrame } from "./iframe";
 import { redirectKeyup, redirectKeydown } from "./redirect-events";
 const CSS_ATTR = "data-debug-css";
@@ -43,32 +44,24 @@ const SynchronizeHead = ({
   const { window: storyWindow, document: iframeDocument } = useFrame();
   const syncHead = () => {
     if (!storyWindow) return;
-    storyWindow.document.documentElement.setAttribute(
-      "dir",
-      rtl ? "rtl" : "ltr",
-    );
+    storyWindow.document.documentElement.setAttribute("dir", rtl ? "rtl" : "ltr");
     [...(document.head.children as any)].forEach((child) => {
       if (
         child.tagName === "STYLE" ||
         (child.tagName === "LINK" &&
-          (child.getAttribute("type") === "text/css" ||
-            child.getAttribute("rel") === "stylesheet"))
+          (child.getAttribute("type") === "text/css" || child.getAttribute("rel") === "stylesheet"))
       ) {
-        const exists = [...(storyWindow.document.head.children as any)].some(
-          (el) => {
-            if (el.tagName === "LINK") {
-              return el.getAttribute("href") === child.getAttribute("href");
-            }
-            if (el.tagName === "STYLE") {
-              return el.innerHTML === child.innerHTML;
-            }
-            return false;
-          },
-        );
+        const exists = [...(storyWindow.document.head.children as any)].some((el) => {
+          if (el.tagName === "LINK") {
+            return el.getAttribute("href") === child.getAttribute("href");
+          }
+          if (el.tagName === "STYLE") {
+            return el.innerHTML === child.innerHTML;
+          }
+          return false;
+        });
         if (exists) return;
-        storyWindow.document.head.appendChild(
-          child.cloneNode(true),
-        ) as HTMLStyleElement;
+        storyWindow.document.head.appendChild(child.cloneNode(true)) as HTMLStyleElement;
       }
     });
   };

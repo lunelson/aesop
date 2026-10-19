@@ -1,4 +1,5 @@
 import * as React from "react";
+
 import type { GlobalAction, GlobalState } from "../../shared/types";
 
 type AesopContextValue = {
@@ -14,9 +15,7 @@ const registry = globalThis as typeof globalThis & {
   [CONTEXT_KEY]?: React.Context<AesopContextValue>;
 };
 
-export const Context: React.Context<AesopContextValue> = (registry[
-  CONTEXT_KEY
-] ??= React.createContext<AesopContextValue>(undefined as never));
+export const Context: React.Context<AesopContextValue> = (registry[CONTEXT_KEY] ??=
+  React.createContext<AesopContextValue>(undefined as never));
 
-export const useAesopContext = () =>
-  React.useContext<AesopContextValue>(Context);
+export const useAesopContext = () => React.useContext<AesopContextValue>(Context);

@@ -10,9 +10,7 @@ const useRuntimeStyle = () => {
     const style = document.createElement("style");
     style.setAttribute("data-css-in-js", "");
     document.head.appendChild(style);
-    style.sheet?.insertRule(
-      ".runtime-styled { border-bottom-left-radius: 8px; }",
-    );
+    style.sheet?.insertRule(".runtime-styled { border-bottom-left-radius: 8px; }");
   }, []);
 };
 
@@ -40,10 +38,7 @@ export const CssInJs: Story = () => {
           data-testid="remove"
           onClick={() => {
             const sheet = new CSSStyleSheet();
-            sheet.deleteRule(
-              document.head.querySelectorAll("style[data-debug-css]").length -
-                1,
-            );
+            sheet.deleteRule(document.head.querySelectorAll("style[data-debug-css]").length - 1);
           }}
         >
           remove

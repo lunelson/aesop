@@ -1,7 +1,8 @@
 import React, { Component, ReactNode, RefObject } from "react";
 import ReactDOM from "react-dom";
-import { FrameContextProvider } from "./context";
+
 import Content from "./content";
+import { FrameContextProvider } from "./context";
 
 interface FrameProps {
   style?: React.CSSProperties;
@@ -103,10 +104,7 @@ export class Frame extends Component<FrameProps, FrameState> {
 
     const win = doc.defaultView || (doc as any).parentView;
     const contents = (
-      <Content
-        contentDidMount={contentDidMount}
-        contentDidUpdate={contentDidUpdate}
-      >
+      <Content contentDidMount={contentDidMount} contentDidUpdate={contentDidUpdate}>
         <FrameContextProvider value={{ document: doc, window: win }}>
           <div className="frame-content">{this.props.children}</div>
         </FrameContextProvider>

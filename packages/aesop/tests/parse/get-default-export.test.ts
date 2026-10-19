@@ -1,15 +1,11 @@
 import { test, expect } from "vite-plus/test";
+
 import getDefaultExport from "../../lib/cli/vite-plugin/parse/get-default-export.js";
 import { parseWithFn, getOutput } from "./utils";
 
 test("No default export", async () => {
   expect(
-    parseWithFn(
-      `const haha = true;`,
-      {},
-      getDefaultExport,
-      "ExportDefaultDeclaration",
-    ),
+    parseWithFn(`const haha = true;`, {}, getDefaultExport, "ExportDefaultDeclaration"),
   ).toEqual(
     getOutput({
       exportDefaultProps: { title: undefined, meta: undefined },

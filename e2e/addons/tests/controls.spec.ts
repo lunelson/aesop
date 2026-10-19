@@ -52,9 +52,7 @@ test("range control works", async ({ page }) => {
   await page.goto("/?story=controls--controls");
   const button = page.locator('[data-testid="addon-control"]');
   await button.click();
-  const rangeControl = page.locator(
-    '[data-testid="aesop-dialog"] >> tr:has(:text("range"))',
-  );
+  const rangeControl = page.locator('[data-testid="aesop-dialog"] >> tr:has(:text("range"))');
   await expect(rangeControl).toContainText("1");
   await expect(rangeControl).toContainText("1 / 10");
   await page.fill("#range", "5.5");
@@ -224,9 +222,7 @@ test("test export default level argTypes", async ({ page }) => {
   await expect(page.locator("#content")).toContainText("Cities: Prague");
 });
 
-test("do not turn select options number values to strings", async ({
-  page,
-}) => {
+test("do not turn select options number values to strings", async ({ page }) => {
   await page.goto("/?arg-size=22&story=controls--keep-numbers");
   await expect(page.locator("h1")).toHaveText("22 - number");
 });

@@ -1,8 +1,6 @@
 import * as React from "react";
-import {
-  DialogOverlay as RawDialogOverlay,
-  DialogContent as RawDialogContent,
-} from "./dialog";
+
+import { DialogOverlay as RawDialogOverlay, DialogContent as RawDialogContent } from "./dialog";
 import { Close } from "./icons";
 
 // Type definitions for the dialog components from the bundled @reach/dialog
@@ -81,16 +79,8 @@ export const Modal = ({
   maxWidth?: string;
 }) => {
   return (
-    <DialogOverlay
-      isOpen={isOpen}
-      onDismiss={() => close()}
-      data-testid="aesop-dialog-overlay"
-    >
-      <DialogContent
-        aria-label={label || "Modal"}
-        data-testid="aesop-dialog"
-        style={{ maxWidth }}
-      >
+    <DialogOverlay isOpen={isOpen} onDismiss={() => close()} data-testid="aesop-dialog-overlay">
+      <DialogContent aria-label={label || "Modal"} data-testid="aesop-dialog" style={{ maxWidth }}>
         <div
           style={{
             position: "absolute",

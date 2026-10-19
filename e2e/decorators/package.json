@@ -1,8 +1,8 @@
 {
   "name": "test-decorators",
   "version": "0.2.105",
-  "license": "MIT",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "serve": "aesop serve -p 61103",
     "serve-prod": "aesop preview -p 61103",
@@ -12,9 +12,9 @@
     "test": "vp run test-dev && vp run test-prod"
   },
   "dependencies": {
-    "aesop-playwright-config": "workspace:*",
     "@lunelson/aesop": "workspace:*",
     "@playwright/test": "^1.61.1",
+    "aesop-playwright-config": "workspace:*",
     "cross-env": "^10.1.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"

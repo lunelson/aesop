@@ -6,8 +6,7 @@ const shouldIgnoreEvent = (event: KeyboardEvent) => {
   if (
     !event.key ||
     target.isContentEditable ||
-    (["INPUT", "TEXTAREA"].includes(target.nodeName) &&
-      !isModifierKeyPressed(event))
+    (["INPUT", "TEXTAREA"].includes(target.nodeName) && !isModifierKeyPressed(event))
   ) {
     return true;
   }

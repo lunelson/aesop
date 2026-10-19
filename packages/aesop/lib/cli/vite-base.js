@@ -1,13 +1,15 @@
-import path from "path";
-import react from "@vitejs/plugin-react";
 import fs from "fs";
-import { globby } from "globby";
+import path from "path";
 import { fileURLToPath } from "url";
-import getAppRoot from "./get-app-root.js";
-import aesopPlugin from "./vite-plugin/vite-plugin.js";
+
+import react from "@vitejs/plugin-react";
+import { globby } from "globby";
+
 import debug from "./debug.js";
-import mergeViteConfigs from "./merge-vite-configs.js";
+import getAppRoot from "./get-app-root.js";
 import getUserViteConfig from "./get-user-vite-config.js";
+import mergeViteConfigs from "./merge-vite-configs.js";
+import aesopPlugin from "./vite-plugin/vite-plugin.js";
 
 /**
  * @param aesopConfig {import("../shared/types").Config}
@@ -15,16 +17,12 @@ import getUserViteConfig from "./get-user-vite-config.js";
  * @param viteConfig {import('vite').InlineConfig}
  */
 const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig) => {
-  const {
-    userViteConfig,
-    hasReactPlugin,
-    hasReactSwcPlugin,
-    hasTSConfigPathPlugin,
-  } = await getUserViteConfig(
-    viteConfig.build ? "build" : "serve",
-    viteConfig.mode || "production",
-    aesopConfig.viteConfig,
-  );
+  const { userViteConfig, hasReactPlugin, hasReactSwcPlugin, hasTSConfigPathPlugin } =
+    await getUserViteConfig(
+      viteConfig.build ? "build" : "serve",
+      viteConfig.mode || "production",
+      aesopConfig.viteConfig,
+    );
 
   debug("User provided @vite/plugin-react: %s", hasReactPlugin);
   debug("User provided @vite/plugin-react-swc: %s", hasReactSwcPlugin);
@@ -46,11 +44,7 @@ const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig) => {
   }
 
   const storyEntries = (
-    await globby(
-      Array.isArray(aesopConfig.stories)
-        ? aesopConfig.stories
-        : [aesopConfig.stories],
-    )
+    await globby(Array.isArray(aesopConfig.stories) ? aesopConfig.stories : [aesopConfig.stories])
   ).map((story) => path.join(process.cwd(), story));
 
   /**

@@ -45,9 +45,7 @@ export default {
     },
     theme: {
       enabled: true,
-      defaultState: /** @type {import('../shared/types').ThemeState} */ (
-        "light"
-      ),
+      defaultState: /** @type {import('../shared/types').ThemeState} */ ("light"),
     },
     mode: {
       enabled: true,

@@ -2,9 +2,9 @@
   "name": "aesop-monorepo",
   "version": "0.0.0",
   "private": true,
-  "repository": "git+https://github.com/lunelson/aesop.git",
   "license": "MIT",
   "author": "Lu Nelson",
+  "repository": "git+https://github.com/lunelson/aesop.git",
   "type": "module",
   "scripts": {
     "build": "vp run -r build",

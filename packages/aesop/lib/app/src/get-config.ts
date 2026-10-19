@@ -1,5 +1,6 @@
 import merge from "lodash.merge";
 import { config, stories } from "virtual:generated-list";
+
 import defaultConfig from "../../shared/default-config";
 import type { Config } from "../../shared/types";
 import debug from "./debug";
@@ -23,10 +24,7 @@ if (config?.addons?.width?.options) {
 }
 const mergedConfig: Config = merge(defaultConfig, config);
 if (mergedConfig.defaultStory === "") {
-  mergedConfig.defaultStory = sortStories(
-    Object.keys(stories),
-    mergedConfig.storyOrder,
-  )[0];
+  mergedConfig.defaultStory = sortStories(Object.keys(stories), mergedConfig.storyOrder)[0];
 }
 
 // don't merge hotkeys

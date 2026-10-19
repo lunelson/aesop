@@ -1,5 +1,5 @@
 import type * as React from "react";
-import { useAesopContext } from "./src/context";
+
 import {
   StoryDecorator,
   ActionType,
@@ -12,14 +12,14 @@ import {
   MetaJson as BaseMetaJson,
   MetaJsonStory as BaseMetaJsonStory,
 } from "../shared/types";
+import { useAesopContext } from "./src/context";
 
 export type { UserConfig } from "../shared/types";
 export * as ui from "./src/ui";
 export * as dialog from "./src/dialog";
 export * as icons from "./src/icons";
 
-type ReactNodeWithoutObject =
-  React.ReactElement | string | number | boolean | null | undefined;
+type ReactNodeWithoutObject = React.ReactElement | string | number | boolean | null | undefined;
 
 export { useAesopContext, ActionType, ThemeState, ModeState };
 export type { StoryDecorator };
@@ -31,14 +31,12 @@ export const useLink = () => {
 };
 
 export const linkTo = (value: string) => {
-  const dispatch = (window as any)
-    .aesopDispatch as React.Dispatch<GlobalAction>;
+  const dispatch = (window as any).aesopDispatch as React.Dispatch<GlobalAction>;
   return () => dispatch({ type: ActionType.UpdateStory, value });
 };
 
 export const action = (name: string) => {
-  const dispatch = (window as any)
-    .aesopDispatch as React.Dispatch<GlobalAction>;
+  const dispatch = (window as any).aesopDispatch as React.Dispatch<GlobalAction>;
   return (event?: any) =>
     dispatch({
       type: ActionType.UpdateAction,

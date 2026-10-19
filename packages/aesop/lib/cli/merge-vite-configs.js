@@ -40,11 +40,7 @@ function mergeConfigRecursively(defaults, overrides, rootPath) {
     }
     if (isObject(existing) && isObject(value)) {
       //@ts-ignore
-      merged[key] = mergeConfigRecursively(
-        existing,
-        value,
-        rootPath ? `${rootPath}.${key}` : key,
-      );
+      merged[key] = mergeConfigRecursively(existing, value, rootPath ? `${rootPath}.${key}` : key);
       continue;
     }
     //@ts-ignore

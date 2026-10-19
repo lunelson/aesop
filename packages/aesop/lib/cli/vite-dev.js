@@ -1,19 +1,21 @@
-import { createServer, searchForWorkspaceRoot } from "vite";
-import koa from "koa";
 import http from "http";
 import http2 from "http2";
 import https from "https";
 import path from "path";
-import getPort from "get-port";
-import { globby } from "globby";
+
 import boxen from "boxen";
 import chokidar from "chokidar";
-import openBrowser from "./open-browser.js";
+import getPort from "get-port";
+import { globby } from "globby";
+import koa from "koa";
+import { createServer, searchForWorkspaceRoot } from "vite";
+
 import debug from "./debug.js";
+import openBrowser from "./open-browser.js";
 import getBaseViteConfig from "./vite-base.js";
+import { connectToKoa } from "./vite-plugin/connect-to-koa.js";
 import { getMetaJsonObject } from "./vite-plugin/generate/get-meta-json.js";
 import { getEntryData } from "./vite-plugin/parse/get-entry-data.js";
-import { connectToKoa } from "./vite-plugin/connect-to-koa.js";
 
 /**
  * @param config {import("../shared/types").Config}
@@ -63,13 +65,10 @@ const bundler = async (config, configFolder) => {
     app.use(async (ctx, next) => {
       if (
         ctx.request.method === "GET" &&
-        ctx.request.url ===
-          (redirectBase ? path.join(redirectBase, "meta.json") : "/meta.json")
+        ctx.request.url === (redirectBase ? path.join(redirectBase, "meta.json") : "/meta.json")
       ) {
         const entryData = await getEntryData(
-          await globby(
-            Array.isArray(config.stories) ? config.stories : [config.stories],
-          ),
+          await globby(Array.isArray(config.stories) ? config.stories : [config.stories]),
         );
         const jsonContent = getMetaJsonObject(entryData);
         ctx.body = jsonContent;
@@ -123,10 +122,7 @@ const bundler = async (config, configFolder) => {
 
       config.onDevServerStart(serverUrl);
 
-      if (
-        vite.config.server.open !== "none" &&
-        vite.config.server.open !== false
-      ) {
+      if (vite.config.server.open !== "none" && vite.config.server.open !== false) {
         openBrowser(serverUrl);
       }
     };
@@ -175,9 +171,7 @@ const bundler = async (config, configFolder) => {
       const getChecksum = async () => {
         try {
           const entryData = await getEntryData(
-            await globby(
-              Array.isArray(config.stories) ? config.stories : [config.stories],
-            ),
+            await globby(Array.isArray(config.stories) ? config.stories : [config.stories]),
           );
           const jsonContent = getMetaJsonObject(entryData);
           // loc changes should not grant a full reload

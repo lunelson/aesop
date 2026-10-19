@@ -1,5 +1,7 @@
 import { createHash } from "crypto";
+
 import * as t from "@babel/types";
+
 import { generate } from "../babel.js";
 
 /**

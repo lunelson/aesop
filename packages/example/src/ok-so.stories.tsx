@@ -1,4 +1,5 @@
 import type { StoryDefault, Story } from "@lunelson/aesop";
+
 import identity from "./syntax";
 
 export default {

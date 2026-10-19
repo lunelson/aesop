@@ -1,7 +1,6 @@
-import { test, expect } from "@playwright/test";
-
 // @ts-ignore Cannot find module '@lunelson/aesop/meta' or its corresponding type declarations.
 import getMeta from "@lunelson/aesop/meta";
+import { test, expect } from "@playwright/test";
 
 test("provider passes context and renders wrapper", async ({ page }) => {
   await page.goto("/");
@@ -74,9 +73,7 @@ test("meta.json has a single story ok", async ({ request }) => {
   );
 });
 
-test("navigation respects storyOrder from the programatic API", async ({
-  page,
-}) => {
+test("navigation respects storyOrder from the programatic API", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("nav")).toHaveText("HelloWorldAyo");
 });

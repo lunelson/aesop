@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
-import vitePreview from "./vite-preview.js";
-import debug from "./debug.js";
 import applyCLIConfig from "./apply-cli-config.js";
+import debug from "./debug.js";
+import vitePreview from "./vite-preview.js";
 
 /**
  * @param params {import("../shared/types").CLIParams}

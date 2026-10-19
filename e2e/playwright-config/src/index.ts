@@ -13,11 +13,7 @@ const getCommand = (type?: string): string => {
   }
 };
 
-const getPlaywrightConfig = ({
-  port,
-}: {
-  port: number;
-}): PlaywrightTestConfig => {
+const getPlaywrightConfig = ({ port }: { port: number }): PlaywrightTestConfig => {
   return {
     // Fail the build on CI if you accidentally left test.only in the source code.
     forbidOnly: !!process.env.CI,

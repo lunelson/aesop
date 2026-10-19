@@ -1,4 +1,5 @@
 import * as t from "@babel/types";
+
 import { template, generate } from "../babel.js";
 import { storyDelimiter, storyEncodeDelimiter } from "../naming-utils.js";
 
@@ -36,9 +37,8 @@ const getStoryList = (entryData) => {
               if (storyParams[story]) {
                 paramsAst = t.objectProperty(
                   t.identifier("meta"),
-                  template.ast(
-                    `const foo = ${JSON.stringify(storyParams[story])}`,
-                  ).declarations[0].init,
+                  template.ast(`const foo = ${JSON.stringify(storyParams[story])}`).declarations[0]
+                    .init,
                 );
               }
               return t.objectProperty(
@@ -47,10 +47,7 @@ const getStoryList = (entryData) => {
                   t.objectProperty(
                     t.identifier("component"),
                     t.identifier(
-                      story.replace(
-                        new RegExp(storyDelimiter, "g"),
-                        storyEncodeDelimiter,
-                      ),
+                      story.replace(new RegExp(storyDelimiter, "g"), storyEncodeDelimiter),
                     ),
                   ),
                   t.objectProperty(
@@ -61,10 +58,7 @@ const getStoryList = (entryData) => {
                     t.identifier("locEnd"),
                     t.numericLiteral(storyLocs[story].locEnd),
                   ),
-                  t.objectProperty(
-                    t.identifier("entry"),
-                    t.stringLiteral(storyLocs[story].entry),
-                  ),
+                  t.objectProperty(t.identifier("entry"), t.stringLiteral(storyLocs[story].entry)),
                   ...(paramsAst ? [paramsAst] : []),
                 ]),
               );

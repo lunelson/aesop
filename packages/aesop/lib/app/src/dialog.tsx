@@ -33,10 +33,7 @@ function createCommonjsModule(fn, basedir, module) {
       path: basedir,
       exports: {},
       require: function (path, base) {
-        return commonjsRequire(
-          path,
-          base === undefined || base === null ? module.path : base,
-        );
+        return commonjsRequire(path, base === undefined || base === null ? module.path : base);
       },
     }),
     fn(module, module.exports),
@@ -45,9 +42,7 @@ function createCommonjsModule(fn, basedir, module) {
 }
 
 function commonjsRequire() {
-  throw new Error(
-    "Dynamic requires are not currently supported by @rollup/plugin-commonjs",
-  );
+  throw new Error("Dynamic requires are not currently supported by @rollup/plugin-commonjs");
 }
 
 /* VITE PROCESS POLYFILL (based on https://github.com/calvinmetcalf/node-process-es6) */
@@ -80,10 +75,7 @@ function runTimeout(fun) {
     return setTimeout(fun, 0);
   }
   // if setTimeout wasn't available but was later defined
-  if (
-    (cachedSetTimeout === defaultSetTimout || !cachedSetTimeout) &&
-    setTimeout
-  ) {
+  if ((cachedSetTimeout === defaultSetTimout || !cachedSetTimeout) && setTimeout) {
     cachedSetTimeout = setTimeout;
     return setTimeout(fun, 0);
   }
@@ -106,10 +98,7 @@ function runClearTimeout(marker) {
     return clearTimeout(marker);
   }
   // if clearTimeout wasn't available but was later defined
-  if (
-    (cachedClearTimeout === defaultClearTimeout || !cachedClearTimeout) &&
-    clearTimeout
-  ) {
+  if ((cachedClearTimeout === defaultClearTimeout || !cachedClearTimeout) && clearTimeout) {
     cachedClearTimeout = clearTimeout;
     return clearTimeout(marker);
   }
@@ -389,18 +378,12 @@ function assignRef$1(ref, value) {
     try {
       ref.current = value;
     } catch (error) {
-      throw new Error(
-        'Cannot assign value "' + value + '" to ref "' + ref + '"',
-      );
+      throw new Error('Cannot assign value "' + value + '" to ref "' + ref + '"');
     }
   }
 }
 function canUseDOM() {
-  return !!(
-    typeof window !== "undefined" &&
-    window.document &&
-    window.document.createElement
-  );
+  return !!(typeof window !== "undefined" && window.document && window.document.createElement);
 }
 /**
  * This is a hack for sure. The thing is, getting a component to intelligently
@@ -484,11 +467,7 @@ function useForceUpdate() {
  */
 
 function useForkedRef() {
-  for (
-    var _len4 = arguments.length, refs = new Array(_len4), _key4 = 0;
-    _key4 < _len4;
-    _key4++
-  ) {
+  for (var _len4 = arguments.length, refs = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++) {
     refs[_key4] = arguments[_key4];
   }
 
@@ -559,8 +538,7 @@ const Portal = function Portal(_ref) {
       // In that case, it's important to append to the correct document element.
 
       const ownerDocument = mountNode.current.ownerDocument;
-      portalNode.current =
-        ownerDocument == null ? void 0 : ownerDocument.createElement(type);
+      portalNode.current = ownerDocument == null ? void 0 : ownerDocument.createElement(type);
       ownerDocument.body.appendChild(portalNode.current);
       forceUpdate();
       return function () {
@@ -606,51 +584,25 @@ const reactIs_development = createCommonjsModule(function (module, exports) {
       // The Symbol used to tag the ReactElement-like types. If there is no native Symbol
       // nor polyfill, then a plain number is used for performance.
       const hasSymbol = typeof Symbol === "function" && Symbol.for;
-      const REACT_ELEMENT_TYPE = hasSymbol
-        ? Symbol.for("react.element")
-        : 0xeac7;
+      const REACT_ELEMENT_TYPE = hasSymbol ? Symbol.for("react.element") : 0xeac7;
       const REACT_PORTAL_TYPE = hasSymbol ? Symbol.for("react.portal") : 0xeaca;
-      const REACT_FRAGMENT_TYPE = hasSymbol
-        ? Symbol.for("react.fragment")
-        : 0xeacb;
-      const REACT_STRICT_MODE_TYPE = hasSymbol
-        ? Symbol.for("react.strict_mode")
-        : 0xeacc;
-      const REACT_PROFILER_TYPE = hasSymbol
-        ? Symbol.for("react.profiler")
-        : 0xead2;
-      const REACT_PROVIDER_TYPE = hasSymbol
-        ? Symbol.for("react.provider")
-        : 0xeacd;
-      const REACT_CONTEXT_TYPE = hasSymbol
-        ? Symbol.for("react.context")
-        : 0xeace; // TODO: We don't use AsyncMode or ConcurrentMode anymore. They were temporary
+      const REACT_FRAGMENT_TYPE = hasSymbol ? Symbol.for("react.fragment") : 0xeacb;
+      const REACT_STRICT_MODE_TYPE = hasSymbol ? Symbol.for("react.strict_mode") : 0xeacc;
+      const REACT_PROFILER_TYPE = hasSymbol ? Symbol.for("react.profiler") : 0xead2;
+      const REACT_PROVIDER_TYPE = hasSymbol ? Symbol.for("react.provider") : 0xeacd;
+      const REACT_CONTEXT_TYPE = hasSymbol ? Symbol.for("react.context") : 0xeace; // TODO: We don't use AsyncMode or ConcurrentMode anymore. They were temporary
       // (unstable) APIs that have been removed. Can we remove the symbols?
 
-      const REACT_ASYNC_MODE_TYPE = hasSymbol
-        ? Symbol.for("react.async_mode")
-        : 0xeacf;
-      const REACT_CONCURRENT_MODE_TYPE = hasSymbol
-        ? Symbol.for("react.concurrent_mode")
-        : 0xeacf;
-      const REACT_FORWARD_REF_TYPE = hasSymbol
-        ? Symbol.for("react.forward_ref")
-        : 0xead0;
-      const REACT_SUSPENSE_TYPE = hasSymbol
-        ? Symbol.for("react.suspense")
-        : 0xead1;
-      const REACT_SUSPENSE_LIST_TYPE = hasSymbol
-        ? Symbol.for("react.suspense_list")
-        : 0xead8;
+      const REACT_ASYNC_MODE_TYPE = hasSymbol ? Symbol.for("react.async_mode") : 0xeacf;
+      const REACT_CONCURRENT_MODE_TYPE = hasSymbol ? Symbol.for("react.concurrent_mode") : 0xeacf;
+      const REACT_FORWARD_REF_TYPE = hasSymbol ? Symbol.for("react.forward_ref") : 0xead0;
+      const REACT_SUSPENSE_TYPE = hasSymbol ? Symbol.for("react.suspense") : 0xead1;
+      const REACT_SUSPENSE_LIST_TYPE = hasSymbol ? Symbol.for("react.suspense_list") : 0xead8;
       const REACT_MEMO_TYPE = hasSymbol ? Symbol.for("react.memo") : 0xead3;
       const REACT_LAZY_TYPE = hasSymbol ? Symbol.for("react.lazy") : 0xead4;
       const REACT_BLOCK_TYPE = hasSymbol ? Symbol.for("react.block") : 0xead9;
-      const REACT_FUNDAMENTAL_TYPE = hasSymbol
-        ? Symbol.for("react.fundamental")
-        : 0xead5;
-      const REACT_RESPONDER_TYPE = hasSymbol
-        ? Symbol.for("react.responder")
-        : 0xead6;
+      const REACT_FUNDAMENTAL_TYPE = hasSymbol ? Symbol.for("react.fundamental") : 0xead5;
+      const REACT_RESPONDER_TYPE = hasSymbol ? Symbol.for("react.responder") : 0xead6;
       const REACT_SCOPE_TYPE = hasSymbol ? Symbol.for("react.scope") : 0xead7;
 
       function isValidElementType(type) {
@@ -746,9 +698,7 @@ const reactIs_development = createCommonjsModule(function (module, exports) {
           }
         }
 
-        return (
-          isConcurrentMode(object) || typeOf(object) === REACT_ASYNC_MODE_TYPE
-        );
+        return isConcurrentMode(object) || typeOf(object) === REACT_ASYNC_MODE_TYPE;
       }
       function isConcurrentMode(object) {
         return typeOf(object) === REACT_CONCURRENT_MODE_TYPE;
@@ -761,9 +711,7 @@ const reactIs_development = createCommonjsModule(function (module, exports) {
       }
       function isElement(object) {
         return (
-          typeof object === "object" &&
-          object !== null &&
-          object.$$typeof === REACT_ELEMENT_TYPE
+          typeof object === "object" && object !== null && object.$$typeof === REACT_ELEMENT_TYPE
         );
       }
       function isForwardRef(object) {
@@ -933,11 +881,7 @@ function checkPropTypes(typeSpecs, values, location, componentName, getStack) {
           const stack = getStack ? getStack() : "";
 
           printWarning$1(
-            "Failed " +
-              location +
-              " type: " +
-              error.message +
-              (stack != null ? stack : ""),
+            "Failed " + location + " type: " + error.message + (stack != null ? stack : ""),
           );
         }
       }
@@ -1002,8 +946,7 @@ const factoryWithTypeCheckers = function (isValidElement, throwOnDirectAccess) {
   function getIteratorFn(maybeIterable) {
     const iteratorFn =
       maybeIterable &&
-      ((ITERATOR_SYMBOL && maybeIterable[ITERATOR_SYMBOL]) ||
-        maybeIterable[FAUX_ITERATOR_SYMBOL]);
+      ((ITERATOR_SYMBOL && maybeIterable[ITERATOR_SYMBOL]) || maybeIterable[FAUX_ITERATOR_SYMBOL]);
     if (typeof iteratorFn === "function") {
       return iteratorFn;
     }
@@ -1119,15 +1062,7 @@ const factoryWithTypeCheckers = function (isValidElement, throwOnDirectAccess) {
       var manualPropTypeCallCache = {};
       var manualPropTypeWarningCount = 0;
     }
-    function checkType(
-      isRequired,
-      props,
-      propName,
-      componentName,
-      location,
-      propFullName,
-      secret,
-    ) {
+    function checkType(isRequired, props, propName, componentName, location, propFullName, secret) {
       componentName = componentName || ANONYMOUS;
       propFullName = propFullName || propName;
 
@@ -1200,14 +1135,7 @@ const factoryWithTypeCheckers = function (isValidElement, throwOnDirectAccess) {
   }
 
   function createPrimitiveTypeChecker(expectedType) {
-    function validate(
-      props,
-      propName,
-      componentName,
-      location,
-      propFullName,
-      secret,
-    ) {
+    function validate(props, propName, componentName, location, propFullName, secret) {
       const propValue = props[propName];
       const propType = getPropType(propValue);
       if (propType !== expectedType) {
@@ -1222,11 +1150,7 @@ const factoryWithTypeCheckers = function (isValidElement, throwOnDirectAccess) {
             " `" +
             propFullName +
             "` of type " +
-            ("`" +
-              preciseType +
-              "` supplied to `" +
-              componentName +
-              "`, expected ") +
+            ("`" + preciseType + "` supplied to `" + componentName + "`, expected ") +
             ("`" + expectedType + "`."),
         );
       }
@@ -1259,11 +1183,7 @@ const factoryWithTypeCheckers = function (isValidElement, throwOnDirectAccess) {
             " `" +
             propFullName +
             "` of type " +
-            ("`" +
-              propType +
-              "` supplied to `" +
-              componentName +
-              "`, expected an array."),
+            ("`" + propType + "` supplied to `" + componentName + "`, expected an array."),
         );
       }
       for (let i = 0; i < propValue.length; i++) {
@@ -1341,11 +1261,7 @@ const factoryWithTypeCheckers = function (isValidElement, throwOnDirectAccess) {
             " `" +
             propFullName +
             "` of type " +
-            ("`" +
-              actualClassName +
-              "` supplied to `" +
-              componentName +
-              "`, expected ") +
+            ("`" + actualClassName + "` supplied to `" + componentName + "`, expected ") +
             ("instance of `" + expectedClassName + "`."),
         );
       }
@@ -1365,9 +1281,7 @@ const factoryWithTypeCheckers = function (isValidElement, throwOnDirectAccess) {
               "A common mistake is to write oneOf(x, y, z) instead of oneOf([x, y, z]).",
           );
         } else {
-          printWarning(
-            "Invalid argument supplied to oneOf, expected an array.",
-          );
+          printWarning("Invalid argument supplied to oneOf, expected an array.");
         }
       }
       return emptyFunctionThatReturnsNull;
@@ -1381,16 +1295,13 @@ const factoryWithTypeCheckers = function (isValidElement, throwOnDirectAccess) {
         }
       }
 
-      const valuesString = JSON.stringify(
-        expectedValues,
-        function replacer(key, value) {
-          const type = getPreciseType(value);
-          if (type === "symbol") {
-            return String(value);
-          }
-          return value;
-        },
-      );
+      const valuesString = JSON.stringify(expectedValues, function replacer(key, value) {
+        const type = getPreciseType(value);
+        if (type === "symbol") {
+          return String(value);
+        }
+        return value;
+      });
       return new PropTypeError(
         "Invalid " +
           location +
@@ -1399,11 +1310,7 @@ const factoryWithTypeCheckers = function (isValidElement, throwOnDirectAccess) {
           "` of value `" +
           String(propValue) +
           "` " +
-          ("supplied to `" +
-            componentName +
-            "`, expected one of " +
-            valuesString +
-            "."),
+          ("supplied to `" + componentName + "`, expected one of " + valuesString + "."),
       );
     }
     return createChainableTypeChecker(validate);
@@ -1429,11 +1336,7 @@ const factoryWithTypeCheckers = function (isValidElement, throwOnDirectAccess) {
             " `" +
             propFullName +
             "` of type " +
-            ("`" +
-              propType +
-              "` supplied to `" +
-              componentName +
-              "`, expected an object."),
+            ("`" + propType + "` supplied to `" + componentName + "`, expected an object."),
         );
       }
       for (const key in propValue) {
@@ -1458,9 +1361,7 @@ const factoryWithTypeCheckers = function (isValidElement, throwOnDirectAccess) {
 
   function createUnionTypeChecker(arrayOfTypeCheckers) {
     if (!Array.isArray(arrayOfTypeCheckers)) {
-      printWarning(
-        "Invalid argument supplied to oneOfType, expected an instance of array.",
-      );
+      printWarning("Invalid argument supplied to oneOfType, expected an instance of array.");
       return emptyFunctionThatReturnsNull;
     }
 
@@ -1483,14 +1384,8 @@ const factoryWithTypeCheckers = function (isValidElement, throwOnDirectAccess) {
       for (let i = 0; i < arrayOfTypeCheckers.length; i++) {
         const checker = arrayOfTypeCheckers[i];
         if (
-          checker(
-            props,
-            propName,
-            componentName,
-            location,
-            propFullName,
-            ReactPropTypesSecret_1,
-          ) == null
+          checker(props, propName, componentName, location, propFullName, ReactPropTypesSecret_1) ==
+          null
         ) {
           return null;
         }
@@ -1771,10 +1666,7 @@ const propTypes$1 = createCommonjsModule(function (module) {
     // By explicitly using `prop-types` you are opting into new development behavior.
     // http://fb.me/prop-types-in-prod
     const throwOnDirectAccess = true;
-    module.exports = factoryWithTypeCheckers(
-      ReactIs.isElement,
-      throwOnDirectAccess,
-    );
+    module.exports = factoryWithTypeCheckers(ReactIs.isElement, throwOnDirectAccess);
   }
 });
 
@@ -1903,8 +1795,7 @@ var __assign$1 = function () {
     function __assign(t) {
       for (var s, i = 1, n = arguments.length; i < n; i++) {
         s = arguments[i];
-        for (const p in s)
-          if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
+        for (const p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
       }
       return t;
     };
@@ -1913,15 +1804,10 @@ var __assign$1 = function () {
 
 function __rest$1(s, e) {
   const t = {};
-  for (var p in s)
-    if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
-      t[p] = s[p];
+  for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0) t[p] = s[p];
   if (s != null && typeof Object.getOwnPropertySymbols === "function")
     for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
-      if (
-        e.indexOf(p[i]) < 0 &&
-        Object.prototype.propertyIsEnumerable.call(s, p[i])
-      )
+      if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
         t[p[i]] = s[p[i]];
     }
   return t;
@@ -2024,9 +1910,7 @@ const SideCar$1 = function (_a) {
   const sideCar = _a.sideCar,
     rest = __rest$1(_a, ["sideCar"]);
   if (!sideCar) {
-    throw new Error(
-      "Sidecar: please provide `sideCar` property to import the right car",
-    );
+    throw new Error("Sidecar: please provide `sideCar` property to import the right car");
   }
   const Target = sideCar.read();
   if (!Target) {
@@ -2055,188 +1939,180 @@ const mediumSidecar = createSidecarMedium({
 });
 
 const emptyArray = [];
-const FocusLock = /*#__PURE__*/ react.forwardRef(
-  function FocusLockUI(props, parentRef) {
-    let _extends2;
+const FocusLock = /*#__PURE__*/ react.forwardRef(function FocusLockUI(props, parentRef) {
+  let _extends2;
 
-    const _React$useState = react.useState(),
-      realObserved = _React$useState[0],
-      setObserved = _React$useState[1];
+  const _React$useState = react.useState(),
+    realObserved = _React$useState[0],
+    setObserved = _React$useState[1];
 
-    const observed = react.useRef();
-    const isActive = react.useRef(false);
-    const originalFocusedElement = react.useRef(null);
-    const children = props.children,
-      disabled = props.disabled,
-      noFocusGuards = props.noFocusGuards,
-      persistentFocus = props.persistentFocus,
-      crossFrame = props.crossFrame,
-      autoFocus = props.autoFocus,
-      allowTextSelection = props.allowTextSelection,
-      group = props.group,
-      className = props.className,
-      whiteList = props.whiteList,
-      _props$shards = props.shards,
-      shards = _props$shards === void 0 ? emptyArray : _props$shards,
-      _props$as = props.as,
-      Container = _props$as === void 0 ? "div" : _props$as,
-      _props$lockProps = props.lockProps,
-      containerProps = _props$lockProps === void 0 ? {} : _props$lockProps,
-      SideCar = props.sideCar,
-      shouldReturnFocus = props.returnFocus,
-      onActivationCallback = props.onActivation,
-      onDeactivationCallback = props.onDeactivation;
+  const observed = react.useRef();
+  const isActive = react.useRef(false);
+  const originalFocusedElement = react.useRef(null);
+  const children = props.children,
+    disabled = props.disabled,
+    noFocusGuards = props.noFocusGuards,
+    persistentFocus = props.persistentFocus,
+    crossFrame = props.crossFrame,
+    autoFocus = props.autoFocus,
+    allowTextSelection = props.allowTextSelection,
+    group = props.group,
+    className = props.className,
+    whiteList = props.whiteList,
+    _props$shards = props.shards,
+    shards = _props$shards === void 0 ? emptyArray : _props$shards,
+    _props$as = props.as,
+    Container = _props$as === void 0 ? "div" : _props$as,
+    _props$lockProps = props.lockProps,
+    containerProps = _props$lockProps === void 0 ? {} : _props$lockProps,
+    SideCar = props.sideCar,
+    shouldReturnFocus = props.returnFocus,
+    onActivationCallback = props.onActivation,
+    onDeactivationCallback = props.onDeactivation;
 
-    const _React$useState2 = react.useState({}),
-      id = _React$useState2[0]; // SIDE EFFECT CALLBACKS
+  const _React$useState2 = react.useState({}),
+    id = _React$useState2[0]; // SIDE EFFECT CALLBACKS
 
-    const onActivation = react.useCallback(
-      function () {
-        originalFocusedElement.current =
-          originalFocusedElement.current ||
-          (document && document.activeElement);
+  const onActivation = react.useCallback(
+    function () {
+      originalFocusedElement.current =
+        originalFocusedElement.current || (document && document.activeElement);
 
-        if (observed.current && onActivationCallback) {
-          onActivationCallback(observed.current);
-        }
-
-        isActive.current = true;
-      },
-      [onActivationCallback],
-    );
-    const onDeactivation = react.useCallback(
-      function () {
-        isActive.current = false;
-
-        if (onDeactivationCallback) {
-          onDeactivationCallback(observed.current);
-        }
-      },
-      [onDeactivationCallback],
-    );
-    const returnFocus = react.useCallback(
-      function (allowDefer) {
-        const current = originalFocusedElement.current;
-
-        if (Boolean(shouldReturnFocus) && current && current.focus) {
-          const focusOptions =
-            typeof shouldReturnFocus === "object"
-              ? shouldReturnFocus
-              : undefined;
-          originalFocusedElement.current = null;
-
-          if (allowDefer) {
-            // React might return focus after update
-            // it's safer to defer the action
-            Promise.resolve().then(function () {
-              return current.focus(focusOptions);
-            });
-          } else {
-            current.focus(focusOptions);
-          }
-        }
-      },
-      [shouldReturnFocus],
-    ); // MEDIUM CALLBACKS
-
-    const onFocus = react.useCallback(function (event) {
-      if (isActive.current) {
-        mediumFocus.useMedium(event);
-      }
-    }, []);
-    const onBlur = mediumBlur.useMedium; // REF PROPAGATION
-    // not using real refs due to race conditions
-
-    const setObserveNode = react.useCallback(function (newObserved) {
-      if (observed.current !== newObserved) {
-        observed.current = newObserved;
-        setObserved(newObserved);
-      }
-    }, []);
-
-    {
-      if (typeof allowTextSelection !== "undefined") {
-        console.warn(
-          "React-Focus-Lock: allowTextSelection is deprecated and enabled by default",
-        );
+      if (observed.current && onActivationCallback) {
+        onActivationCallback(observed.current);
       }
 
-      react.useEffect(function () {
-        if (!observed.current) {
-          console.error("FocusLock: could not obtain ref to internal node");
+      isActive.current = true;
+    },
+    [onActivationCallback],
+  );
+  const onDeactivation = react.useCallback(
+    function () {
+      isActive.current = false;
+
+      if (onDeactivationCallback) {
+        onDeactivationCallback(observed.current);
+      }
+    },
+    [onDeactivationCallback],
+  );
+  const returnFocus = react.useCallback(
+    function (allowDefer) {
+      const current = originalFocusedElement.current;
+
+      if (Boolean(shouldReturnFocus) && current && current.focus) {
+        const focusOptions = typeof shouldReturnFocus === "object" ? shouldReturnFocus : undefined;
+        originalFocusedElement.current = null;
+
+        if (allowDefer) {
+          // React might return focus after update
+          // it's safer to defer the action
+          Promise.resolve().then(function () {
+            return current.focus(focusOptions);
+          });
+        } else {
+          current.focus(focusOptions);
         }
-      }, []);
+      }
+    },
+    [shouldReturnFocus],
+  ); // MEDIUM CALLBACKS
+
+  const onFocus = react.useCallback(function (event) {
+    if (isActive.current) {
+      mediumFocus.useMedium(event);
+    }
+  }, []);
+  const onBlur = mediumBlur.useMedium; // REF PROPAGATION
+  // not using real refs due to race conditions
+
+  const setObserveNode = react.useCallback(function (newObserved) {
+    if (observed.current !== newObserved) {
+      observed.current = newObserved;
+      setObserved(newObserved);
+    }
+  }, []);
+
+  {
+    if (typeof allowTextSelection !== "undefined") {
+      console.warn("React-Focus-Lock: allowTextSelection is deprecated and enabled by default");
     }
 
-    const lockProps = _extends$1(
-      ((_extends2 = {}),
-      (_extends2[FOCUS_DISABLED] = disabled && "disabled"),
-      (_extends2[FOCUS_GROUP] = group),
-      _extends2),
-      containerProps,
-    );
+    react.useEffect(function () {
+      if (!observed.current) {
+        console.error("FocusLock: could not obtain ref to internal node");
+      }
+    }, []);
+  }
 
-    const hasLeadingGuards = noFocusGuards !== true;
-    const hasTailingGuards = hasLeadingGuards && noFocusGuards !== "tail";
-    const mergedRef = useMergeRefs([parentRef, setObserveNode]);
-    return /*#__PURE__*/ react.createElement(
-      react.Fragment,
-      null,
-      hasLeadingGuards && [
-        /*#__PURE__*/ react.createElement("div", {
-          key: "guard-first",
-          "data-focus-guard": true,
-          tabIndex: disabled ? -1 : 0,
-          style: hiddenGuard,
-        }),
-        /*#__PURE__*/
-        // nearest focus guard
-        react.createElement("div", {
-          key: "guard-nearest",
-          "data-focus-guard": true,
-          tabIndex: disabled ? -1 : 1,
-          style: hiddenGuard,
-        }), // first tabbed element guard
-      ],
-      !disabled &&
-        /*#__PURE__*/ react.createElement(SideCar, {
-          id: id,
-          sideCar: mediumSidecar,
-          observed: realObserved,
-          disabled: disabled,
-          persistentFocus: persistentFocus,
-          crossFrame: crossFrame,
-          autoFocus: autoFocus,
-          whiteList: whiteList,
-          shards: shards,
-          onActivation: onActivation,
-          onDeactivation: onDeactivation,
-          returnFocus: returnFocus,
-        }),
-      /*#__PURE__*/ react.createElement(
-        Container,
-        _extends$1(
-          {
-            ref: mergedRef,
-          },
-          lockProps,
-          {
-            className: className,
-            onBlur: onBlur,
-            onFocus: onFocus,
-          },
-        ),
-        children,
+  const lockProps = _extends$1(
+    ((_extends2 = {}),
+    (_extends2[FOCUS_DISABLED] = disabled && "disabled"),
+    (_extends2[FOCUS_GROUP] = group),
+    _extends2),
+    containerProps,
+  );
+
+  const hasLeadingGuards = noFocusGuards !== true;
+  const hasTailingGuards = hasLeadingGuards && noFocusGuards !== "tail";
+  const mergedRef = useMergeRefs([parentRef, setObserveNode]);
+  return /*#__PURE__*/ react.createElement(
+    react.Fragment,
+    null,
+    hasLeadingGuards && [
+      /*#__PURE__*/ react.createElement("div", {
+        key: "guard-first",
+        "data-focus-guard": true,
+        tabIndex: disabled ? -1 : 0,
+        style: hiddenGuard,
+      }),
+      /*#__PURE__*/
+      // nearest focus guard
+      react.createElement("div", {
+        key: "guard-nearest",
+        "data-focus-guard": true,
+        tabIndex: disabled ? -1 : 1,
+        style: hiddenGuard,
+      }), // first tabbed element guard
+    ],
+    !disabled &&
+      /*#__PURE__*/ react.createElement(SideCar, {
+        id: id,
+        sideCar: mediumSidecar,
+        observed: realObserved,
+        disabled: disabled,
+        persistentFocus: persistentFocus,
+        crossFrame: crossFrame,
+        autoFocus: autoFocus,
+        whiteList: whiteList,
+        shards: shards,
+        onActivation: onActivation,
+        onDeactivation: onDeactivation,
+        returnFocus: returnFocus,
+      }),
+    /*#__PURE__*/ react.createElement(
+      Container,
+      _extends$1(
+        {
+          ref: mergedRef,
+        },
+        lockProps,
+        {
+          className: className,
+          onBlur: onBlur,
+          onFocus: onFocus,
+        },
       ),
-      hasTailingGuards &&
-        /*#__PURE__*/ react.createElement("div", {
-          "data-focus-guard": true,
-          tabIndex: disabled ? -1 : 0,
-          style: hiddenGuard,
-        }),
-    );
-  },
-);
+      children,
+    ),
+    hasTailingGuards &&
+      /*#__PURE__*/ react.createElement("div", {
+        "data-focus-guard": true,
+        tabIndex: disabled ? -1 : 0,
+        style: hiddenGuard,
+      }),
+  );
+});
 FocusLock.propTypes = {
   children: propTypes$1.node,
   disabled: propTypes$1.bool,
@@ -2250,11 +2126,7 @@ FocusLock.propTypes = {
   className: propTypes$1.string,
   whiteList: propTypes$1.func,
   shards: propTypes$1.arrayOf(propTypes$1.any),
-  as: propTypes$1.oneOfType([
-    propTypes$1.string,
-    propTypes$1.func,
-    propTypes$1.object,
-  ]),
+  as: propTypes$1.oneOfType([propTypes$1.string, propTypes$1.func, propTypes$1.object]),
   lockProps: propTypes$1.object,
   onActivation: propTypes$1.func,
   onDeactivation: propTypes$1.func,
@@ -2433,13 +2305,7 @@ const getAllAffectedNodes = function (node) {
         ? filterNested(
             toArray(
               getTopParent(currentNode).querySelectorAll(
-                "[" +
-                  FOCUS_GROUP +
-                  '="' +
-                  group +
-                  '"]:not([' +
-                  FOCUS_DISABLED +
-                  '="disabled"])',
+                "[" + FOCUS_GROUP + '="' + group + '"]:not([' + FOCUS_DISABLED + '="disabled"])',
               ),
             ),
           )
@@ -2465,8 +2331,7 @@ var isVisible = function (node) {
     (node && node.nodeType === Node.DOCUMENT_NODE) ||
     (!isElementHidden(window.getComputedStyle(node, null)) &&
       isVisible(
-        node.parentNode &&
-          node.parentNode.nodeType === Node.DOCUMENT_FRAGMENT_NODE
+        node.parentNode && node.parentNode.nodeType === Node.DOCUMENT_FRAGMENT_NODE
           ? node.parentNode.host
           : node.parentNode,
       ))
@@ -2544,17 +2409,11 @@ const queryGuardTabbables = queryTabbables + ", [data-focus-guard]";
 const getFocusables = function (parents, withGuards) {
   return parents.reduce(function (acc, parent) {
     return acc.concat(
-      toArray(
-        parent.querySelectorAll(
-          withGuards ? queryGuardTabbables : queryTabbables,
-        ),
-      ),
+      toArray(parent.querySelectorAll(withGuards ? queryGuardTabbables : queryTabbables)),
       parent.parentNode
-        ? toArray(parent.parentNode.querySelectorAll(queryTabbables)).filter(
-            function (node) {
-              return node === parent;
-            },
-          )
+        ? toArray(parent.parentNode.querySelectorAll(queryTabbables)).filter(function (node) {
+            return node === parent;
+          })
         : [],
     );
   }, []);
@@ -2580,11 +2439,7 @@ const filterFocusable = function (nodes) {
     });
 };
 const getTabbableNodes = function (topNodes, withGuards) {
-  return orderByTabIndex(
-    filterFocusable(getFocusables(topNodes, withGuards)),
-    true,
-    withGuards,
-  );
+  return orderByTabIndex(filterFocusable(getFocusables(topNodes, withGuards)), true, withGuards);
 };
 const getAllTabbableNodes = function (topNodes) {
   return orderByTabIndex(filterFocusable(getFocusables(topNodes)), false);
@@ -2614,11 +2469,7 @@ const getCommonParent = function (nodeA, nodeB) {
   }
   return false;
 };
-const getTopCommonParent = function (
-  baseActiveElement,
-  leftEntry,
-  rightEntries,
-) {
+const getTopCommonParent = function (baseActiveElement, leftEntry, rightEntries) {
   const activeElements = asArray(baseActiveElement);
   const leftEntries = asArray(leftEntry);
   const activeElement = activeElements[0];
@@ -2681,10 +2532,7 @@ const focusInsideIframe = function (topNode) {
 };
 const focusInside = function (topNode) {
   const activeElement = document && document.activeElement;
-  if (
-    !activeElement ||
-    (activeElement.dataset && activeElement.dataset.focusGuard)
-  ) {
+  if (!activeElement || (activeElement.dataset && activeElement.dataset.focusGuard)) {
     return false;
   }
   return getAllAffectedNodes(topNode).reduce(function (result, node) {
@@ -2695,11 +2543,9 @@ const focusInside = function (topNode) {
 const focusIsHidden = function () {
   return (
     document &&
-    toArray(document.querySelectorAll("[" + FOCUS_ALLOW + "]")).some(
-      function (node) {
-        return node.contains(document.activeElement);
-      },
-    )
+    toArray(document.querySelectorAll("[" + FOCUS_ALLOW + "]")).some(function (node) {
+      return node.contains(document.activeElement);
+    })
   );
 };
 
@@ -2821,11 +2667,7 @@ const reorderNodes = function (srcNodes, dstNodes) {
 const getFocusMerge = function (topNode, lastNode) {
   const activeElement = document && document.activeElement;
   const entries = getAllAffectedNodes(topNode).filter(isNotAGuard);
-  const commonParent = getTopCommonParent(
-    activeElement || topNode,
-    topNode,
-    entries,
-  );
+  const commonParent = getTopCommonParent(activeElement || topNode, topNode, entries);
   const anyFocusable = getAllTabbableNodes(entries);
   let innerElements = getTabbableNodes(entries).filter(function (_a) {
     const node = _a.node;
@@ -2993,14 +2835,11 @@ const activateTrap = function activateTrap() {
       autoFocus = _lastActiveTrap.autoFocus,
       shards = _lastActiveTrap.shards,
       crossFrame = _lastActiveTrap.crossFrame;
-    const workingNode =
-      observed || (lastPortaledElement && lastPortaledElement.portaledElement);
+    const workingNode = observed || (lastPortaledElement && lastPortaledElement.portaledElement);
     const activeElement = document && document.activeElement;
 
     if (workingNode) {
-      const workingArea = [workingNode].concat(
-        shards.map(extractRef$1).filter(Boolean),
-      );
+      const workingArea = [workingNode].concat(shards.map(extractRef$1).filter(Boolean));
 
       if (!activeElement || focusWhitelisted(activeElement)) {
         if (
@@ -3009,10 +2848,7 @@ const activateTrap = function activateTrap() {
           !isFreeFocus() ||
           (!lastActiveFocus && autoFocus)
         ) {
-          if (
-            workingNode &&
-            !(focusInside(workingArea) || focusIsPortaledPair(activeElement))
-          ) {
+          if (workingNode && !(focusInside(workingArea) || focusIsPortaledPair(activeElement))) {
             if (document && !lastActiveFocus && activeElement && !autoFocus) {
               // Check if blur() exists, which is missing on certain elements on IE
               if (activeElement.blur) {
@@ -3168,10 +3004,7 @@ mediumEffect.assignMedium(function (cb) {
     focusInside: focusInside,
   });
 });
-const FocusTrap = withSideEffect(
-  reducePropsToState,
-  handleStateChangeOnClient,
-)(FocusWatcher);
+const FocusTrap = withSideEffect(reducePropsToState, handleStateChangeOnClient)(FocusWatcher);
 
 /* that would be a BREAKING CHANGE!
 // delaying sidecar execution till the first usage
@@ -3224,8 +3057,7 @@ var __assign = function () {
     function __assign(t) {
       for (var s, i = 1, n = arguments.length; i < n; i++) {
         s = arguments[i];
-        for (const p in s)
-          if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
+        for (const p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
       }
       return t;
     };
@@ -3234,15 +3066,10 @@ var __assign = function () {
 
 function __rest(s, e) {
   const t = {};
-  for (var p in s)
-    if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
-      t[p] = s[p];
+  for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0) t[p] = s[p];
   if (s != null && typeof Object.getOwnPropertySymbols === "function")
     for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
-      if (
-        e.indexOf(p[i]) < 0 &&
-        Object.prototype.propertyIsEnumerable.call(s, p[i])
-      )
+      if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
         t[p[i]] = s[p[i]];
     }
   return t;
@@ -3479,8 +3306,7 @@ const getStyles = function (_a, allowRelative, gapMode, important) {
           "px " +
           important +
           ";\n    ",
-      gapMode === "padding" &&
-        "padding-right: " + gap + "px " + important + ";",
+      gapMode === "padding" && "padding-right: " + gap + "px " + important + ";",
     ]
       .filter(Boolean)
       .join("") +
@@ -3530,12 +3356,7 @@ const RemoveScrollBar = function (props) {
     _b = props.gapMode,
     gapMode = _b === void 0 ? "margin" : _b;
   return react.createElement(Style, {
-    styles: getStyles(
-      gap,
-      !noRelative,
-      gapMode,
-      !noImportant ? "!important" : "",
-    ),
+    styles: getStyles(gap, !noRelative, gapMode, !noImportant ? "!important" : ""),
   });
 };
 
@@ -3582,20 +3403,12 @@ const getHScrollVariables = function (_a) {
   return [scrollLeft, scrollWidth, clientWidth];
 };
 var elementCouldBeScrolled = function (axis, node) {
-  return axis === "v"
-    ? elementCouldBeVScrolled(node)
-    : elementCouldBeHScrolled(node);
+  return axis === "v" ? elementCouldBeVScrolled(node) : elementCouldBeHScrolled(node);
 };
 var getScrollVariables = function (axis, node) {
   return axis === "v" ? getVScrollVariables(node) : getHScrollVariables(node);
 };
-const handleScroll = function (
-  axis,
-  endTarget,
-  event,
-  sourceDelta,
-  noOverscroll,
-) {
+const handleScroll = function (axis, endTarget, event, sourceDelta, noOverscroll) {
   const delta = sourceDelta;
   // find scrollable target
   let target = event.target;
@@ -3625,14 +3438,12 @@ const handleScroll = function (
   );
   if (
     isDeltaPositive &&
-    ((noOverscroll && availableScroll === 0) ||
-      (!noOverscroll && delta > availableScroll))
+    ((noOverscroll && availableScroll === 0) || (!noOverscroll && delta > availableScroll))
   ) {
     shouldCancelScroll = true;
   } else if (
     !isDeltaPositive &&
-    ((noOverscroll && availableScrollTop === 0) ||
-      (!noOverscroll && -delta > availableScrollTop))
+    ((noOverscroll && availableScrollTop === 0) || (!noOverscroll && -delta > availableScrollTop))
   ) {
     shouldCancelScroll = true;
   }
@@ -3728,10 +3539,7 @@ function RemoveScrollSideCar(props) {
     let currentAxis;
     const target = event.target;
     const moveDirection = Math.abs(deltaX) > Math.abs(deltaY) ? "h" : "v";
-    let canBeScrolledInMainDirection = locationCouldBeScrolled(
-      moveDirection,
-      target,
-    );
+    let canBeScrolledInMainDirection = locationCouldBeScrolled(moveDirection, target);
     if (!canBeScrolledInMainDirection) {
       return true;
     }
@@ -3739,20 +3547,13 @@ function RemoveScrollSideCar(props) {
       currentAxis = moveDirection;
     } else {
       currentAxis = moveDirection === "v" ? "h" : "v";
-      canBeScrolledInMainDirection = locationCouldBeScrolled(
-        moveDirection,
-        target,
-      );
+      canBeScrolledInMainDirection = locationCouldBeScrolled(moveDirection, target);
       // other axis might be not scrollable
     }
     if (!canBeScrolledInMainDirection) {
       return false;
     }
-    if (
-      !activeAxis.current &&
-      "changedTouches" in event &&
-      (deltaX || deltaY)
-    ) {
+    if (!activeAxis.current && "changedTouches" in event && (deltaX || deltaY)) {
       activeAxis.current = currentAxis;
     }
     if (!currentAxis) {
@@ -3775,11 +3576,7 @@ function RemoveScrollSideCar(props) {
     }
     const delta = "deltaY" in event ? getDeltaXY(event) : getTouchXY(event);
     const sourceEvent = shouldPreventQueue.current.filter(function (e) {
-      return (
-        e.name === event.type &&
-        e.target === event.target &&
-        deltaCompare(e.delta, delta)
-      );
+      return e.name === event.type && e.target === event.target && deltaCompare(e.delta, delta);
     })[0];
     // self event, and should be canceled
     if (sourceEvent && sourceEvent.should) {
@@ -3803,20 +3600,13 @@ function RemoveScrollSideCar(props) {
       }
     }
   }, []);
-  const shouldCancel = react.useCallback(function (
-    name,
-    delta,
-    target,
-    should,
-  ) {
+  const shouldCancel = react.useCallback(function (name, delta, target, should) {
     const event = { name: name, delta: delta, target: target, should: should };
     shouldPreventQueue.current.push(event);
     setTimeout(function () {
-      shouldPreventQueue.current = shouldPreventQueue.current.filter(
-        function (e) {
-          return e !== event;
-        },
-      );
+      shouldPreventQueue.current = shouldPreventQueue.current.filter(function (e) {
+        return e !== event;
+      });
     }, 1);
   }, []);
   const scrollTouchStart = react.useCallback(function (event) {
@@ -3864,19 +3654,14 @@ function RemoveScrollSideCar(props) {
     react.Fragment,
     null,
     inert ? react.createElement(Style, { styles: generateStyle(id) }) : null,
-    removeScrollBar
-      ? react.createElement(RemoveScrollBar, { gapMode: "margin" })
-      : null,
+    removeScrollBar ? react.createElement(RemoveScrollBar, { gapMode: "margin" }) : null,
   );
 }
 
 const SideCar = exportSidecar(effectCar, RemoveScrollSideCar);
 
 const ReactRemoveScroll = react.forwardRef(function (props, ref) {
-  return react.createElement(
-    RemoveScroll,
-    __assign({}, props, { ref: ref, sideCar: SideCar }),
-  );
+  return react.createElement(RemoveScroll, __assign({}, props, { ref: ref, sideCar: SideCar }));
 });
 ReactRemoveScroll.classNames = RemoveScroll.classNames;
 
@@ -3937,53 +3722,51 @@ const overlayPropTypes = {
  * @see Docs https://reach.tech/dialog#dialogoverlay
  */
 
-const DialogOverlay = /*#__PURE__*/ forwardRefWithAs(
-  function DialogOverlay(_ref, forwardedRef) {
-    const _ref$as = _ref.as,
-      Comp = _ref$as === void 0 ? "div" : _ref$as,
-      _ref$isOpen = _ref.isOpen,
-      isOpen = _ref$isOpen === void 0 ? true : _ref$isOpen,
-      props = _objectWithoutPropertiesLoose(_ref, ["as", "isOpen"]);
+const DialogOverlay = /*#__PURE__*/ forwardRefWithAs(function DialogOverlay(_ref, forwardedRef) {
+  const _ref$as = _ref.as,
+    Comp = _ref$as === void 0 ? "div" : _ref$as,
+    _ref$isOpen = _ref.isOpen,
+    isOpen = _ref$isOpen === void 0 ? true : _ref$isOpen,
+    props = _objectWithoutPropertiesLoose(_ref, ["as", "isOpen"]);
 
-    useCheckStyles("dialog"); // We want to ignore the immediate focus of a tooltip so it doesn't pop
-    // up again when the menu closes, only pops up when focus returns again
-    // to the tooltip (like native OS tooltips).
+  useCheckStyles("dialog"); // We want to ignore the immediate focus of a tooltip so it doesn't pop
+  // up again when the menu closes, only pops up when focus returns again
+  // to the tooltip (like native OS tooltips).
 
-    react.useEffect(
-      function () {
-        if (isOpen) {
+  react.useEffect(
+    function () {
+      if (isOpen) {
+        // @ts-ignore
+        window.__REACH_DISABLE_TOOLTIPS = true;
+      } else {
+        window.requestAnimationFrame(function () {
+          // Wait a frame so that this doesn't fire before tooltip does
           // @ts-ignore
-          window.__REACH_DISABLE_TOOLTIPS = true;
-        } else {
-          window.requestAnimationFrame(function () {
-            // Wait a frame so that this doesn't fire before tooltip does
-            // @ts-ignore
-            window.__REACH_DISABLE_TOOLTIPS = false;
-          });
-        }
-      },
-      [isOpen],
-    );
-    return isOpen
-      ? /*#__PURE__*/ react.createElement(
-          Portal,
-          {
-            "data-reach-dialog-wrapper": "",
-          },
-          /*#__PURE__*/ react.createElement(
-            DialogInner,
-            _extends(
-              {
-                ref: forwardedRef,
-                as: Comp,
-              },
-              props,
-            ),
+          window.__REACH_DISABLE_TOOLTIPS = false;
+        });
+      }
+    },
+    [isOpen],
+  );
+  return isOpen
+    ? /*#__PURE__*/ react.createElement(
+        Portal,
+        {
+          "data-reach-dialog-wrapper": "",
+        },
+        /*#__PURE__*/ react.createElement(
+          DialogInner,
+          _extends(
+            {
+              ref: forwardedRef,
+              as: Comp,
+            },
+            props,
           ),
-        )
-      : null;
-  },
-);
+        ),
+      )
+    : null;
+});
 
 {
   DialogOverlay.displayName = "DialogOverlay";
@@ -3997,108 +3780,103 @@ const DialogOverlay = /*#__PURE__*/ forwardRefWithAs(
 /**
  * DialogInner
  */
-var DialogInner = /*#__PURE__*/ forwardRefWithAs(
-  function DialogInner(_ref2, forwardedRef) {
-    const allowPinchZoom = _ref2.allowPinchZoom,
-      _ref2$as = _ref2.as,
-      Comp = _ref2$as === void 0 ? "div" : _ref2$as,
-      _ref2$dangerouslyBypa = _ref2.dangerouslyBypassFocusLock,
-      dangerouslyBypassFocusLock =
-        _ref2$dangerouslyBypa === void 0 ? false : _ref2$dangerouslyBypa,
-      _ref2$dangerouslyBypa2 = _ref2.dangerouslyBypassScrollLock,
-      dangerouslyBypassScrollLock =
-        _ref2$dangerouslyBypa2 === void 0 ? false : _ref2$dangerouslyBypa2,
-      initialFocusRef = _ref2.initialFocusRef,
-      onClick = _ref2.onClick,
-      _ref2$onDismiss = _ref2.onDismiss,
-      onDismiss = _ref2$onDismiss === void 0 ? noop : _ref2$onDismiss,
-      onKeyDown = _ref2.onKeyDown,
-      onMouseDown = _ref2.onMouseDown,
-      _ref2$unstable_lockFo = _ref2.unstable_lockFocusAcrossFrames,
-      unstable_lockFocusAcrossFrames =
-        _ref2$unstable_lockFo === void 0 ? true : _ref2$unstable_lockFo,
-      props = _objectWithoutPropertiesLoose(_ref2, [
-        "allowPinchZoom",
-        "as",
-        "dangerouslyBypassFocusLock",
-        "dangerouslyBypassScrollLock",
-        "initialFocusRef",
-        "onClick",
-        "onDismiss",
-        "onKeyDown",
-        "onMouseDown",
-        "unstable_lockFocusAcrossFrames",
-      ]);
+var DialogInner = /*#__PURE__*/ forwardRefWithAs(function DialogInner(_ref2, forwardedRef) {
+  const allowPinchZoom = _ref2.allowPinchZoom,
+    _ref2$as = _ref2.as,
+    Comp = _ref2$as === void 0 ? "div" : _ref2$as,
+    _ref2$dangerouslyBypa = _ref2.dangerouslyBypassFocusLock,
+    dangerouslyBypassFocusLock = _ref2$dangerouslyBypa === void 0 ? false : _ref2$dangerouslyBypa,
+    _ref2$dangerouslyBypa2 = _ref2.dangerouslyBypassScrollLock,
+    dangerouslyBypassScrollLock =
+      _ref2$dangerouslyBypa2 === void 0 ? false : _ref2$dangerouslyBypa2,
+    initialFocusRef = _ref2.initialFocusRef,
+    onClick = _ref2.onClick,
+    _ref2$onDismiss = _ref2.onDismiss,
+    onDismiss = _ref2$onDismiss === void 0 ? noop : _ref2$onDismiss,
+    onKeyDown = _ref2.onKeyDown,
+    onMouseDown = _ref2.onMouseDown,
+    _ref2$unstable_lockFo = _ref2.unstable_lockFocusAcrossFrames,
+    unstable_lockFocusAcrossFrames =
+      _ref2$unstable_lockFo === void 0 ? true : _ref2$unstable_lockFo,
+    props = _objectWithoutPropertiesLoose(_ref2, [
+      "allowPinchZoom",
+      "as",
+      "dangerouslyBypassFocusLock",
+      "dangerouslyBypassScrollLock",
+      "initialFocusRef",
+      "onClick",
+      "onDismiss",
+      "onKeyDown",
+      "onMouseDown",
+      "unstable_lockFocusAcrossFrames",
+    ]);
 
-    const mouseDownTarget = react.useRef(null);
-    const overlayNode = react.useRef(null);
-    const ref = useForkedRef(overlayNode, forwardedRef);
-    const activateFocusLock = react.useCallback(
-      function () {
-        if (initialFocusRef && initialFocusRef.current) {
-          initialFocusRef.current.focus();
-        }
-      },
-      [initialFocusRef],
-    );
-
-    function handleClick(event) {
-      if (mouseDownTarget.current === event.target) {
-        event.stopPropagation();
-        onDismiss(event);
+  const mouseDownTarget = react.useRef(null);
+  const overlayNode = react.useRef(null);
+  const ref = useForkedRef(overlayNode, forwardedRef);
+  const activateFocusLock = react.useCallback(
+    function () {
+      if (initialFocusRef && initialFocusRef.current) {
+        initialFocusRef.current.focus();
       }
-    }
+    },
+    [initialFocusRef],
+  );
 
-    function handleKeyDown(event) {
-      if (event.key === "Escape") {
-        event.stopPropagation();
-        onDismiss(event);
-      }
+  function handleClick(event) {
+    if (mouseDownTarget.current === event.target) {
+      event.stopPropagation();
+      onDismiss(event);
     }
+  }
 
-    function handleMouseDown(event) {
-      mouseDownTarget.current = event.target;
+  function handleKeyDown(event) {
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      onDismiss(event);
     }
+  }
 
-    react.useEffect(function () {
-      return overlayNode.current
-        ? createAriaHider(overlayNode.current)
-        : void null;
-    }, []);
-    return /*#__PURE__*/ react.createElement(
-      FocusLockCombination,
+  function handleMouseDown(event) {
+    mouseDownTarget.current = event.target;
+  }
+
+  react.useEffect(function () {
+    return overlayNode.current ? createAriaHider(overlayNode.current) : void null;
+  }, []);
+  return /*#__PURE__*/ react.createElement(
+    FocusLockCombination,
+    {
+      autoFocus: true,
+      returnFocus: true,
+      onActivation: activateFocusLock,
+      disabled: dangerouslyBypassFocusLock,
+      crossFrame: unstable_lockFocusAcrossFrames,
+    },
+    /*#__PURE__*/ react.createElement(
+      ReactRemoveScroll,
       {
-        autoFocus: true,
-        returnFocus: true,
-        onActivation: activateFocusLock,
-        disabled: dangerouslyBypassFocusLock,
-        crossFrame: unstable_lockFocusAcrossFrames,
+        allowPinchZoom: allowPinchZoom,
+        enabled: !dangerouslyBypassScrollLock,
       },
       /*#__PURE__*/ react.createElement(
-        ReactRemoveScroll,
-        {
-          allowPinchZoom: allowPinchZoom,
-          enabled: !dangerouslyBypassScrollLock,
-        },
-        /*#__PURE__*/ react.createElement(
-          Comp,
-          _extends({}, props, {
-            ref: ref,
-            "data-reach-dialog-overlay": "",
-            /*
-             * We can ignore the `no-static-element-interactions` warning here
-             * because our overlay is only designed to capture any outside
-             * clicks, not to serve as a clickable element itself.
-             */
-            onClick: wrapEvent(onClick, handleClick),
-            onKeyDown: wrapEvent(onKeyDown, handleKeyDown),
-            onMouseDown: wrapEvent(onMouseDown, handleMouseDown),
-          }),
-        ),
+        Comp,
+        _extends({}, props, {
+          ref: ref,
+          "data-reach-dialog-overlay": "",
+          /*
+           * We can ignore the `no-static-element-interactions` warning here
+           * because our overlay is only designed to capture any outside
+           * clicks, not to serve as a clickable element itself.
+           */
+          onClick: wrapEvent(onClick, handleClick),
+          onKeyDown: wrapEvent(onKeyDown, handleKeyDown),
+          onMouseDown: wrapEvent(onMouseDown, handleMouseDown),
+        }),
       ),
-    );
-  },
-);
+    ),
+  );
+});
 
 {
   DialogOverlay.displayName = "DialogOverlay";
@@ -4121,38 +3899,32 @@ var DialogInner = /*#__PURE__*/ forwardRefWithAs(
  * @see Docs https://reach.tech/dialog#dialogcontent
  */
 
-const DialogContent = /*#__PURE__*/ forwardRefWithAs(
-  function DialogContent(_ref3, forwardedRef) {
-    const _ref3$as = _ref3.as,
-      Comp = _ref3$as === void 0 ? "div" : _ref3$as,
-      onClick = _ref3.onClick;
-    _ref3.onKeyDown;
-    const props = _objectWithoutPropertiesLoose(_ref3, [
-      "as",
-      "onClick",
-      "onKeyDown",
-    ]);
+const DialogContent = /*#__PURE__*/ forwardRefWithAs(function DialogContent(_ref3, forwardedRef) {
+  const _ref3$as = _ref3.as,
+    Comp = _ref3$as === void 0 ? "div" : _ref3$as,
+    onClick = _ref3.onClick;
+  _ref3.onKeyDown;
+  const props = _objectWithoutPropertiesLoose(_ref3, ["as", "onClick", "onKeyDown"]);
 
-    return /*#__PURE__*/ react.createElement(
-      Comp,
-      _extends(
-        {
-          "aria-modal": "true",
-          role: "dialog",
-          tabIndex: -1,
-        },
-        props,
-        {
-          ref: forwardedRef,
-          "data-reach-dialog-content": "",
-          onClick: wrapEvent(onClick, function (event) {
-            event.stopPropagation();
-          }),
-        },
-      ),
-    );
-  },
-);
+  return /*#__PURE__*/ react.createElement(
+    Comp,
+    _extends(
+      {
+        "aria-modal": "true",
+        role: "dialog",
+        tabIndex: -1,
+      },
+      props,
+      {
+        ref: forwardedRef,
+        "data-reach-dialog-content": "",
+        onClick: wrapEvent(onClick, function (event) {
+          event.stopPropagation();
+        }),
+      },
+    ),
+  );
+});
 /**
  * @see Docs https://reach.tech/dialog#dialogcontent-props
  */
@@ -4175,42 +3947,39 @@ const DialogContent = /*#__PURE__*/ forwardRefWithAs(
  */
 
 /** @type {any} */
-const Dialog = /*#__PURE__*/ forwardRefWithAs(
-  function Dialog(_ref4, forwardedRef) {
-    const _ref4$allowPinchZoom = _ref4.allowPinchZoom,
-      allowPinchZoom =
-        _ref4$allowPinchZoom === void 0 ? false : _ref4$allowPinchZoom,
-      initialFocusRef = _ref4.initialFocusRef,
-      isOpen = _ref4.isOpen,
-      _ref4$onDismiss = _ref4.onDismiss,
-      onDismiss = _ref4$onDismiss === void 0 ? noop : _ref4$onDismiss,
-      props = _objectWithoutPropertiesLoose(_ref4, [
-        "allowPinchZoom",
-        "initialFocusRef",
-        "isOpen",
-        "onDismiss",
-      ]);
+const Dialog = /*#__PURE__*/ forwardRefWithAs(function Dialog(_ref4, forwardedRef) {
+  const _ref4$allowPinchZoom = _ref4.allowPinchZoom,
+    allowPinchZoom = _ref4$allowPinchZoom === void 0 ? false : _ref4$allowPinchZoom,
+    initialFocusRef = _ref4.initialFocusRef,
+    isOpen = _ref4.isOpen,
+    _ref4$onDismiss = _ref4.onDismiss,
+    onDismiss = _ref4$onDismiss === void 0 ? noop : _ref4$onDismiss,
+    props = _objectWithoutPropertiesLoose(_ref4, [
+      "allowPinchZoom",
+      "initialFocusRef",
+      "isOpen",
+      "onDismiss",
+    ]);
 
-    return /*#__PURE__*/ react.createElement(
-      DialogOverlay,
-      {
-        allowPinchZoom: allowPinchZoom,
-        initialFocusRef: initialFocusRef,
-        isOpen: isOpen,
-        onDismiss: onDismiss,
-      },
-      /*#__PURE__*/ react.createElement(
-        DialogContent,
-        _extends(
-          {
-            ref: forwardedRef,
-          },
-          props,
-        ),
+  return /*#__PURE__*/ react.createElement(
+    DialogOverlay,
+    {
+      allowPinchZoom: allowPinchZoom,
+      initialFocusRef: initialFocusRef,
+      isOpen: isOpen,
+      onDismiss: onDismiss,
+    },
+    /*#__PURE__*/ react.createElement(
+      DialogContent,
+      _extends(
+        {
+          ref: forwardedRef,
+        },
+        props,
       ),
-    );
-  },
-);
+    ),
+  );
+});
 /**
  * @see Docs https://reach.tech/dialog#dialog-props
  */
@@ -4240,34 +4009,31 @@ function createAriaHider(dialogNode) {
     return noop;
   }
 
-  Array.prototype.forEach.call(
-    ownerDocument.querySelectorAll("body > *"),
-    function (node) {
-      let _dialogNode$parentNod, _dialogNode$parentNod2;
+  Array.prototype.forEach.call(ownerDocument.querySelectorAll("body > *"), function (node) {
+    let _dialogNode$parentNod, _dialogNode$parentNod2;
 
-      const portalNode =
-        (_dialogNode$parentNod = dialogNode.parentNode) == null
+    const portalNode =
+      (_dialogNode$parentNod = dialogNode.parentNode) == null
+        ? void 0
+        : (_dialogNode$parentNod2 = _dialogNode$parentNod.parentNode) == null
           ? void 0
-          : (_dialogNode$parentNod2 = _dialogNode$parentNod.parentNode) == null
-            ? void 0
-            : _dialogNode$parentNod2.parentNode;
+          : _dialogNode$parentNod2.parentNode;
 
-      if (node === portalNode) {
-        return;
-      }
+    if (node === portalNode) {
+      return;
+    }
 
-      const attr = node.getAttribute("aria-hidden");
-      const alreadyHidden = attr !== null && attr !== "false";
+    const attr = node.getAttribute("aria-hidden");
+    const alreadyHidden = attr !== null && attr !== "false";
 
-      if (alreadyHidden) {
-        return;
-      }
+    if (alreadyHidden) {
+      return;
+    }
 
-      originalValues.push(attr);
-      rootNodes.push(node);
-      node.setAttribute("aria-hidden", "true");
-    },
-  );
+    originalValues.push(attr);
+    rootNodes.push(node);
+    node.setAttribute("aria-hidden", "true");
+  });
   return function () {
     rootNodes.forEach(function (node, index) {
       const originalValue = originalValues[index];
@@ -4282,8 +4048,7 @@ function createAriaHider(dialogNode) {
 }
 
 function ariaLabelType(props, propName, compName, location, propFullName) {
-  const details =
-    "\nSee https://www.w3.org/TR/wai-aria/#aria-label for details.";
+  const details = "\nSee https://www.w3.org/TR/wai-aria/#aria-label for details.";
 
   if (!props["aria-label"] && !props["aria-labelledby"]) {
     return new Error(

@@ -1,8 +1,10 @@
 import path from "path";
 import { pathToFileURL } from "url";
+
 import merge from "lodash.merge";
-import debug from "./debug.js";
+
 import defaultConfig from "../shared/default-config.js";
+import debug from "./debug.js";
 
 /**
  * @param {string} configFolder
@@ -12,9 +14,8 @@ const loadConfig = async (configFolder) => {
     /**
      * @type {import('../shared/types').UserConfig}
      */
-    const config = (
-      await import(pathToFileURL(path.join(configFolder, "config.mjs")).href)
-    ).default;
+    const config = (await import(pathToFileURL(path.join(configFolder, "config.mjs")).href))
+      .default;
     if (Object.keys(config).length === 0) {
       debug("Custom config is empty.");
     } else {

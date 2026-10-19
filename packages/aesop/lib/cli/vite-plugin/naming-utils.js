@@ -2,8 +2,7 @@ export const storyDelimiter = "-";
 export const storyEncodeDelimiter = "$";
 
 // BUT preserving delimiters --
-const wordSeparators =
-  /[\s\u2000-\u206F\u2E00-\u2E7F\\'!"#$%&()*+,.\/:;<=>?@\[\]^_`{|}~]+/;
+const wordSeparators = /[\s\u2000-\u206F\u2E00-\u2E7F\\'!"#$%&()*+,.\/:;<=>?@\[\]^_`{|}~]+/;
 
 /**
  * @param {string} str

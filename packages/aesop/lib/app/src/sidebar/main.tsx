@@ -1,11 +1,12 @@
+import cx from "classnames";
 import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
-import cx from "classnames";
+
+import type { UpdateStory } from "../../../shared/types";
 import config from "../get-config";
+import { getSettings, updateSettings } from "../local-storage";
 import TreeView from "./tree-view";
 import { debounce } from "./utils";
-import { getSettings, updateSettings } from "../local-storage";
-import type { UpdateStory } from "../../../shared/types";
 
 const DEFAULT_WIDTH = 240;
 const MIN_WIDTH = 192;
@@ -28,9 +29,7 @@ const Main = ({
   search: string;
   setSearch: React.Dispatch<React.SetStateAction<string>>;
 }) => {
-  const [width, setWidth] = React.useState(
-    getSettings().sidebarWidth || DEFAULT_WIDTH,
-  );
+  const [width, setWidth] = React.useState(getSettings().sidebarWidth || DEFAULT_WIDTH);
   const [resizeActive, setResizeActive] = React.useState(false);
   const handleRef = React.useRef<HTMLDivElement>(null);
   const searchEl = React.useRef<HTMLInputElement>(null);
@@ -86,13 +85,9 @@ const Main = ({
     preventDefault: true,
     enabled: hotkeys,
   });
-  const canonicalSearch = search
-    .toLocaleLowerCase()
-    .replace(new RegExp("\\s+", "g"), "-");
+  const canonicalSearch = search.toLocaleLowerCase().replace(new RegExp("\\s+", "g"), "-");
 
-  const filteredStories = stories.filter((story) =>
-    story.includes(canonicalSearch),
-  );
+  const filteredStories = stories.filter((story) => story.includes(canonicalSearch));
 
   const onKeyDown: React.KeyboardEventHandler<HTMLInputElement> = (e) => {
     if (e.key === "ArrowDown" && treeRoot.current?.firstChild) {
@@ -125,20 +120,14 @@ const Main = ({
           }
         }}
       />
-      <nav
-        role="navigation"
-        className="aesop-aside"
-        style={{ minWidth: `${width}px` }}
-      >
+      <nav role="navigation" className="aesop-aside" style={{ minWidth: `${width}px` }}>
         <input
           placeholder="Search"
           aria-label="Search stories"
           value={search}
           ref={searchEl}
           onKeyDown={onKeyDown}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            setSearch(e.target.value)
-          }
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)}
         />
         <TreeView
           searchRef={searchEl}
@@ -147,9 +136,7 @@ const Main = ({
           hotkeys={hotkeys}
           updateStory={updateStory}
           allExpanded={search !== "" || config.expandStoryTree}
-          setTreeRootRef={(root: HTMLUListElement | null) =>
-            (treeRoot.current = root)
-          }
+          setTreeRootRef={(root: HTMLUListElement | null) => (treeRoot.current = root)}
         />
       </nav>
     </>

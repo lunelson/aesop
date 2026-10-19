@@ -1,5 +1,5 @@
-import * as parser from "@babel/parser";
 import { codeFrameColumns } from "@babel/code-frame";
+import * as parser from "@babel/parser";
 
 /**
  * @type {parser.ParserPlugin[]}
@@ -31,9 +31,7 @@ const getAst = (code, filename) => {
       sourceType: "module",
       plugins: [
         ...plugins,
-        filename.endsWith(".ts") || filename.endsWith(".tsx")
-          ? "typescript"
-          : "flow",
+        filename.endsWith(".ts") || filename.endsWith(".tsx") ? "typescript" : "flow",
       ],
     });
   } catch (/** @type {any} */ e) {

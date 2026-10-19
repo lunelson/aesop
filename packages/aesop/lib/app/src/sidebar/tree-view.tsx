@@ -1,6 +1,8 @@
-import * as React from "react";
 import cx from "classnames";
+import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
+
+import type { StoryTree, StoryTreeItem, UpdateStory } from "../../../shared/types";
 import config from "../get-config";
 import { getHref } from "../history";
 import { Page, Down } from "../icons";
@@ -15,11 +17,6 @@ import {
   getPrevId,
   toggleIsExpanded,
 } from "./utils";
-import type {
-  StoryTree,
-  StoryTreeItem,
-  UpdateStory,
-} from "../../../shared/types";
 
 type TreeItemRefs = {
   current: { [key: string]: HTMLElement | null };
@@ -43,9 +40,7 @@ const TreeView = ({
   hotkeys: boolean;
 }) => {
   const treeItemRefs: TreeItemRefs = React.useRef({});
-  const [tree, setTree] = React.useState(
-    getStoryTree(stories, story, allExpanded),
-  );
+  const [tree, setTree] = React.useState(getStoryTree(stories, story, allExpanded));
   React.useEffect(() => {
     setTree(getStoryTree(stories, story, allExpanded));
   }, [stories.join(",")]);
@@ -120,10 +115,7 @@ const TreeView = ({
     },
     { preventDefault: true, enableOnFormTags: true, enabled: hotkeys },
   );
-  const onKeyDownFn = (
-    e: React.KeyboardEvent<HTMLElement>,
-    item: StoryTreeItem,
-  ) => {
+  const onKeyDownFn = (e: React.KeyboardEvent<HTMLElement>, item: StoryTreeItem) => {
     if (e.metaKey || e.ctrlKey || e.altKey) {
       return;
     }
@@ -181,11 +173,7 @@ const TreeView = ({
     }
   };
   return (
-    <ul
-      role="tree"
-      style={{ marginInlineStart: "-6px" }}
-      ref={(el) => setTreeRootRef(el)}
-    >
+    <ul role="tree" style={{ marginInlineStart: "-6px" }} ref={(el) => setTreeRootRef(el)}>
       <NavigationSection
         tree={tree}
         story={story}
@@ -219,10 +207,7 @@ const NavigationSection = ({
   tree: StoryTree;
   story: string;
   updateStory: UpdateStory;
-  onKeyDownFn: (
-    e: React.KeyboardEvent<HTMLElement>,
-    item: StoryTreeItem,
-  ) => void;
+  onKeyDownFn: (e: React.KeyboardEvent<HTMLElement>, item: StoryTreeItem) => void;
   selectedItemId: string | null;
   onItemClick: (item: StoryTreeItem) => void;
   treeItemRefs: TreeItemRefs;
@@ -236,14 +221,11 @@ const NavigationSection = ({
             onKeyDown={(e) => onKeyDownFn(e, treeProps)}
             aria-expanded={treeProps.isExpanded}
             title={treeProps.name}
-            tabIndex={
-              treeProps.id === selectedItemId && !treeProps.isLinkable ? 0 : -1
-            }
+            tabIndex={treeProps.id === selectedItemId && !treeProps.isLinkable ? 0 : -1}
             ref={
               treeProps.isLinkable
                 ? undefined
-                : (((element: any) =>
-                    (treeItemRefs.current[treeProps.id] = element)) as any)
+                : (((element: any) => (treeItemRefs.current[treeProps.id] = element)) as any)
             }
             role="treeitem"
             key={treeProps.id}
@@ -258,13 +240,9 @@ const NavigationSection = ({
                 <Page />
                 <a
                   tabIndex={treeProps.id === selectedItemId ? 0 : -1}
-                  ref={(element) =>
-                    (treeItemRefs.current[treeProps.id] = element) as any
-                  }
+                  ref={(element) => (treeItemRefs.current[treeProps.id] = element) as any}
                   href={getHref({ story: treeProps.id })}
-                  onKeyDown={(e) =>
-                    story !== treeProps.id && onKeyDownFn(e, treeProps)
-                  }
+                  onKeyDown={(e) => story !== treeProps.id && onKeyDownFn(e, treeProps)}
                   onClick={(e) => {
                     if (!e.ctrlKey && !e.metaKey) {
                       e.preventDefault();
@@ -296,20 +274,19 @@ const NavigationSection = ({
                 </div>
               </div>
             )}
-            {Object.keys(treeProps.children).length > 0 &&
-              treeProps.isExpanded && (
-                <ul role="group">
-                  <NavigationSection
-                    tree={treeProps.children}
-                    story={story}
-                    updateStory={updateStory}
-                    selectedItemId={selectedItemId}
-                    onKeyDownFn={onKeyDownFn}
-                    onItemClick={onItemClick}
-                    treeItemRefs={treeItemRefs}
-                  />
-                </ul>
-              )}
+            {Object.keys(treeProps.children).length > 0 && treeProps.isExpanded && (
+              <ul role="group">
+                <NavigationSection
+                  tree={treeProps.children}
+                  story={story}
+                  updateStory={updateStory}
+                  selectedItemId={selectedItemId}
+                  onKeyDownFn={onKeyDownFn}
+                  onItemClick={onItemClick}
+                  treeItemRefs={treeItemRefs}
+                />
+              </ul>
+            )}
           </li>
         );
       })}

@@ -1,8 +1,9 @@
 import * as React from "react";
 import { Inspector, chromeLight, chromeDark } from "react-inspector";
+
+import { ActionType, AddonProps, ThemeState } from "../../../shared/types";
 import { Action } from "../icons";
 import { Modal } from "../ui";
-import { ActionType, AddonProps, ThemeState } from "../../../shared/types";
 
 export const Button = ({ dispatch, globalState }: AddonProps) => {
   const [open, setOpen] = React.useState(false);
@@ -36,9 +37,7 @@ export const Button = ({ dispatch, globalState }: AddonProps) => {
               sortObjectKeys
               theme={
                 {
-                  ...(globalState.theme === ThemeState.Light
-                    ? chromeLight
-                    : chromeDark),
+                  ...(globalState.theme === ThemeState.Light ? chromeLight : chromeDark),
                   BASE_BACKGROUND_COLOR: "var(--aesop-bg-color-secondary)",
                 } as any
               }

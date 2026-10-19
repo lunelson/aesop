@@ -1,7 +1,8 @@
 import queryString from "query-string";
-import { Preview } from "../icons";
+
 import { ModeState, AddonProps, ActionType } from "../../../shared/types";
 import config from "../get-config";
+import { Preview } from "../icons";
 
 export const getQuery = (locationSearch: string) => {
   const mode = queryString.parse(locationSearch).mode as string;
@@ -24,9 +25,7 @@ export const Button = ({ dispatch }: AddonProps) => {
       <button
         aria-label={text}
         title={text}
-        onClick={() =>
-          dispatch({ type: ActionType.UpdateMode, value: ModeState.Preview })
-        }
+        onClick={() => dispatch({ type: ActionType.UpdateMode, value: ModeState.Preview })}
         type="button"
       >
         <Preview />

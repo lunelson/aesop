@@ -1,8 +1,10 @@
-import { preview } from "vite";
-import boxen from "boxen";
 import path from "path";
-import getBaseViteConfig from "./vite-base.js";
+
+import boxen from "boxen";
+import { preview } from "vite";
+
 import openBrowser from "./open-browser.js";
+import getBaseViteConfig from "./vite-base.js";
 
 /**
  * @param config {import("../shared/types").Config}
@@ -28,9 +30,7 @@ const vitePreview = async (config, configFolder) => {
     // first check the preview open value
     /** @type {boolean | string | undefined} */
     let openBrowserValue =
-      viteConfig.preview && viteConfig.preview.open
-        ? viteConfig.preview.open
-        : undefined;
+      viteConfig.preview && viteConfig.preview.open ? viteConfig.preview.open : undefined;
 
     // if not defined, use the server open value
     if (!openBrowserValue && viteConfig.server) {

@@ -13,12 +13,10 @@ export const getMetaJson = (entryData) => {
   let storyMeta = {};
 
   Object.keys(entryData).forEach((entry) => {
-    entryData[entry].stories.forEach(
-      ({ storyId, locStart, locEnd, namedExport }) => {
-        storyMeta[storyId] = { locStart, locEnd, filePath: entry, namedExport };
-        storyIds.push(storyId);
-      },
-    );
+    entryData[entry].stories.forEach(({ storyId, locStart, locEnd, namedExport }) => {
+      storyMeta[storyId] = { locStart, locEnd, filePath: entry, namedExport };
+      storyIds.push(storyId);
+    });
     storyParams = { ...storyParams, ...entryData[entry].storyParams };
   });
 
@@ -44,8 +42,7 @@ export const getMetaJson = (entryData) => {
 /**
  * @param entryData {import('../../../shared/types').EntryData}
  */
-export const getMetaJsonString = (entryData) =>
-  JSON.stringify(getMetaJson(entryData), null, "  ");
+export const getMetaJsonString = (entryData) => JSON.stringify(getMetaJson(entryData), null, "  ");
 
 /**
  * @param entryData {import('../../../shared/types').EntryData}

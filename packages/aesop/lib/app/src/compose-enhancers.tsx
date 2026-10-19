@@ -1,8 +1,9 @@
 import * as React from "react";
-import ArgsProvider from "./args-provider";
 import { args, argTypes } from "virtual:generated-list";
-import { useAesopContext } from "./context";
+
 import type { StoryDecorator } from "../../shared/types";
+import ArgsProvider from "./args-provider";
+import { useAesopContext } from "./context";
 
 export default function composeEnhancers(module: any, storyName: string) {
   let decorators: StoryDecorator[] = [];
@@ -15,9 +16,7 @@ export default function composeEnhancers(module: any, storyName: string) {
     },
     argTypes: {
       ...argTypes,
-      ...(module.default && module.default.argTypes
-        ? module.default.argTypes
-        : {}),
+      ...(module.default && module.default.argTypes ? module.default.argTypes : {}),
       ...(module[storyName].argTypes ? module[storyName].argTypes : {}),
     },
     component: module[storyName],
@@ -29,9 +28,7 @@ export default function composeEnhancers(module: any, storyName: string) {
     decorators = [...decorators, ...module.default.decorators];
   }
   parameters = {
-    ...(module.default && module.default.parameters
-      ? module.default.parameters
-      : {}),
+    ...(module.default && module.default.parameters ? module.default.parameters : {}),
     ...(module[storyName].parameters ? module[storyName].parameters : {}),
   };
 

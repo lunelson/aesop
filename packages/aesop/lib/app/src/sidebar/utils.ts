@@ -87,17 +87,10 @@ export const getFirstLink = (nodes: StoryTree): StoryTreeItem => {
   return getFirstLink(nodes[0].children);
 };
 
-export const getFirstChildId = (
-  nodes: StoryTree,
-  nodeId: string,
-): string | null => {
+export const getFirstChildId = (nodes: StoryTree, nodeId: string): string | null => {
   for (let i = 0; i < nodes.length; i++) {
     if (nodes[i].id === nodeId) {
-      if (
-        nodes[i].isExpanded &&
-        nodes[i].children &&
-        nodes[i].children.length
-      ) {
+      if (nodes[i].isExpanded && nodes[i].children && nodes[i].children.length) {
         return nodes[i].children[0].id;
       }
     }
@@ -118,11 +111,7 @@ export const getNextId = (
 ): string | null => {
   for (let i = 0; i < nodes.length; i++) {
     if (nodes[i].id === nodeId) {
-      if (
-        nodes[i].isExpanded &&
-        nodes[i].children &&
-        nodes[i].children.length
-      ) {
+      if (nodes[i].isExpanded && nodes[i].children && nodes[i].children.length) {
         return nodes[i].children[0].id;
       } else if (nodes[i + 1]) {
         return nodes[i + 1].id;
@@ -152,10 +141,7 @@ export const getEndId = (nodes: StoryTree): string => {
   return endNode.id;
 };
 
-export const toggleIsExpanded = (
-  arr: StoryTree,
-  toggledNode: StoryTreeItem,
-): StoryTree => {
+export const toggleIsExpanded = (arr: StoryTree, toggledNode: StoryTreeItem): StoryTree => {
   return arr.map((node, order) => {
     const newNode = { ...node };
     if (newNode.id === toggledNode.id) {

@@ -1,8 +1,8 @@
+import getComponentsImport from "./get-components-import.js";
+import getConfigImport from "./get-config-import.js";
 import getStoryImports from "./get-story-imports.js";
 import getStoryList from "./get-story-list.js";
 import getStorySource from "./get-story-source.js";
-import getConfigImport from "./get-config-import.js";
-import getComponentsImport from "./get-components-import.js";
 
 /**
  * @param entryData {import('../../../shared/types').EntryData}

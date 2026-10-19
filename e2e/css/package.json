@@ -1,8 +1,8 @@
 {
   "name": "test-css",
   "version": "0.0.96",
-  "license": "MIT",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "serve": "aesop serve -p 61102",
     "serve-prod": "aesop preview -p 61102",
@@ -12,10 +12,10 @@
     "test": "vp run test-dev && vp run test-prod"
   },
   "dependencies": {
-    "aesop-playwright-config": "workspace:*",
     "@lunelson/aesop": "workspace:*",
     "@playwright/test": "^1.61.1",
     "@tailwindcss/postcss": "^4.3.1",
+    "aesop-playwright-config": "workspace:*",
     "autoprefixer": "^10.5.2",
     "cross-env": "^10.1.0",
     "postcss": "^8.5.15",

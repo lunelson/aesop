@@ -1,8 +1,8 @@
 {
   "name": "example",
   "version": "0.3.81",
-  "license": "MIT",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "serve": "aesop serve",
     "build": "aesop build"

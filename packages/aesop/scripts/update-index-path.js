@@ -11,7 +11,5 @@ const index = fs.readFileSync(indexPath, "utf8");
 
 fs.writeFileSync(
   indexPath,
-  index
-    .replace("index.tsx", "index.js")
-    .replace("init-side-effects.ts", "init-side-effects.js"),
+  index.replace("index.tsx", "index.js").replace("init-side-effects.ts", "init-side-effects.js"),
 );

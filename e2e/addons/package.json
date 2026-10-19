@@ -1,8 +1,8 @@
 {
   "name": "test-addons",
   "version": "0.2.81",
-  "license": "MIT",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "serve": "aesop serve -p 61100",
@@ -13,9 +13,9 @@
     "test": "vp run test-dev && vp run test-prod"
   },
   "dependencies": {
-    "aesop-playwright-config": "workspace:*",
     "@lunelson/aesop": "workspace:*",
     "@playwright/test": "^1.61.1",
+    "aesop-playwright-config": "workspace:*",
     "axe-playwright": "^2.2.2",
     "cross-env": "^10.1.0",
     "query-string": "^9.4.0",

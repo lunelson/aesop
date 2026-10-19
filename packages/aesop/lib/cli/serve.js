@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
-import viteDev from "./vite-dev.js";
-import debug from "./debug.js";
 import applyCLIConfig from "./apply-cli-config.js";
+import debug from "./debug.js";
 import getAppId from "./get-app-id.js";
+import viteDev from "./vite-dev.js";
 
 /**
  * @param params {import("../shared/types").CLIParams}

@@ -16,15 +16,7 @@ const MockDate = class Date extends RealDate {
     ms?: number,
   );
 
-  constructor(
-    y?: number,
-    m?: number,
-    d?: number,
-    h?: number,
-    M?: number,
-    s?: number,
-    ms?: number,
-  ) {
+  constructor(y?: number, m?: number, d?: number, h?: number, M?: number, s?: number, ms?: number) {
     super();
 
     let date;

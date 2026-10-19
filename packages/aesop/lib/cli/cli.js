@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import { Command } from "commander";
-import serve from "./serve.js";
+
 import build from "./build.js";
 import preview from "./preview.js";
+import serve from "./serve.js";
 
 /**
  * @param {string} n

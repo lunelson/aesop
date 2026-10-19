@@ -1,11 +1,12 @@
 import { test, expect } from "vite-plus/test";
+
 import getStorynameAndMeta from "../../lib/cli/vite-plugin/parse/get-storyname-and-meta.js";
 import { parseWithFn, getOutput } from "./utils";
 
 test("No storyName or meta", async () => {
-  expect(
-    parseWithFn(`export default {}`, {}, getStorynameAndMeta, "Program"),
-  ).toEqual(getOutput({}));
+  expect(parseWithFn(`export default {}`, {}, getStorynameAndMeta, "Program")).toEqual(
+    getOutput({}),
+  );
 });
 
 test("Storynames defined", async () => {

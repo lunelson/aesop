@@ -31,9 +31,7 @@ test("no iframe story can set with through the addon", async ({ page }) => {
   expect(await iframeEl.getAttribute("style")).toContain("width: 768px");
 });
 
-test("custom width is used and added to the addon popup, apply stylesheet", async ({
-  page,
-}) => {
+test("custom width is used and added to the addon popup, apply stylesheet", async ({ page }) => {
   await page.goto("/?story=width--set-custom");
   await page.waitForSelector("[data-storyloaded]");
   const button = page.locator('[data-testid="addon-width"]');

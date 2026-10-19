@@ -1,5 +1,6 @@
-import { useState } from "react";
 import type { Story } from "@lunelson/aesop";
+import { useState } from "react";
+
 import Context from "./context";
 
 export const World: Story = () => {
@@ -8,9 +9,7 @@ export const World: Story = () => {
     <div>
       <Context />
       <h1>Hello World</h1>
-      <button onClick={() => setVal(false)}>
-        button {val ? "true" : "false"}
-      </button>
+      <button onClick={() => setVal(false)}>button {val ? "true" : "false"}</button>
     </div>
   );
 };

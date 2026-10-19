@@ -1,8 +1,9 @@
 import queryString from "query-string";
 import { useHotkeys } from "react-hotkeys-hook";
-import { Rtl } from "../icons";
+
 import { AddonProps, ActionType } from "../../../shared/types";
 import config from "../get-config";
+import { Rtl } from "../icons";
 
 export const getQuery = (locationSearch: string) => {
   const urlVal = queryString.parse(locationSearch).rtl;
@@ -27,15 +28,11 @@ export const Button = ({ dispatch, globalState }: AddonProps) => {
         aria-label={globalState.rtl ? ltrText : rtlText}
         title={globalState.rtl ? ltrText : rtlText}
         className={globalState.rtl ? "aesop-active" : ""}
-        onClick={() =>
-          dispatch({ type: ActionType.UpdateRtl, value: !globalState.rtl })
-        }
+        onClick={() => dispatch({ type: ActionType.UpdateRtl, value: !globalState.rtl })}
         type="button"
       >
         <Rtl />
-        <span className="aesop-addon-tooltip">
-          {globalState.rtl ? ltrText : rtlText}
-        </span>
+        <span className="aesop-addon-tooltip">{globalState.rtl ? ltrText : rtlText}</span>
         <label>Right to left</label>
       </button>
     </li>

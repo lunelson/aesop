@@ -1,8 +1,9 @@
 import * as React from "react";
+
+import type { AddonProps } from "../../../shared/types";
+import config from "../get-config";
 import { Aesop } from "../icons";
 import { Modal, Code } from "../ui";
-import config from "../get-config";
-import type { AddonProps } from "../../../shared/types";
 
 const hotkeyLegends = {
   fullscreen: "Toggle fullscreen mode",
@@ -67,16 +68,12 @@ export const Button = ({ globalState }: AddonProps) => {
                           width: "200px",
                         }}
                       >
-                        {(config.hotkeys as any)[action].map(
-                          (hotkey: string, i: number) => (
-                            <span key={hotkey}>
-                              <FormattedHotkey>{hotkey}</FormattedHotkey>
-                              {(config.hotkeys as any)[action].length > i + 1
-                                ? " or "
-                                : ""}
-                            </span>
-                          ),
-                        )}
+                        {(config.hotkeys as any)[action].map((hotkey: string, i: number) => (
+                          <span key={hotkey}>
+                            <FormattedHotkey>{hotkey}</FormattedHotkey>
+                            {(config.hotkeys as any)[action].length > i + 1 ? " or " : ""}
+                          </span>
+                        ))}
                       </span>
                       <span style={{ display: "inline-block" }}>
                         {hotkeyLegends[action as keyof typeof hotkeyLegends]}
@@ -86,23 +83,18 @@ export const Button = ({ globalState }: AddonProps) => {
                 )}
               </ul>
               <p>
-                Hotkeys can be disabled through{" "}
-                <Code>{`Story.meta = { hotkeys: false }`}</Code>.
+                Hotkeys can be disabled through <Code>{`Story.meta = { hotkeys: false }`}</Code>.
               </p>
             </>
           ) : (
             <p>
-              Hotkeys are disabled for this story by{" "}
-              <Code>meta.hotkeys = false</Code>.
+              Hotkeys are disabled for this story by <Code>meta.hotkeys = false</Code>.
             </p>
           )}
           <p>
-            Aesop is a modern and fast playground for React components powered
-            by Vite, forked from Ladle. For more information visit{" "}
-            <a href="https://github.com/lunelson/aesop">
-              github.com/lunelson/aesop
-            </a>
-            .
+            Aesop is a modern and fast playground for React components powered by Vite, forked from
+            Ladle. For more information visit{" "}
+            <a href="https://github.com/lunelson/aesop">github.com/lunelson/aesop</a>.
           </p>
         </Modal>
       </button>
