@@ -245,6 +245,20 @@ export type Config = {
   };
 };
 
+/** The part of the merged config the browser receives through `virtual:generated-list`. */
+export type ClientConfig = Pick<
+  Config,
+  | "stories"
+  | "addons"
+  | "hotkeys"
+  | "defaultStory"
+  | "base"
+  | "mode"
+  | "i18n"
+  | "expandStoryTree"
+  | "storyOrder"
+>;
+
 export type UserConfig = RecursivePartial<Config>;
 export type StoryEntry = {
   storyId: string;

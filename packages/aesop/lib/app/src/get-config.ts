@@ -1,27 +1,11 @@
 import { config, stories } from "virtual:generated-list";
 
 import defaultConfig from "../../shared/default-config";
-import merge from "../../shared/merge";
 import type { Config } from "../../shared/types";
 import debug from "./debug";
 import { sortStories } from "./story-name";
 
-if (Object.keys(config).length === 0) {
-  debug("No custom config found.");
-} else {
-  if (config.storyOrder && typeof config.storyOrder === "string") {
-    // storyOrder functions reach the client serialized as source text.
-    // oxlint-disable-next-line typescript/no-implied-eval
-    config.storyOrder = new Function("return " + config.storyOrder)();
-  }
-  debug(`Custom config found:`);
-  debug(config);
-}
-
-const mergedConfig: Config = merge(defaultConfig, config);
-if (config?.addons?.width?.options) {
-  mergedConfig.addons.width.options = config.addons.width.options;
-}
+const mergedConfig: Config = { ...defaultConfig, ...config };
 if (mergedConfig.defaultStory === "") {
   mergedConfig.defaultStory = sortStories(Object.keys(stories), mergedConfig.storyOrder)[0];
 }

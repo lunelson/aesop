@@ -6,22 +6,12 @@ import { createFilter } from "vite";
 
 import getAppRoot from "../get-app-root.js";
 import cleanupWindowsPath from "./generate/cleanup-windows-path.js";
-import { defaultComponents } from "./generate/get-components-import.js";
-import getGeneratedList from "./generate/get-generated-list.js";
+import getGeneratedList, { getErrorList } from "./generate/get-generated-list.js";
+import { GENERATED_LIST_ID, RESOLVED_GENERATED_LIST_ID } from "./generated-list-id.js";
 import { discoverStories } from "./parse/get-entry-data.js";
 import { printError } from "./utils.js";
 
 const debug = debugFactory("aesop:vite");
-
-/**
- * @param errorMessage {string}
- */
-export const errorListModule = (errorMessage) => `import { createElement, Fragment } from "react";
-export const config = {};
-export const stories = {};
-export const storySource = {};
-export const errorMessage = ${JSON.stringify(errorMessage)};
-${defaultComponents}`;
 
 /**
  * @param config {import("../../shared/types").Config}
@@ -29,8 +19,6 @@ ${defaultComponents}`;
  * @param mode {string}
  */
 function aesopPlugin(config, configFolder, mode) {
-  const virtualModuleId = "virtual:generated-list";
-  const resolvedVirtualModuleId = "\0" + virtualModuleId;
   const headHtmlPath = path.join(configFolder, "head.html");
   const storyGlobs = Array.isArray(config.stories) ? config.stories : [config.stories];
   const isStoryFile = createFilter(
@@ -44,8 +32,8 @@ function aesopPlugin(config, configFolder, mode) {
      * @param {string} id
      */
     resolveId(id) {
-      if (id === virtualModuleId) {
-        return resolvedVirtualModuleId;
+      if (id === GENERATED_LIST_ID) {
+        return RESOLVED_GENERATED_LIST_ID;
       }
       return null;
     },
@@ -99,21 +87,17 @@ function aesopPlugin(config, configFolder, mode) {
      * @param {string} id
      */
     async load(id) {
-      if (id === resolvedVirtualModuleId) {
+      if (id === RESOLVED_GENERATED_LIST_ID) {
         debug(`transforming: ${id}`);
         try {
           debug("Initial generation of the list");
-          return await getGeneratedList(
-            await discoverStories(config.stories),
-            configFolder,
-            config,
-          );
+          return getGeneratedList(await discoverStories(config.stories), configFolder, config);
         } catch (/** @type {any} */ e) {
           printError("\nStory discovering failed:\n");
           printError(e);
           printError("\nMore info: https://github.com/lunelson/aesop#story-format");
           if (mode === "production") throw e;
-          return errorListModule(e.message);
+          return getErrorList(e.message, config);
         }
       }
       return;

@@ -6,7 +6,7 @@ const NoStories = () => (
   <div className="aesop-error-content">
     <h1>No stories found</h1>
     <p>
-      The configured glob pattern for stories is: <Code>{config.stories}</Code>.
+      The configured glob pattern for stories is: <Code>{[config.stories].flat().join(", ")}</Code>.
     </p>
     <p>
       It can be changed through the{" "}

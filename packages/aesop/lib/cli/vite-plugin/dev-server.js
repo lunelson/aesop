@@ -1,9 +1,8 @@
 import path from "path";
 
 import { getMetaJsonObject } from "./generate/get-meta-json.js";
+import { RESOLVED_GENERATED_LIST_ID } from "./generated-list-id.js";
 import { discoverStories, findStoryFiles } from "./parse/get-entry-data.js";
-
-const GENERATED_LIST_ID = "\0virtual:generated-list";
 
 /**
  * Static directory prefix of a glob, e.g. `src/**\/*.stories.tsx` -> `src`.
@@ -101,7 +100,7 @@ export default function devServerPlugin(config) {
         current = next;
         if (!changed) return;
         const client = server.environments.client;
-        const listModule = client.moduleGraph.getModuleById(GENERATED_LIST_ID);
+        const listModule = client.moduleGraph.getModuleById(RESOLVED_GENERATED_LIST_ID);
         if (listModule) client.moduleGraph.invalidateModule(listModule);
         client.hot.send({ type: "full-reload", path: "*" });
       };
