@@ -11,8 +11,7 @@
     "./serve": "./api/serve.js",
     "./preview": "./api/preview.js",
     "./build": "./api/build.js",
-    "./meta": "./api/meta.js",
-    "./msw-node": "./api/msw-node.js"
+    "./meta": "./api/meta.js"
   },
   "packageManager": "pnpm@11.9.0",
   "publishConfig": {
@@ -60,7 +59,6 @@
     "history": "^5.3.0",
     "koa": "^3.2.1",
     "lodash.merge": "^4.6.2",
-    "msw": "^2.14.6",
     "open": "^11.0.0",
     "prism-react-renderer": "^2.4.1",
     "prop-types": "^15.8.1",

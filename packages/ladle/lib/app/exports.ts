@@ -13,9 +13,6 @@ import {
   MetaJsonStory as BaseMetaJsonStory,
 } from "../shared/types";
 
-import * as msw from "msw";
-export { msw };
-
 export type { UserConfig } from "../shared/types";
 export * as ui from "./src/ui";
 export * as dialog from "./src/dialog";
@@ -76,7 +73,6 @@ export interface StoryDefault<P = {}> {
   decorators?: StoryDecorator<P>[];
   meta?: Meta;
   title?: string;
-  msw?: msw.RequestHandler[];
   parameters?: { [key: string]: any };
 }
 
@@ -86,7 +82,6 @@ export interface Story<P = {}> extends React.FC<P> {
   decorators?: StoryDecorator<P>[];
   meta?: Meta;
   storyName?: string;
-  msw?: msw.RequestHandler[];
   parameters?: { [key: string]: any };
 }
 

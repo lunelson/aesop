@@ -27,8 +27,7 @@
     "e2e/playwright",
     "e2e/playwright-config",
     "e2e/programmatic",
-    "e2e/provider",
-    "e2e/msw"
+    "e2e/provider"
   ],
   "devDependencies": {
     "@changesets/changelog-github": "^0.7.0",

@@ -79,9 +79,6 @@ export default {
     a11y: {
       enabled: false,
     },
-    msw: {
-      enabled: false,
-    },
     action: {
       enabled: true,
       defaultState: [],
