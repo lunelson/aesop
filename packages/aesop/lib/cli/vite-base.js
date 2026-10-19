@@ -82,7 +82,6 @@ const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig) => {
         "classnames",
         "debug",
         "history",
-        "lodash.merge",
         "query-string",
         "prism-react-renderer",
         ...(inaesopMonorepo ? [] : ["@lunelson/aesop"]),

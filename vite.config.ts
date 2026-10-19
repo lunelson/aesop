@@ -37,7 +37,6 @@ export default defineConfig({
       "**/build/**",
       "**/typings-for-build/**",
       "**/test-results/**",
-      "packages/aesop/lib/cli/deps/**",
       "packages/aesop/tests/fixtures/**",
     ],
     rules: {

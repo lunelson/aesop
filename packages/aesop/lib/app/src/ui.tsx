@@ -1,25 +1,7 @@
 import * as React from "react";
+import { createPortal } from "react-dom";
 
-import { DialogOverlay as RawDialogOverlay, DialogContent as RawDialogContent } from "./dialog";
 import { Close } from "./icons";
-
-// Type definitions for the dialog components from the bundled @reach/dialog
-interface DialogOverlayProps {
-  isOpen?: boolean;
-  onDismiss?: () => void;
-  children?: React.ReactNode;
-  "data-testid"?: string;
-}
-
-interface DialogContentProps {
-  "aria-label"?: string;
-  "data-testid"?: string;
-  style?: React.CSSProperties;
-  children?: React.ReactNode;
-}
-
-const DialogOverlay = RawDialogOverlay as React.FC<DialogOverlayProps>;
-const DialogContent = RawDialogContent as React.FC<DialogContentProps>;
 
 export const Button = ({
   children,
@@ -65,6 +47,73 @@ export const Code = ({ children }: { children: React.ReactNode }) => {
   return <code className="aesop-code">{children}</code>;
 };
 
+const isOutside = (event: React.MouseEvent, element: Element) => {
+  const rect = element.getBoundingClientRect();
+  return (
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom
+  );
+};
+
+const ModalDialog = ({
+  children,
+  close,
+  label,
+  maxWidth,
+}: {
+  children: React.ReactNode;
+  close: () => void;
+  label: string;
+  maxWidth: string;
+}) => {
+  const ref = React.useRef<HTMLDialogElement>(null);
+  React.useLayoutEffect(() => {
+    ref.current?.showModal();
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      className="aesop-dialog"
+      aria-label={label}
+      data-testid="aesop-dialog"
+      style={{ maxWidth }}
+      onClose={() => close()}
+      onClick={(event) => {
+        // The modal is portalled out of an addon button; keep its clicks from
+        // reaching that button's onClick through the React tree.
+        event.stopPropagation();
+        if (event.target === event.currentTarget && isOutside(event, event.currentTarget)) {
+          close();
+        }
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          insetInlineEnd: "-6px",
+          top: "0px",
+        }}
+      >
+        <Button
+          onClick={() => close()}
+          aria-label="Close modal"
+          style={{
+            height: "36px",
+            width: "36px",
+            borderColor: "transparent",
+            boxShadow: "none",
+          }}
+        >
+          <Close />
+        </Button>
+      </div>
+      <div className="aesop-addon-modal-body">{children}</div>
+    </dialog>
+  );
+};
+
 export const Modal = ({
   children,
   close,
@@ -78,31 +127,11 @@ export const Modal = ({
   label?: string;
   maxWidth?: string;
 }) => {
-  return (
-    <DialogOverlay isOpen={isOpen} onDismiss={() => close()} data-testid="aesop-dialog-overlay">
-      <DialogContent aria-label={label || "Modal"} data-testid="aesop-dialog" style={{ maxWidth }}>
-        <div
-          style={{
-            position: "absolute",
-            insetInlineEnd: "-6px",
-            top: "0px",
-          }}
-        >
-          <Button
-            onClick={() => close()}
-            aria-label="Close modal"
-            style={{
-              height: "36px",
-              width: "36px",
-              borderColor: "transparent",
-              boxShadow: "none",
-            }}
-          >
-            <Close />
-          </Button>
-        </div>
-        <div className="aesop-addon-modal-body">{children}</div>
-      </DialogContent>
-    </DialogOverlay>
+  if (!isOpen) return null;
+  return createPortal(
+    <ModalDialog close={close} label={label || "Modal"} maxWidth={maxWidth}>
+      {children}
+    </ModalDialog>,
+    document.body,
   );
 };

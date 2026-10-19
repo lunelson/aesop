@@ -16,7 +16,6 @@ import { useAesopContext } from "./src/context";
 
 export type { UserConfig } from "../shared/types";
 export * as ui from "./src/ui";
-export * as dialog from "./src/dialog";
 export * as icons from "./src/icons";
 
 type ReactNodeWithoutObject = React.ReactElement | string | number | boolean | null | undefined;

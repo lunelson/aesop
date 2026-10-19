@@ -56,6 +56,14 @@ installs its own dependencies.
 - **Now:** the fallback is `@vitejs/plugin-react`, which is Oxc-based on Vite 8. A user who configures `plugin-react-swc` themselves is still detected and
   left alone.
 
+## `dialog` export (vendored `@reach/dialog`)
+
+- **What:** a 4,000-line vendored copy of `@reach/dialog`, used for addon
+  modals and re-exported publicly as `dialog`.
+- **Now:** addon modals use a native `<dialog>` opened with `showModal()` in
+  `app/src/ui.tsx`, which provides focus trapping, Escape and top-layer stacking.
+  Addons should use the `Modal` component there.
+
 ## Docusaurus website
 
 - **What:** the `packages/website` documentation site (ladle.dev).

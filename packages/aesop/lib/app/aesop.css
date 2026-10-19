@@ -11,7 +11,6 @@
   --aesop-mode-height: 100vh;
   --aesop-main-padding: 3em;
   --aesop-main-padding-mobile: 1em;
-  --reach-dialog: 1;
   --aesop-blueprint: #aaa;
 }
 [data-theme="dark"] {
@@ -440,9 +439,10 @@ body {
   }
 }
 
-div[data-reach-dialog-content][data-testid="aesop-dialog"] {
+dialog.aesop-dialog {
   box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.16);
   outline: none;
+  border: none;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
   background-color: var(--aesop-bg-color-secondary);
@@ -450,23 +450,17 @@ div[data-reach-dialog-content][data-testid="aesop-dialog"] {
   border-radius: 4px;
   padding: 1.2em 2em 0.8em 2em;
   margin: 21px;
-  position: absolute;
-  bottom: 0px;
-  overflow: none;
+  inset-block: auto 0;
+  inset-inline: 0 auto;
+  overflow: visible;
 }
 
-div[data-reach-dialog-content][data-testid="aesop-dialog"] a {
+dialog.aesop-dialog::backdrop {
+  background: transparent;
+}
+
+dialog.aesop-dialog a {
   color: var(--aesop-color-accent);
-}
-
-div[data-reach-dialog-overlay][data-testid="aesop-dialog-overlay"] {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  overflow: auto;
-  z-index: 2147483647;
 }
 
 .aesop-button {
@@ -683,12 +677,9 @@ blockquote.aesop-markdown {
     display: none;
   }
 
-  div[data-reach-dialog-content][data-testid="aesop-dialog"] {
-    position: fixed;
-    bottom: 49px;
+  dialog.aesop-dialog {
+    inset-block-end: 49px;
     inset-inline-start: 21px;
-    margin-inline-end: 21px;
-    max-width: 40em;
     margin: 0;
   }
 

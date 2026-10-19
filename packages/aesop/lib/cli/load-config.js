@@ -1,9 +1,8 @@
 import path from "path";
 import { pathToFileURL } from "url";
 
-import merge from "lodash.merge";
-
 import defaultConfig from "../shared/default-config.js";
+import merge from "../shared/merge.js";
 import debug from "./debug.js";
 
 /**
@@ -21,23 +20,16 @@ const loadConfig = async (configFolder) => {
     } else {
       debug(`Custom config found: ${JSON.stringify(config, null, "  ")}`);
     }
-    // don't merge default width options
-    if (config?.addons?.width?.options) {
-      defaultConfig.addons.width.options = {};
-    }
     const mergedConfig = merge(defaultConfig, config);
-
-    // don't merge hotkeys
-    // @ts-ignore
-    mergedConfig.hotkeys = {
-      ...mergedConfig.hotkeys,
-      ...config.hotkeys,
-    };
-
+    if (config?.addons?.width?.options) {
+      mergedConfig.addons.width.options = /** @type {Record<string, number>} */ (
+        config.addons.width.options
+      );
+    }
     return /** @type {import("../shared/types").Config} */ (mergedConfig);
   } catch (e) {
     debug(`No custom config found.`);
-    return /** @type {import("../shared/types").Config} */ (defaultConfig);
+    return /** @type {import("../shared/types").Config} */ (merge(defaultConfig));
   }
 };
 

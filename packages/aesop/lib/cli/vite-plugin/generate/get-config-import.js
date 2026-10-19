@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { pathToFileURL } from "url";
 
-import merge from "lodash.merge";
+import merge from "../../../shared/merge.js";
 
 /**
  * @param config {import("../../../shared/types").Config}
@@ -42,7 +42,7 @@ const getConfigImport = async (configFolder, config) => {
     // @ts-expect-error: exclude hotkeys
     clientConfig = aesopConfigToClientConfig(fileConfig);
   }
-  merge(clientConfig, aesopConfigToClientConfig(config));
+  clientConfig = merge(clientConfig, aesopConfigToClientConfig(config));
   // @ts-expect-error: don't merge hotkeys
   clientConfig.hotkeys = {
     ...clientConfig.hotkeys,

@@ -1,6 +1,4 @@
-import merge from "lodash.merge";
-
-import cloneDeep from "../../deps/lodash.clonedeep.js";
+import merge from "../../../shared/merge.js";
 import { getEncodedStoryName, storyDelimiter, titleToFileId, kebabCase } from "../naming-utils.js";
 
 /**
@@ -47,7 +45,7 @@ const getNamedExports = (
     }
     // add and merge story specific meta
     if (namedExportToMeta[namedExport]) {
-      storyParams[storyId] = merge(cloneDeep(storyParams[storyId] || {}), {
+      storyParams[storyId] = merge(storyParams[storyId], {
         meta: namedExportToMeta[namedExport],
       });
     }
