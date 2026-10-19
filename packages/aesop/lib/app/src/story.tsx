@@ -113,7 +113,6 @@ const Story = ({
             <SynchronizeHead
               active={(iframeActive || width > 0) && globalState.mode !== ModeState.Preview}
               rtl={globalState.rtl}
-              width={width}
             >
               <Provider
                 config={config}

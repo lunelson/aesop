@@ -90,7 +90,7 @@ export const CodeHighlight = ({
               <div
                 key={i}
                 id={`aesop_loc_${i + 1}`}
-                {...getLineProps({ line, key: i })}
+                {...getLineProps({ line })}
                 style={{ display: "table-row" }}
               >
                 <span
@@ -113,7 +113,7 @@ export const CodeHighlight = ({
                   }}
                 >
                   {line.map((token, key) => (
-                    <span key={key} {...getTokenProps({ token, key })} />
+                    <span key={key} {...getTokenProps({ token })} />
                   ))}
                 </div>
               </div>

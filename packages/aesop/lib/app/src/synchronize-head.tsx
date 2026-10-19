@@ -34,12 +34,10 @@ const SynchronizeHead = ({
   active,
   children,
   rtl,
-  width,
 }: {
   active: boolean;
   children: React.ReactNode;
   rtl: boolean;
-  width: number;
 }) => {
   const { window: storyWindow, document: iframeDocument } = useFrame();
   const syncHead = () => {
@@ -91,7 +89,7 @@ const SynchronizeHead = ({
       window.CSSStyleSheet.prototype.insertRule = originalInsertRule;
       window.CSSStyleSheet.prototype.deleteRule = originalDeleteRule;
     };
-  }, []);
+  }, [active, iframeDocument]);
 
   React.useEffect(() => {
     if (active) {
@@ -99,7 +97,6 @@ const SynchronizeHead = ({
       iframeDocument?.addEventListener("keydown", redirectKeydown);
       iframeDocument?.addEventListener("keyup", redirectKeyup);
       const observer = new MutationObserver(() => syncHead());
-      document.documentElement.setAttribute("data-iframed", `${width}`);
       observer.observe(document.head, {
         subtree: true,
         characterData: true,

@@ -1,4 +1,4 @@
-import { test, expect } from "vite-plus/test";
+import { test, expect, vi } from "vite-plus/test";
 
 import { getMetaJsonString, getMetaJson } from "../lib/cli/vite-plugin/generate/get-meta-json.js";
 import { getEntryData } from "../lib/cli/vite-plugin/parse/get-entry-data.js";
@@ -58,4 +58,12 @@ test("Test multiple stories", async () => {
   ]);
   const list = getMetaJson(entryData);
   expect(list).toMatchSnapshot();
+});
+
+test("Warns about a story file without story exports", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  const entryData = await getEntryData(["tests/fixtures/no-exports.stories.tsx"]);
+  expect(entryData["tests/fixtures/no-exports.stories.tsx"].stories).toEqual([]);
+  expect(warn).toHaveBeenCalledWith(expect.stringContaining("has no story exports"));
+  warn.mockRestore();
 });

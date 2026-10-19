@@ -68,6 +68,9 @@ export const getSingleEntry = async (entry) => {
   getStorynameAndMeta(result, parsed);
   getDefaultExport(result, parsed);
   getNamedExports(result, parsed);
+  if (result.stories.length === 0) {
+    console.warn(`Warning: ${entry} has no story exports.`);
+  }
   debug(`Parsed data for ${entry}:`);
   // make story order deterministic
   result.stories = result.stories.sort((a, b) => {
