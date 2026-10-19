@@ -1,4 +1,4 @@
-import { test, expect } from "vitest";
+import { test, expect } from "vite-plus/test";
 import { getEntryData } from "../lib/cli/vite-plugin/parse/get-entry-data.js";
 import {
   getMetaJsonString,

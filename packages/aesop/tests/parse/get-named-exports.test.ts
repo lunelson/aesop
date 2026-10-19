@@ -1,4 +1,4 @@
-import { test, expect } from "vitest";
+import { test, expect } from "vite-plus/test";
 import getNamedExports from "../../lib/cli/vite-plugin/parse/get-named-exports.js";
 import { parseWithFn, getOutput } from "./utils";
 

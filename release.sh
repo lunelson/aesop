@@ -1,20 +1,11 @@
 #!/bin/bash
+# usage: ./release.sh [publish flags], e.g. ./release.sh --tag next --dry-run
 
 set -eo pipefail
 
-echo "Running release"
-
-echo "Build @lunelson/aesop"
-turbo run build --filter=@lunelson/aesop
-
-echo "Update package.json"
 node ./packages/aesop/scripts/update-package-types.js
+trap 'node ./packages/aesop/scripts/revert-package-types.js' EXIT
 
-echo "Generate Types":
-pnpm --filter @lunelson/aesop types
-
-echo "Changeset publish"
-changeset publish
-
-echo "Revert package.json"
-node ./packages/aesop/scripts/revert-package-types.js
+vp run @lunelson/aesop#types
+cd packages/aesop
+vp pm publish --no-git-checks "$@"

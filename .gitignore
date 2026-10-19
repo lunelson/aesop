@@ -6,7 +6,6 @@ build
 .DS_Store
 yarn-error.log
 cjs
-.turbo
 .pnpm-store
 packages/aesop/typings-for-build
 e2e/*/test-results

@@ -188,15 +188,11 @@ const TreeView = ({
     >
       <NavigationSection
         tree={tree}
-        fullTree={tree}
         story={story}
         updateStory={updateStory}
         onItemClick={(item: StoryTreeItem) => {
           const newTree = toggleIsExpanded(tree, item);
-          const firstChildLink = getFirstLink(
-            getSubtree(newTree, item.id),
-            item.id,
-          );
+          const firstChildLink = getFirstLink(getSubtree(newTree, item.id));
           firstChildLink &&
             story !== firstChildLink.id &&
             firstChildLink.isExpanded &&
@@ -213,7 +209,6 @@ const TreeView = ({
 
 const NavigationSection = ({
   tree,
-  fullTree,
   story,
   updateStory,
   onItemClick,
@@ -222,7 +217,6 @@ const NavigationSection = ({
   treeItemRefs,
 }: {
   tree: StoryTree;
-  fullTree: StoryTree;
   story: string;
   updateStory: UpdateStory;
   onKeyDownFn: (
@@ -307,7 +301,6 @@ const NavigationSection = ({
                 <ul role="group">
                   <NavigationSection
                     tree={treeProps.children}
-                    fullTree={fullTree}
                     story={story}
                     updateStory={updateStory}
                     selectedItemId={selectedItemId}

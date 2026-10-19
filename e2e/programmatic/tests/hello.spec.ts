@@ -10,7 +10,7 @@ test("provider passes context and renders wrapper", async ({ page }) => {
 
 test("getMeta export returns JS object identical to `meta.json` ", async () => {
   const meta = await getMeta();
-  expect(await meta).toEqual(
+  expect(meta).toEqual(
     expect.objectContaining({
       about: {
         homepage: "https://github.com/lunelson/aesop",

@@ -5,9 +5,7 @@
   "private": true,
   "scripts": {
     "serve": "aesop serve",
-    "build": "aesop build",
-    "lint": "echo 'no lint'",
-    "test": "echo 'no test'"
+    "build": "aesop build"
   },
   "dependencies": {
     "@lunelson/aesop": "workspace:*",

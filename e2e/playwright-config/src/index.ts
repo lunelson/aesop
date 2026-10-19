@@ -3,11 +3,11 @@ import type { PlaywrightTestConfig } from "@playwright/test";
 const getCommand = (type?: string): string => {
   switch (type) {
     case "dev":
-      return "pnpm serve";
+      return "vp run serve";
     case "prod":
-      return "pnpm serve-prod";
+      return "vp run serve-prod";
     case "update":
-      return "pnpm build-preview";
+      return "vp run build-preview";
     default:
       throw new Error(`Unknown type: ${type}`);
   }

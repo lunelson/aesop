@@ -9,6 +9,8 @@ if (Object.keys(config).length === 0) {
   debug("No custom config found.");
 } else {
   if (config.storyOrder && typeof config.storyOrder === "string") {
+    // storyOrder functions reach the client serialized as source text.
+    // oxlint-disable-next-line typescript/no-implied-eval
     config.storyOrder = new Function("return " + config.storyOrder)();
   }
   debug(`Custom config found:`);

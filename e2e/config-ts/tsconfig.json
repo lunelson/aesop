@@ -1,7 +1,7 @@
 {
-  "include": ["**/*", "./src/**/*"],
+  "extends": "../../tsconfig.json",
+  "include": ["**/*"],
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/to/*"]
     }

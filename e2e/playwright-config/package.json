@@ -5,11 +5,6 @@
   "private": true,
   "type": "module",
   "main": "./src/index.ts",
-  "scripts": {
-    "build": "echo 'no build'",
-    "lint": "echo 'no lint'",
-    "test": "echo 'no test'"
-  },
   "dependencies": {
     "@playwright/test": "^1.61.1"
   }

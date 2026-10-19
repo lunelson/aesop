@@ -32,7 +32,7 @@ const build = async (params = {}) => {
     jsonContent,
   );
   console.log("✓  Meta.json successfully created.");
-  const folderSize = await getFolderSize(
+  const folderSize = getFolderSize(
     path.join(process.cwd(), config.outDir),
   );
   const stopTime = performance.now();

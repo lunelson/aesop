@@ -297,6 +297,6 @@ export type MetaJsonStory<M extends KnownMeta = KnownMeta> = {
 
 export interface KnownMeta {
   iframed?: boolean;
-  width?: string | number | "xsmall" | "small" | "medium" | "large";
+  width?: "xsmall" | "small" | "medium" | "large" | (string & {}) | number;
   mockDate?: string;
 }

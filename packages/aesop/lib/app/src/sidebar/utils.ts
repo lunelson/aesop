@@ -80,14 +80,11 @@ export const getSubtree = (nodes: StoryTree, nodeId: string): StoryTree => {
   return [];
 };
 
-export const getFirstLink = (
-  nodes: StoryTree,
-  nodeId: string,
-): StoryTreeItem => {
+export const getFirstLink = (nodes: StoryTree): StoryTreeItem => {
   if (nodes[0].isLinkable) {
     return nodes[0];
   }
-  return getFirstLink(nodes[0].children, nodeId);
+  return getFirstLink(nodes[0].children);
 };
 
 export const getFirstChildId = (

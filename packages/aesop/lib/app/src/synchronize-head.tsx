@@ -74,7 +74,9 @@ const SynchronizeHead = ({
   };
 
   React.useEffect(() => {
+    // oxlint-disable-next-line typescript/unbound-method
     const originalInsertRule = window.CSSStyleSheet.prototype.insertRule;
+    // oxlint-disable-next-line typescript/unbound-method
     const originalDeleteRule = window.CSSStyleSheet.prototype.deleteRule;
 
     window.CSSStyleSheet.prototype.insertRule = function (rule, index) {

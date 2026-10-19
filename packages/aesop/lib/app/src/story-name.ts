@@ -40,7 +40,7 @@ export const getStoryTree = (
     let isExpanded = allExpanded ? true : false;
     let passSelectedParts: string[] = [];
     if (selectedParts[0] === first) {
-      passSelectedParts = [...selectedParts.slice(1)];
+      passSelectedParts = selectedParts.slice(1);
       isExpanded = true;
     }
     const itemIndex = _tree.findIndex((item) => item.subId === first);

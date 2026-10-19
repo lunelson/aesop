@@ -2,11 +2,12 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "noEmit": false,
+    "rootDir": "lib",
     "declaration": true,
     "emitDeclarationOnly": false,
     "declarationDir": "typings-for-build",
     "outDir": "typings-for-build"
   },
-  "include": ["lib/**/*", "src/**/*"],
+  "include": ["lib/**/*"],
   "exclude": ["typings-for-build"]
 }

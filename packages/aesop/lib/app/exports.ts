@@ -39,7 +39,7 @@ export const linkTo = (value: string) => {
 export const action = (name: string) => {
   const dispatch = (window as any)
     .aesopDispatch as React.Dispatch<GlobalAction>;
-  return (event: any = undefined) =>
+  return (event?: any) =>
     dispatch({
       type: ActionType.UpdateAction,
       value: { name, event },
@@ -113,7 +113,7 @@ export interface ArgType<K = any> {
     [key: string]: any;
   };
   mapping?: { [key: string | number]: any };
-  options?: K[] | unknown;
+  options?: unknown;
   defaultValue?: K;
   description?: string;
   name?: string;

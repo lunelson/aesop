@@ -83,13 +83,13 @@ export function set(date: string): void {
   }
 
   // @ts-ignore
-  Date = MockDate;
+  globalThis.Date = MockDate;
 
   now = dateObj.valueOf();
 }
 
 export function reset(): void {
-  Date = RealDate;
+  globalThis.Date = RealDate;
 }
 
 export default {

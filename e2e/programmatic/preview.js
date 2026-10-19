@@ -1,5 +1,5 @@
 import preview from "@lunelson/aesop/preview";
 
-preview({
+await preview({
   previewPort: 61105,
 });

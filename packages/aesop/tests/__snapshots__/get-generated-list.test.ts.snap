@@ -5,12 +5,12 @@ exports[`Capital letters in story names converted into delimiters 1`] = `
 import { lazy, createElement, Fragment } from "react";
 import composeEnhancers from "/src/compose-enhancers";
 
-const capitalization$$big$barking$dog = lazy(() => import("tests/fixtures/capitalization.stories.tsx").then(module => {
+const capitalization$$big$barking$dog = lazy(() => import("packages/aesop/tests/fixtures/capitalization.stories.tsx").then(module => {
   return {
     default: composeEnhancers(module, "BigBarkingDog")
   };
 }));
-const capitalization$$blue$tiny$cat = lazy(() => import("tests/fixtures/capitalization.stories.tsx").then(module => {
+const capitalization$$blue$tiny$cat = lazy(() => import("packages/aesop/tests/fixtures/capitalization.stories.tsx").then(module => {
   return {
     default: composeEnhancers(module, "BlueTinyCat")
   };
@@ -54,7 +54,7 @@ exports[`Capital letters in the filename converted into delimiters 1`] = `
 import { lazy, createElement, Fragment } from "react";
 import composeEnhancers from "/src/compose-enhancers";
 
-const filename$capitalization$$test = lazy(() => import("tests/fixtures/filenameCapitalization.stories.tsx").then(module => {
+const filename$capitalization$$test = lazy(() => import("packages/aesop/tests/fixtures/filenameCapitalization.stories.tsx").then(module => {
   return {
     default: composeEnhancers(module, "Test")
   };
@@ -91,7 +91,7 @@ exports[`Default title is used instead of the file name 1`] = `
 import { lazy, createElement, Fragment } from "react";
 import composeEnhancers from "/src/compose-enhancers";
 
-const title$$cat = lazy(() => import("tests/fixtures/default-title.stories.tsx").then(module => {
+const title$$cat = lazy(() => import("packages/aesop/tests/fixtures/default-title.stories.tsx").then(module => {
   return {
     default: composeEnhancers(module, "Cat")
   };
@@ -128,12 +128,12 @@ exports[`Extract and merge story meta 1`] = `
 import { lazy, createElement, Fragment } from "react";
 import composeEnhancers from "/src/compose-enhancers";
 
-const title$$cat = lazy(() => import("tests/fixtures/story-meta.stories.tsx").then(module => {
+const title$$cat = lazy(() => import("packages/aesop/tests/fixtures/story-meta.stories.tsx").then(module => {
   return {
     default: composeEnhancers(module, "Cat")
   };
 }));
-const title$$dog = lazy(() => import("tests/fixtures/story-meta.stories.tsx").then(module => {
+const title$$dog = lazy(() => import("packages/aesop/tests/fixtures/story-meta.stories.tsx").then(module => {
   return {
     default: composeEnhancers(module, "Dog")
   };
@@ -197,7 +197,7 @@ exports[`Extract default meta 1`] = `
 import { lazy, createElement, Fragment } from "react";
 import composeEnhancers from "/src/compose-enhancers";
 
-const title$$cat = lazy(() => import("tests/fixtures/default-meta.stories.tsx").then(module => {
+const title$$cat = lazy(() => import("packages/aesop/tests/fixtures/default-meta.stories.tsx").then(module => {
   return {
     default: composeEnhancers(module, "Cat")
   };
@@ -242,12 +242,12 @@ exports[`Single file with two stories 1`] = `
 import { lazy, createElement, Fragment } from "react";
 import composeEnhancers from "/src/compose-enhancers";
 
-const animals$$cat = lazy(() => import("tests/fixtures/animals.stories.tsx").then(module => {
+const animals$$cat = lazy(() => import("packages/aesop/tests/fixtures/animals.stories.tsx").then(module => {
   return {
     default: composeEnhancers(module, "Cat")
   };
 }));
-const animals$$dog = lazy(() => import("tests/fixtures/animals.stories.tsx").then(module => {
+const animals$$dog = lazy(() => import("packages/aesop/tests/fixtures/animals.stories.tsx").then(module => {
   return {
     default: composeEnhancers(module, "Dog")
   };
@@ -291,17 +291,17 @@ exports[`Story name replaces named export as a story name 1`] = `
 import { lazy, createElement, Fragment } from "react";
 import composeEnhancers from "/src/compose-enhancers";
 
-const storyname$$capital$city = lazy(() => import("tests/fixtures/storyname.stories.tsx").then(module => {
+const storyname$$capital$city = lazy(() => import("packages/aesop/tests/fixtures/storyname.stories.tsx").then(module => {
   return {
     default: composeEnhancers(module, "CapitalCity")
   };
 }));
-const storyname$$champs$élysées = lazy(() => import("tests/fixtures/storyname.stories.tsx").then(module => {
+const storyname$$champs$élysées = lazy(() => import("packages/aesop/tests/fixtures/storyname.stories.tsx").then(module => {
   return {
     default: composeEnhancers(module, "CapitalReplaced")
   };
 }));
-const storyname$$doggo = lazy(() => import("tests/fixtures/storyname.stories.tsx").then(module => {
+const storyname$$doggo = lazy(() => import("packages/aesop/tests/fixtures/storyname.stories.tsx").then(module => {
   return {
     default: composeEnhancers(module, "Cat")
   };
@@ -352,7 +352,7 @@ exports[`Turn file name delimiters into spaces and levels correctly 1`] = `
 import { lazy, createElement, Fragment } from "react";
 import composeEnhancers from "/src/compose-enhancers";
 
-const our$animals$$mammals$$cat = lazy(() => import("tests/fixtures/our-animals--mammals.stories.tsx").then(module => {
+const our$animals$$mammals$$cat = lazy(() => import("packages/aesop/tests/fixtures/our-animals--mammals.stories.tsx").then(module => {
   return {
     default: composeEnhancers(module, "Cat")
   };

@@ -62,7 +62,7 @@ export const ArgTypes4: Story<FooProps> = ({ foo, bar }) => {
   return <div>{foo + bar}</div>;
 };
 
-ArgTypes4.argTypes = {
+const argTypes4: Story<FooProps>["argTypes"] = {
   foo: {
     control: {
       type: "select",
@@ -72,3 +72,5 @@ ArgTypes4.argTypes = {
     defaultValue: 5,
   },
 };
+
+ArgTypes4.argTypes = argTypes4;

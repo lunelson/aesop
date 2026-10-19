@@ -4,56 +4,41 @@ on:
   push:
     branches: ["main"]
   pull_request:
-    types: [opened, synchronize]
 
 jobs:
-  build:
-    name: Build and Test
+  check:
+    name: Check, test, e2e
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
-    env:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
-      CI: true
+    timeout-minutes: 20
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        node-version: [22.x, 24.x]
+        node-version: ["22", "24"]
+    env:
+      CI: true
     steps:
-      - name: Check out code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
+      - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
-
-      - name: Setup Node.js environment
-        uses: actions/setup-node@v4
+      - uses: voidzero-dev/setup-vp@v1
         with:
           node-version: ${{ matrix.node-version }}
-          cache: "pnpm"
+          cache: true
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - run: vp install
 
-      - name: Install playwright
-        run: pnpm exec playwright install --with-deps
+      - run: vp check
 
-      - name: Eslint
-        run: pnpm lint
+      - run: vp test
 
-      - name: Typescript
-        run: pnpm typecheck
+      - run: vp exec playwright install --with-deps chromium
 
-      - name: Build
-        run: pnpm build
-
-      - name: Unit and e2e tests
-        run: pnpm test
+      - name: e2e
+        run: vp run e2e
 
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: failure()
         with:
-          name: playwright-report-${{ matrix.runs-on }}
-          path: playwright-report-${{ matrix.runs-on }}/
-          retention-days: 30
+          name: playwright-results-${{ matrix.os }}-node${{ matrix.node-version }}
+          path: e2e/*/test-results/
+          retention-days: 14

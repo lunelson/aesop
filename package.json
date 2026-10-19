@@ -1,55 +1,26 @@
 {
   "name": "aesop-monorepo",
   "version": "0.0.0",
-  "repository": "git+https://github.com/lunelson/aesop.git",
-  "author": "Lu Nelson",
-  "license": "MIT",
   "private": true,
-  "packageManager": "pnpm@11.9.0",
+  "repository": "git+https://github.com/lunelson/aesop.git",
+  "license": "MIT",
+  "author": "Lu Nelson",
+  "type": "module",
   "scripts": {
-    "lint": "eslint \"./{packages,e2e}/*/{lib,src,tests}/**/*.{ts,tsx}\" --max-warnings=0",
-    "test": "turbo run test --concurrency=1",
-    "build": "turbo run build",
-    "typecheck": "tsc",
-    "prepare": "husky",
-    "release": "./release.sh"
+    "build": "vp run -r build",
+    "e2e": "vp run -r build && vp run -r --concurrency-limit 1 test",
+    "release": "./release.sh",
+    "prepare": "vp config"
   },
-  "workspaces": [
-    "packages/example",
-    "packages/aesop",
-    "e2e/addons",
-    "e2e/babel",
-    "e2e/config",
-    "e2e/config-ts",
-    "e2e/css",
-    "e2e/decorators",
-    "e2e/playwright",
-    "e2e/playwright-config",
-    "e2e/programmatic",
-    "e2e/provider"
-  ],
   "devDependencies": {
-    "@changesets/changelog-github": "^0.7.0",
-    "@changesets/cli": "^2.31.0",
-    "@commitlint/cli": "^21.1.0",
-    "@commitlint/config-conventional": "^21.1.0",
-    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.61.1",
-    "@types/eslint__js": "^9.14.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "eslint": "^10.6.0",
-    "eslint-plugin-prettier": "^5.5.6",
-    "eslint-plugin-react": "^7.37.5",
-    "globals": "^17.7.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.0.8",
-    "prettier": "^3.9.1",
-    "turbo": "^2.10.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.62.0"
+    "vite-plus": "^1.3.0"
   },
   "engines": {
     "node": ">=22.12.0"
-  }
+  },
+  "packageManager": "pnpm@11.9.0"
 }

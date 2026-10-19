@@ -36,10 +36,7 @@
   },
   "scripts": {
     "cli": "node ./lib/cli/cli.js",
-    "clean": "rimraf dist && rimraf .aesop && rimraf build && rimraf *.tsbuildinfo",
     "serve": "node ./lib/cli/cli.js serve",
-    "test": "cross-env IMPORT_ROOT=\"./\" vitest run",
-    "test:watch": "cross-env IMPORT_ROOT=\"./\" vitest",
     "types": "tsc --project tsconfig.typesoutput.json && cp ./typings-for-build/app/exports.d.ts ./typings-for-build/app/exports.d.cts && cp -r -n ./lib/app ./typings-for-build/ || true && ./scripts/update-index-path.js"
   },
   "dependencies": {
@@ -75,7 +72,6 @@
     "react-dom": ">=18.0.0"
   },
   "devDependencies": {
-    "@babel/cli": "^8.0.1",
     "@types/babel__code-frame": "^7.27.0",
     "@types/babel__core": "^7.20.5",
     "@types/babel__generator": "^7.27.0",
@@ -88,10 +84,8 @@
     "@types/lodash.merge": "^4.6.9",
     "@types/node": "^26.0.1",
     "@types/ws": "^8.18.1",
-    "cross-env": "^10.1.0",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "vitest": "^4.1.9"
+    "react-dom": "^19.2.7"
   },
   "engines": {
     "node": ">=22.12.0"
