@@ -3,7 +3,7 @@ import path from "path";
 import boxen from "boxen";
 import { preview } from "vite";
 
-import openBrowser from "./open-browser.js";
+import resolveOpen from "./resolve-open.js";
 import getBaseViteConfig from "./vite-base.js";
 
 /**
@@ -12,9 +12,6 @@ import getBaseViteConfig from "./vite-base.js";
  */
 const vitePreview = async (config, configFolder) => {
   try {
-    /**
-     * @type {import('vite').InlineConfig}
-     */
     const viteConfig = await getBaseViteConfig(config, configFolder, {
       mode: config.mode || "production",
       build: {
@@ -26,32 +23,15 @@ const vitePreview = async (config, configFolder) => {
         port: config.previewPort,
       },
     });
-
-    // first check the preview open value
-    /** @type {boolean | string | undefined} */
-    let openBrowserValue =
-      viteConfig.preview && viteConfig.preview.open ? viteConfig.preview.open : undefined;
-
-    // if not defined, use the server open value
-    if (!openBrowserValue && viteConfig.server) {
-      openBrowserValue = viteConfig.server.open;
-    }
-
-    // never let vite open the preview browser
-    // our script is better since it supports pnp
-    if (viteConfig.preview) {
-      viteConfig.preview.open = false;
-    }
-    if (viteConfig.server) {
-      viteConfig.server.open = false;
-    }
+    viteConfig.preview = {
+      ...viteConfig.preview,
+      open: resolveOpen(viteConfig.preview?.open ?? viteConfig.server?.open, config.open),
+    };
 
     const previewServer = await preview(viteConfig);
-    const serverUrl = `${
-      previewServer.config.preview.https ? "https" : "http"
-    }://${previewServer.config.preview.host || "localhost"}:${
-      config.previewPort
-    }${config.base ? config.base : ""}`;
+    const serverUrl =
+      previewServer.resolvedUrls?.local[0] ??
+      `http://localhost:${config.previewPort}${previewServer.config.base}`;
     console.log(
       boxen(`Aesop previewed at ${serverUrl}`, {
         padding: 1,
@@ -62,10 +42,6 @@ const vitePreview = async (config, configFolder) => {
         textAlignment: "center",
       }),
     );
-
-    if (openBrowserValue !== "none" && openBrowserValue !== false) {
-      openBrowser(serverUrl);
-    }
   } catch (e) {
     console.log(e);
     return false;

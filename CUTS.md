@@ -64,6 +64,18 @@ installs its own dependencies.
   `app/src/ui.tsx`, which provides focus trapping, Escape and top-layer stacking.
   Addons should use the `Modal` component there.
 
+## Koa dev server and `disableHttp2`
+
+- **What:** `aesop serve` ran Vite in middleware mode behind Koa, with its own
+  http/https/http2 servers, a CRA-derived browser opener, and an HMR websocket
+  on a separate port (24678, which clashed when two dev servers ran at once).
+  `disableHttp2` forced HTTPS/1.1.
+- **Now:** Vite's own server via `vite.listen()`. HMR shares the HTTP port
+  unless `hmrHost`/`hmrPort` are set, Vite picks http2 for HTTPS unless a proxy
+  is configured, and Vite opens the browser (honouring `BROWSER`). Aesop's
+  routes (`meta.json`, `base` redirects) are a `configureServer` middleware in
+  `lib/cli/vite-plugin/dev-server.js`, which also watches story files.
+
 ## Docusaurus website
 
 - **What:** the `packages/website` documentation site (ladle.dev).

@@ -26,6 +26,8 @@ program
   .option("--base [string]", "base URL path for build output")
   .option("--mode [string]", "Vite mode")
   .option("--noWatch", "Disable file system watching")
+  .option("--open", "open the browser (default)")
+  .option("--no-open", "do not open the browser")
   .action(serve);
 
 program
@@ -56,6 +58,8 @@ program
   .option("--viteConfig [string]", "file with Vite configuration")
   .option("--base [string]", "base URL path for build output")
   .option("--mode [string]", "Vite mode")
+  .option("--open", "open the browser (default)")
+  .option("--no-open", "do not open the browser")
   .action(async (params) => {
     await preview({
       ...params,

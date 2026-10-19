@@ -179,7 +179,6 @@ export type Config = {
   defaultStory: string;
   storyOrder: StoryOrder;
   appendToHead: string;
-  disableHttp2: boolean;
   viteConfig?: string;
   host?: string;
   port: number;
@@ -192,6 +191,7 @@ export type Config = {
   mode?: string;
   expandStoryTree?: boolean;
   noWatch: boolean;
+  open: boolean;
   hotkeys: {
     fullscreen: string[];
     search: string[];

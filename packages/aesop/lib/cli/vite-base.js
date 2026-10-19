@@ -4,11 +4,12 @@ import { fileURLToPath } from "url";
 
 import react from "@vitejs/plugin-react";
 import { globby } from "globby";
+import { mergeConfig } from "vite";
 
 import debug from "./debug.js";
 import getAppRoot from "./get-app-root.js";
 import getUserViteConfig from "./get-user-vite-config.js";
-import mergeViteConfigs from "./merge-vite-configs.js";
+import devServerPlugin from "./vite-plugin/dev-server.js";
 import aesopPlugin from "./vite-plugin/vite-plugin.js";
 
 /**
@@ -97,10 +98,11 @@ const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig) => {
     // Story-format plugins (e.g. the removed MDX plugin, see CUTS.md) go here.
     plugins: [
       aesopPlugin(aesopConfig, configFolder, viteConfig.mode || ""),
+      devServerPlugin(aesopConfig),
       !hasReactPlugin && !hasReactSwcPlugin && react(),
     ],
   };
-  return mergeViteConfigs(userViteConfig, config);
+  return mergeConfig(userViteConfig, config);
 };
 
 export default getBaseViteConfig;
