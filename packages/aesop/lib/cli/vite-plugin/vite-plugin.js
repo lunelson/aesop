@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 
 import debugFactory from "debug";
+import { createFilter } from "vite";
 
 import getAppRoot from "../get-app-root.js";
 import cleanupWindowsPath from "./generate/cleanup-windows-path.js";
@@ -31,6 +32,12 @@ function aesopPlugin(config, configFolder, mode) {
   const virtualModuleId = "virtual:generated-list";
   const resolvedVirtualModuleId = "\0" + virtualModuleId;
   const headHtmlPath = path.join(configFolder, "head.html");
+  const storyGlobs = Array.isArray(config.stories) ? config.stories : [config.stories];
+  const isStoryFile = createFilter(
+    storyGlobs.filter((glob) => !glob.startsWith("!")),
+    storyGlobs.filter((glob) => glob.startsWith("!")).map((glob) => glob.slice(1)),
+    { resolve: process.cwd() },
+  );
   return {
     name: "aesop:core",
     /**
@@ -65,7 +72,7 @@ function aesopPlugin(config, configFolder, mode) {
     async transform(code, id) {
       // We instrument stories with a simple eventemitter like code so
       // addons can subscribe (story-hmr `watchers`) and re-run on HMR updates
-      if (id.includes(".stories.")) {
+      if (isStoryFile(id.split("?")[0])) {
         const from = cleanupWindowsPath(path.join(getAppRoot(), "src/story-hmr"));
         const watcherImport = `import { storyUpdated } from "${from}";`;
         // if stories are defined through .bind({}) we need to force full reloads since
@@ -105,9 +112,7 @@ function aesopPlugin(config, configFolder, mode) {
           printError("\nStory discovering failed:\n");
           printError(e);
           printError("\nMore info: https://github.com/lunelson/aesop#story-format");
-          if (mode === "production") {
-            process.exit(1);
-          }
+          if (mode === "production") throw e;
           return errorListModule(e.message);
         }
       }

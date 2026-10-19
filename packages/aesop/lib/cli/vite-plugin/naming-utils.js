@@ -37,7 +37,8 @@ export const kebabCase = (str) => {
     .replace(/\s-/g, "-")
     .trim()
     .split(wordSeparators)
-    .join("-");
+    .join("-")
+    .toLocaleLowerCase();
 };
 
 /**

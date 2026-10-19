@@ -41,11 +41,8 @@ program
   .option("--base [string]", "base URL path for build output")
   .option("--mode [string]", "Vite mode")
   .action(async (params) => {
-    const success = await build(params);
-    if (success) {
-      process.exit(0);
-    }
-    process.exit(1);
+    await build(params);
+    process.exit(0);
   });
 
 program
@@ -68,4 +65,4 @@ program
     });
   });
 
-program.parse(process.argv);
+await program.parseAsync(process.argv);

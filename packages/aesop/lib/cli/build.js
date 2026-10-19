@@ -34,7 +34,6 @@ const build = async (params = {}) => {
     )}s producing ${folderSize} MiB of assets.`,
   );
   console.log(config.i18n.buildTooltip);
-  return true;
 };
 
 export default build;

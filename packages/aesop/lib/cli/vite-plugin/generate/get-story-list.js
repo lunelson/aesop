@@ -1,5 +1,3 @@
-import { storyDelimiter, storyEncodeDelimiter } from "../naming-utils.js";
-
 /**
  * @param entryData {import('../../../shared/types').EntryData}
  */
@@ -13,11 +11,10 @@ const getStoryList = (entryData) => {
   });
 
   Object.keys(entryData).forEach((entry) => {
-    entryData[entry].stories.forEach(({ storyId, locStart, locEnd }) => {
-      const component = storyId.replace(new RegExp(storyDelimiter, "g"), storyEncodeDelimiter);
+    entryData[entry].stories.forEach(({ storyId, componentName, locStart, locEnd }) => {
       const meta = storyParams[storyId] ? `, meta: ${JSON.stringify(storyParams[storyId])}` : "";
       lines.push(
-        `  ${JSON.stringify(storyId)}: { component: ${component}, locStart: ${locStart}, locEnd: ${locEnd}, entry: ${JSON.stringify(entry)}${meta} },`,
+        `  ${JSON.stringify(storyId)}: { component: ${componentName}, locStart: ${locStart}, locEnd: ${locEnd}, entry: ${JSON.stringify(entry)}${meta} },`,
       );
     });
   });

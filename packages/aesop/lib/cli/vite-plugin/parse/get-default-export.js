@@ -1,4 +1,4 @@
-import { staticValue, unwrapTS } from "../static-value.js";
+import { propertyKey, staticValue, unwrapTS } from "../static-value.js";
 
 /**
  * @param {import("vite").ESTree.Program} program
@@ -35,13 +35,13 @@ const getDefaultExport = (result, { program }) => {
     }
     if (objNode?.type !== "ObjectExpression") return;
     for (const prop of objNode.properties) {
-      if (prop.type !== "Property" || prop.computed || prop.key.type !== "Identifier") continue;
-      if (prop.key.name === "title") {
-        if (prop.value.type !== "Literal" || typeof prop.value.value !== "string") {
-          throw new Error("Default title must be a string literal.");
-        }
-        result.exportDefaultProps.title = prop.value.value;
-      } else if (prop.key.name === "meta") {
+      if (prop.type !== "Property" || prop.computed) continue;
+      const key = propertyKey(prop.key);
+      if (key === "title") {
+        const title = staticValue(prop.value);
+        if (typeof title !== "string") throw new Error("Default title must be a string literal.");
+        result.exportDefaultProps.title = title;
+      } else if (key === "meta") {
         result.exportDefaultProps.meta = staticValue(prop.value);
       }
     }

@@ -16,10 +16,11 @@ export const unwrapTS = (node) => {
 };
 
 /**
+ * Name of a non-computed object key: an identifier, a string, or a safe integer.
  * @param {any} node
  * @returns {string | number}
  */
-const propertyKey = (node) => {
+export const propertyKey = (node) => {
   if (node.type === "Identifier") return node.name;
   if (node.type === "Literal" && typeof node.value === "string") return node.value;
   if (node.type === "Literal" && Number.isSafeInteger(node.value)) return node.value;

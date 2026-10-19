@@ -79,3 +79,20 @@ test("Ignore default exports that are not objects", async () => {
     getOutput({}),
   );
 });
+
+test("Title with as const and quoted keys", async () => {
+  expect(
+    parseWithFn(
+      `export default { "title": "Quoted" as const, 'meta': { a: 1 } };`,
+      {},
+      getDefaultExport,
+      "foo.stories.tsx",
+    ),
+  ).toEqual(getOutput({ exportDefaultProps: { title: "Quoted", meta: { a: 1 } } }));
+});
+
+test("Non-string title is rejected", async () => {
+  expect(() => parseWithFn(`export default { title: 1 };`, {}, getDefaultExport)).toThrow(
+    "Can't parse the default title and meta",
+  );
+});

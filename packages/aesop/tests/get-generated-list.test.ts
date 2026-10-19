@@ -51,3 +51,18 @@ test("Extract and merge story meta", async () => {
   const list = await getGeneratedList(entryData, ".aesop", defaultConfig);
   expect(list).toMatchSnapshot();
 });
+
+test("Every referenced story component is declared, including non-ASCII names", async () => {
+  const entryData = await getEntryData(["tests/fixtures/non-ascii.stories.tsx"]);
+  const list = await getGeneratedList(entryData, ".aesop", defaultConfig);
+  const declared = new Set([...list.matchAll(/^const (\S+) = lazy/gmu)].map((m) => m[1]));
+  const referenced = [...list.matchAll(/component: (\S+?),/gu)].map((m) => m[1]);
+  expect(referenced).toHaveLength(3);
+  for (const name of referenced) expect(declared).toContain(name);
+  expect(Object.keys(entryData["tests/fixtures/non-ascii.stories.tsx"].stories)).toHaveLength(3);
+  expect(entryData["tests/fixtures/non-ascii.stories.tsx"].stories.map((s) => s.storyId)).toEqual([
+    "non-ascii--émile",
+    "non-ascii--ørsted",
+    "non-ascii--жук",
+  ]);
+});
