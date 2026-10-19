@@ -25,7 +25,7 @@ export const Controls: Story<{
       <p>Range: {range}</p>
       <button onClick={onClick}>Click</button>
       <button onClick={action("second")}>Second button</button>
-      <button onClick={linkTo("a11y--issues")}>Link button</button>
+      <button onClick={linkTo("control--card-hello")}>Link button</button>
     </>
   );
 };

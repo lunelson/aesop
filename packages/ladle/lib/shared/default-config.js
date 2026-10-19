@@ -30,7 +30,6 @@ export default {
     width: ["w"],
     rtl: ["r"],
     source: ["s"],
-    a11y: ["a"],
   },
   onDevServerStart: () => {
     return;
@@ -75,9 +74,6 @@ export default {
           backgroundColor: "var(--ladle-bg-color-secondary)",
         },
       },
-    },
-    a11y: {
-      enabled: false,
     },
     action: {
       enabled: true,

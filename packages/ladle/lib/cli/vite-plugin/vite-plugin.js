@@ -67,8 +67,7 @@ function ladlePlugin(config, configFolder, mode) {
      */
     async transform(code, id) {
       // We instrument stories with a simple eventemitter like code so
-      // some addons (like a11y) can subscribe to changes and re-run
-      // on HMR updates
+      // addons can subscribe (story-hmr `watchers`) and re-run on HMR updates
       if (id.includes(".stories.")) {
         const from = cleanupWindowsPath(
           path.join(getAppRoot(), "src/story-hmr"),

@@ -1,7 +1,1 @@
-export default {
-  addons: {
-    a11y: {
-      enabled: true,
-    },
-  },
-};
+export default {};

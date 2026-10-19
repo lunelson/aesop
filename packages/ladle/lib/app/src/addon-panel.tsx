@@ -7,7 +7,6 @@ import { Button as ActionButton } from "./addons/action";
 import { Button as RtlButton } from "./addons/rtl";
 import { Button as SourceButton } from "./addons/source";
 import { Button as LadleButton } from "./addons/ladle";
-import { Button as A11yButton } from "./addons/a11y";
 import { Button as WidthButton } from "./addons/width";
 import config from "./get-config";
 
@@ -48,9 +47,6 @@ const AddonPanel = ({
         )}
         {config.addons.source.enabled && (
           <SourceButton globalState={globalState} dispatch={dispatch} />
-        )}
-        {config.addons.a11y.enabled && (
-          <A11yButton globalState={globalState} dispatch={dispatch} />
         )}
         {config.addons.ladle.enabled && (
           <LadleButton globalState={globalState} dispatch={dispatch} />

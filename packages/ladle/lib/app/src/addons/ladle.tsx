@@ -15,7 +15,6 @@ const hotkeyLegends = {
   darkMode: "Toggle dark mode",
   width: "Toggle width addon",
   rtl: "Toggle right-to-left mode",
-  a11y: "Toggle accessibility addon",
   source: "Toggle story source addon",
 };
 

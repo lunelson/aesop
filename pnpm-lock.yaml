@@ -341,9 +341,6 @@ importers:
       '@vitejs/plugin-react-swc':
         specifier: ^4.3.1
         version: 4.3.1(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.37.0)(yaml@2.9.0))
-      axe-core:
-        specifier: ^4.12.1
-        version: 4.12.1
       boxen:
         specifier: ^8.0.1
         version: 8.0.1
@@ -1715,10 +1712,6 @@ packages:
 
   axe-core@4.10.2:
     resolution: {integrity: sha512-RE3mdQ7P3FRSe7eqCWoeQ/Z9QXrtniSjp1wUjt5nRC3WIpz5rSCve6o3fsZ2aCpJtrZjSZgjwXAoTO5k4tEI0w==}
-    engines: {node: '>=4'}
-
-  axe-core@4.12.1:
-    resolution: {integrity: sha512-s7iGf5GaVMxEG0ENN9x+xTr7GFZCb1ZP/1uATUpCEK2X78nDB3RwbtFCo9pGAf9ru+VwoQ464DkaLEeRM08wJA==}
     engines: {node: '>=4'}
 
   axe-html-reporter@2.2.11:
@@ -5806,8 +5799,6 @@ snapshots:
       possible-typed-array-names: 1.0.0
 
   axe-core@4.10.2: {}
-
-  axe-core@4.12.1: {}
 
   axe-html-reporter@2.2.11(axe-core@4.10.2):
     dependencies:

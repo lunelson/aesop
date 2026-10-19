@@ -45,10 +45,8 @@ body {
   grid-template-columns: minmax(64px, 1fr) auto minmax(64px, 1fr);
   overflow: auto;
   background-color: var(--ladle-blueprint);
-  background-image: linear-gradient(
-      rgba(255, 255, 255, 0.1) 2px,
-      transparent 2px
-    ),
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.1) 2px, transparent 2px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
     linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
@@ -338,10 +336,6 @@ body {
 
 .ladle-addons > ul > li > .source-active,
 .ladle-addons > ul > li > .width-active {
-  color: var(--ladle-color-accent);
-}
-
-.ladle-addons > ul > li > .a11y-active {
   color: var(--ladle-color-accent);
 }
 

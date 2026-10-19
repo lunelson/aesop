@@ -202,7 +202,6 @@ export type Config = {
     control: string[];
     width: string[];
     rtl: string[];
-    a11y: string[];
     source: string[];
     darkMode: string[];
   };
@@ -234,9 +233,6 @@ export type Config = {
       defaultState: boolean;
       themeLight: PrismTheme;
       themeDark: PrismTheme;
-    };
-    a11y: {
-      enabled: boolean;
     };
     ladle: {
       enabled: boolean;

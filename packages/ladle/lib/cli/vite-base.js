@@ -65,23 +65,8 @@ const getBaseViteConfig = async (ladleConfig, configFolder, viteConfig) => {
   );
   debug("Executed from the ladle monorepo: %s", inladleMonorepo);
 
+  /** @type {import('vite').ResolveOptions & { tsconfigPaths?: boolean }} */
   const resolve = {};
-  if (Array.isArray(userViteConfig.resolve?.alias)) {
-    resolve.alias = [
-      {
-        find: "axe-core",
-        replacement: ladleConfig.addons.a11y.enabled
-          ? "axe-core"
-          : path.join(__dirname, "./empty-module.js"),
-      },
-    ];
-  } else {
-    resolve.alias = {
-      ["axe-core"]: ladleConfig.addons.a11y.enabled
-        ? "axe-core"
-        : path.join(__dirname, "./empty-module.js"),
-    };
-  }
 
   // Vite 8 resolves tsconfig `paths` natively, so we no longer need the
   // vite-tsconfig-paths plugin. Skip it under Yarn PnP (unsupported) or when
@@ -138,9 +123,7 @@ const getBaseViteConfig = async (ladleConfig, configFolder, viteConfig) => {
         "prism-react-renderer",
         "@mdx-js/react",
         "@ladle/react-context",
-        ...(ladleConfig.addons.a11y.enabled ? ["axe-core"] : []),
         ...(inladleMonorepo ? [] : ["@ladle/react"]),
-        ...(resolve.alias ? [] : ["react-dom/client"]),
       ],
       entries: [
         path.join(process.cwd(), ".ladle/components.js"),
