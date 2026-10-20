@@ -1,4 +1,5 @@
 import type { PrismTheme } from "prism-react-renderer";
+import type * as React from "react";
 import type { ServerOptions } from "vite";
 
 /** Deep partial of plain objects; arrays and functions are replaced whole, as in `merge`. */
@@ -43,36 +44,14 @@ export const ARG_CONTROL_TYPES = [
 export type ArgControlType = (typeof ARG_CONTROL_TYPES)[number];
 
 /** Control types the controls panel renders, including ones inferred from `args`. */
-export enum ControlType {
-  Boolean = "boolean",
-  String = "string",
-  Number = "number",
-  Complex = "complex",
-  Function = "function",
-  Radio = "radio",
-  InlineRadio = "inline-radio",
-  Select = "select",
-  MultiSelect = "multi-select",
-  Check = "check",
-  InlineCheck = "inline-check",
-  Action = "action",
-  Range = "range",
-  Background = "background",
-}
+export type ControlKind = ArgControlType | "string" | "complex" | "function" | "action";
 
 export type ControlState = {
-  [key: string]: {
-    name?: string;
-    description?: string;
-    defaultValue?: any;
-    max?: number;
-    min?: number;
-    step?: number;
-    options?: unknown[];
-    value: any;
-    type?: ControlType | ArgControlType;
-    labels?: { [key: string]: string };
-  };
+  [key: string]: Pick<ArgType, "name" | "description" | "defaultValue" | "options"> &
+    Pick<NonNullable<ArgType["control"]>, "labels" | "min" | "max" | "step"> & {
+      value: any;
+      type?: ControlKind;
+    };
 };
 
 export enum ActionType {
@@ -194,6 +173,44 @@ export type StoryDecorator<P = {}> = (
   context: StoryProps,
 ) => React.ReactElement;
 
+export interface Meta extends KnownMeta {
+  [key: string]: any;
+}
+
+export interface StoryDefault<P = {}> {
+  args?: Args<P>;
+  argTypes?: ArgTypes<P>;
+  decorators?: StoryDecorator<P>[];
+  meta?: Meta;
+  title?: string;
+  parameters?: StoryParameters;
+}
+
+export interface Story<P = {}> extends React.FC<P> {
+  args?: Args<P>;
+  argTypes?: ArgTypes<P>;
+  decorators?: StoryDecorator<P>[];
+  meta?: Meta;
+  storyName?: string;
+  parameters?: StoryParameters;
+}
+
+type ReactNodeWithoutObject = React.ReactElement | string | number | boolean | null | undefined;
+
+export type GlobalProvider = React.FC<{
+  globalState: GlobalState;
+  dispatch: React.Dispatch<GlobalAction>;
+  config: Config;
+  children: ReactNodeWithoutObject;
+  storyMeta?: Meta;
+}>;
+
+export type SourceHeader = React.FC<{
+  path: string;
+  locStart: number;
+  locEnd: number;
+}>;
+
 export type StoryTreeItem = {
   id: string;
   subId: string;
@@ -283,20 +300,6 @@ export type Config = {
   };
 };
 
-/** The part of the merged config the browser receives through `virtual:generated-list`. */
-export type ClientConfig = Pick<
-  Config,
-  | "stories"
-  | "addons"
-  | "hotkeys"
-  | "defaultStory"
-  | "base"
-  | "mode"
-  | "i18n"
-  | "expandStoryTree"
-  | "storyOrder"
->;
-
 export type UserConfig = RecursivePartial<Config>;
 export type StoryEntry = {
   storyId: string;
@@ -316,7 +319,7 @@ export type ParsedStoriesResult = {
   };
   namedExportToMeta: { [key: string]: StoryMeta };
   namedExportToStoryName: { [key: string]: string };
-  storyParams: { [key: string]: { title?: string; meta?: StoryMeta } };
+  storyParams: { [key: string]: ParsedStoriesResult["exportDefaultProps"] };
   fileId: string;
   storySource: string;
 };

@@ -2,33 +2,31 @@ import queryString from "query-string";
 import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 
-import type { AddonProps, ControlState } from "../../../shared/types";
-import { ActionType, ControlType } from "../../../shared/types";
+import type { AddonProps, ControlKind, ControlState } from "../../../shared/types";
+import { ActionType } from "../../../shared/types";
 import config from "../get-config";
 import { Controls } from "../icons";
 import { Modal } from "../ui";
 
-type ControlKind = ControlState[string]["type"];
-
-const getInputType = (type: ControlKind) => {
+const getInputType = (type?: ControlKind) => {
   switch (type) {
-    case ControlType.Boolean:
+    case "boolean":
       return "checkbox";
-    case ControlType.Number:
+    case "number":
       return "number";
-    case ControlType.Range:
+    case "range":
       return "range";
     default:
       return "text";
   }
 };
 
-const getInputValue = (target: HTMLInputElement, type: ControlKind) => {
+const getInputValue = (target: HTMLInputElement, type?: ControlKind) => {
   switch (type) {
-    case ControlType.Boolean:
+    case "boolean":
       return target.checked;
-    case ControlType.Number:
-    case ControlType.Range:
+    case "number":
+    case "range":
       return parseFloat(target.value);
     default:
       return target.value;
@@ -57,33 +55,33 @@ export const getQuery = (locationSearch: string, controlState: ControlState) => 
       const argKey = keyParts[1];
       const argValue = params[paramKey] as string;
       const argType = controlState[argKey].type;
-      if (argType !== ControlType.Action) {
+      if (argType !== "action") {
         let realValue: any = argValue;
         switch (argType) {
-          case ControlType.String:
+          case "string":
             realValue = decodeURI(argValue);
             break;
-          case ControlType.Boolean:
+          case "boolean":
             realValue = argValue === "true";
             break;
-          case ControlType.Range:
+          case "range":
             realValue = parseFloat(argValue);
             break;
-          case ControlType.Number:
+          case "number":
             realValue = parseInt(argValue, 10);
             break;
-          case ControlType.Complex:
+          case "complex":
             realValue = JSON.parse(decodeURI(argValue));
             break;
-          case ControlType.Radio:
-          case ControlType.InlineRadio:
-          case ControlType.Select:
-          case ControlType.Background:
+          case "radio":
+          case "inline-radio":
+          case "select":
+          case "background":
             realValue = coerceString(decodeURI(argValue), controlState[argKey].options);
             break;
-          case ControlType.InlineCheck:
-          case ControlType.MultiSelect:
-          case ControlType.Check:
+          case "inline-check":
+          case "multi-select":
+          case "check":
             realValue = coerceString(JSON.parse(decodeURI(argValue)), controlState[argKey].options);
             break;
         }
@@ -103,7 +101,7 @@ const Control = ({ controlKey, globalState, dispatch }: AddonProps & { controlKe
   const controlState = globalState.control[controlKey];
   const controlName = globalState.control[controlKey].name || controlKey;
 
-  if (globalState.control[controlKey].type === ControlType.Action) {
+  if (globalState.control[controlKey].type === "action") {
     return (
       <tr>
         <td>{controlName}</td>
@@ -111,7 +109,7 @@ const Control = ({ controlKey, globalState, dispatch }: AddonProps & { controlKe
       </tr>
     );
   }
-  if (globalState.control[controlKey].type === ControlType.Function) {
+  if (globalState.control[controlKey].type === "function") {
     return (
       <tr>
         <td>{controlName}</td>
@@ -120,20 +118,16 @@ const Control = ({ controlKey, globalState, dispatch }: AddonProps & { controlKe
     );
   }
   if (
-    globalState.control[controlKey].type === ControlType.Radio ||
-    globalState.control[controlKey].type === ControlType.InlineRadio ||
-    (globalState.control[controlKey].type === ControlType.Background &&
+    globalState.control[controlKey].type === "radio" ||
+    globalState.control[controlKey].type === "inline-radio" ||
+    (globalState.control[controlKey].type === "background" &&
       (globalState.control[controlKey].options as string[]).length < 5)
   ) {
     return (
       <tr>
         <td>{controlName}</td>
         <td
-          style={
-            globalState.control[controlKey].type === ControlType.InlineRadio
-              ? { display: "flex" }
-              : {}
-          }
+          style={globalState.control[controlKey].type === "inline-radio" ? { display: "flex" } : {}}
         >
           {(globalState.control[controlKey].options || []).map((option) => {
             const value = globalState.control[controlKey].value;
@@ -146,7 +140,7 @@ const Control = ({ controlKey, globalState, dispatch }: AddonProps & { controlKe
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  ...(globalState.control[controlKey].type === ControlType.InlineRadio
+                  ...(globalState.control[controlKey].type === "inline-radio"
                     ? { paddingRight: "0.5em" }
                     : {}),
                 }}
@@ -182,19 +176,15 @@ const Control = ({ controlKey, globalState, dispatch }: AddonProps & { controlKe
     );
   }
   if (
-    globalState.control[controlKey].type === ControlType.Check ||
-    globalState.control[controlKey].type === ControlType.InlineCheck ||
-    globalState.control[controlKey].type === ControlType.MultiSelect
+    globalState.control[controlKey].type === "check" ||
+    globalState.control[controlKey].type === "inline-check" ||
+    globalState.control[controlKey].type === "multi-select"
   ) {
     return (
       <tr>
         <td>{controlName}</td>
         <td
-          style={
-            globalState.control[controlKey].type === ControlType.InlineCheck
-              ? { display: "flex" }
-              : {}
-          }
+          style={globalState.control[controlKey].type === "inline-check" ? { display: "flex" } : {}}
         >
           {(globalState.control[controlKey].options || []).map((option) => {
             const value = new Set(globalState.control[controlKey].value);
@@ -206,7 +196,7 @@ const Control = ({ controlKey, globalState, dispatch }: AddonProps & { controlKe
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  ...(globalState.control[controlKey].type === ControlType.InlineCheck
+                  ...(globalState.control[controlKey].type === "inline-check"
                     ? { paddingRight: "0.5em" }
                     : {}),
                 }}
@@ -247,8 +237,8 @@ const Control = ({ controlKey, globalState, dispatch }: AddonProps & { controlKe
     );
   }
   if (
-    globalState.control[controlKey].type === ControlType.Select ||
-    globalState.control[controlKey].type === ControlType.Background
+    globalState.control[controlKey].type === "select" ||
+    globalState.control[controlKey].type === "background"
   ) {
     return (
       <tr>
@@ -288,7 +278,7 @@ const Control = ({ controlKey, globalState, dispatch }: AddonProps & { controlKe
       </tr>
     );
   }
-  if (globalState.control[controlKey].type === ControlType.Complex) {
+  if (globalState.control[controlKey].type === "complex") {
     let stringValue: string;
     try {
       stringValue = JSON.stringify(globalState.control[controlKey].value);
@@ -325,7 +315,7 @@ const Control = ({ controlKey, globalState, dispatch }: AddonProps & { controlKe
       </tr>
     );
   }
-  if (controlState.type === ControlType.Range) {
+  if (controlState.type === "range") {
     // the fallback values are based on the standard range validation defaults,
     // see: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range#validation
     const displayMin = controlState.min ?? 0;
@@ -374,7 +364,7 @@ const Control = ({ controlKey, globalState, dispatch }: AddonProps & { controlKe
           type={getInputType(globalState.control[controlKey].type)}
           value={globalState.control[controlKey].value}
           checked={
-            globalState.control[controlKey].type === ControlType.Boolean &&
+            globalState.control[controlKey].type === "boolean" &&
             globalState.control[controlKey].value === true
           }
           onChange={(e) =>

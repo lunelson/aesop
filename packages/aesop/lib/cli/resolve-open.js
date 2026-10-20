@@ -5,7 +5,7 @@
  *
  * @param {import("vite").ServerOptions["open"]} viteOpen
  * @param {import("../shared/types").Config["open"]} enabled
- * @returns {boolean | string}
+ * @returns {import("../shared/types").Config["open"]}
  */
 export default function resolveOpen(viteOpen, enabled) {
   if (!enabled || enabled === "none" || viteOpen === false || viteOpen === "none") return false;

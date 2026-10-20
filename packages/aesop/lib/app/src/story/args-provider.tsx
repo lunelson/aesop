@@ -3,9 +3,9 @@ import * as React from "react";
 import {
   ActionType,
   ARG_CONTROL_TYPES,
-  ControlType,
   type Args,
   type ArgTypes,
+  type ControlKind,
   type ControlState,
 } from "../../../shared/types";
 import { getQuery } from "../addons/control";
@@ -42,19 +42,19 @@ const ArgsProvider = ({
             description: "",
           };
         } else {
-          let type = ControlType.Complex;
+          let type: ControlKind = "complex";
           switch (typeof argValue) {
             case "function":
-              type = ControlType.Function;
+              type = "function";
               break;
             case "boolean":
-              type = ControlType.Boolean;
+              type = "boolean";
               break;
             case "number":
-              type = ControlType.Number;
+              type = "number";
               break;
             case "string":
-              type = ControlType.String;
+              type = "string";
               break;
           }
           controls[argKey] = {
@@ -70,7 +70,7 @@ const ArgsProvider = ({
         const argValue = argTypes[argKey];
         if (argValue && argValue.action) {
           controls[argKey] = {
-            type: ControlType.Action,
+            type: "action",
             defaultValue: actionLogger(argKey),
             value: actionLogger(argKey),
             description: "",

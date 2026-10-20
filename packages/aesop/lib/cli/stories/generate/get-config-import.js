@@ -1,7 +1,6 @@
 /**
  * The browser's slice of the merged config.
  * @param {import("../../../shared/types").Config} config
- * @returns {import("../../../shared/types").ClientConfig}
  */
 export const toClientConfig = ({
   stories,

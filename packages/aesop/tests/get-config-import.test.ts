@@ -1,11 +1,11 @@
 import { test, expect } from "vite-plus/test";
 
-import getConfigImport from "../lib/cli/stories/generate/get-config-import.js";
+import getConfigImport, { toClientConfig } from "../lib/cli/stories/generate/get-config-import.js";
 import defaultConfig from "../lib/shared/default-config.js";
 import merge from "../lib/shared/merge.js";
-import type { ClientConfig, Config } from "../lib/shared/types";
+import type { Config } from "../lib/shared/types";
 
-const evaluate = (code: string): ClientConfig =>
+const evaluate = (code: string): ReturnType<typeof toClientConfig> =>
   // oxlint-disable-next-line typescript/no-implied-eval
   new Function(code.replace("export let config =", "return"))();
 

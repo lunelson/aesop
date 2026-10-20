@@ -1,8 +1,7 @@
 import * as React from "react";
 import { args, argTypes } from "virtual:generated-list";
 
-import type { StoryDecorator, StoryParameters } from "../../../shared/types";
-import type { Story, StoryDefault } from "../../exports";
+import type { Story, StoryDecorator, StoryDefault, StoryParameters } from "../../../shared/types";
 import { useAesopContext } from "../context";
 import ArgsProvider from "./args-provider";
 
