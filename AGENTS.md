@@ -23,7 +23,10 @@ The repo uses Vite+ (`vp`); docs are in `node_modules/vite-plus/docs`.
   so story paths are relative to the user's cwd, never to the root.
 - `lib/app` is the browser UI, shipped as TSX source and compiled by the user's
   Vite. It reads stories from the `virtual:generated-list` module that
-  `lib/cli/vite-plugin` generates from parsed story files.
+  `lib/cli/stories` generates from parsed story files: `parse/` turns story
+  files into entry data, `generate/` turns entry data into the module (its
+  types are in `generated-list.d.ts` there) and `meta.json`.
+- Story IDs are built and read only through `lib/shared/story-id.js`.
 - `lib/shared` is imported by both sides; keep it free of Node and DOM APIs.
   `lib/shared/types.ts` owns the shared types; `lib/app/exports.ts`
   re-exports the public ones.

@@ -3,8 +3,8 @@ import path from "path";
 
 import debugFactory from "debug";
 
-import parseSource from "../parse-source.js";
-import { exportedName } from "../static-value.js";
+import parseSource from "../parse/parse-source.js";
+import { exportedName } from "../parse/static-value.js";
 import cleanupWindowsPath from "./cleanup-windows-path.js";
 
 const debug = debugFactory("aesop:vite");

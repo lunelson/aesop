@@ -1,7 +1,7 @@
 import path from "path";
 
+import { RESOLVED_GENERATED_LIST_ID } from "./generate/generated-list-id.js";
 import { getMetaJson } from "./generate/get-meta-json.js";
-import { RESOLVED_GENERATED_LIST_ID } from "./generated-list-id.js";
 import { discoverStories, findStoryFiles } from "./parse/get-entry-data.js";
 
 /**

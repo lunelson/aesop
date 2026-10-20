@@ -8,8 +8,8 @@ import applyCLIConfig from "./apply-cli-config.js";
 import debug from "./debug.js";
 import getAppId from "./get-app-id.js";
 import getFolderSize from "./get-folder-size.js";
-import { getMetaJsonString } from "./vite-plugin/generate/get-meta-json.js";
-import { discoverStories } from "./vite-plugin/parse/get-entry-data.js";
+import { getMetaJsonString } from "./stories/generate/get-meta-json.js";
+import { discoverStories } from "./stories/parse/get-entry-data.js";
 import viteProd from "./vite-prod.js";
 
 /**

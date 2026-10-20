@@ -1,4 +1,4 @@
-import parseSource from "../../lib/cli/vite-plugin/parse-source.js";
+import parseSource from "../../lib/cli/stories/parse/parse-source.js";
 import type { ParsedStoriesResult } from "../../lib/shared/types";
 
 export const getOutput = (input: Partial<ParsedStoriesResult>): ParsedStoriesResult => ({

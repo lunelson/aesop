@@ -19,9 +19,6 @@ export default defineConfig({
   },
   test: {
     include: ["packages/aesop/tests/**/*.test.ts"],
-    env: {
-      IMPORT_ROOT: "packages/aesop",
-    },
   },
   lint: {
     plugins: ["oxc", "typescript", "unicorn", "react"],

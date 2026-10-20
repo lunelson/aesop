@@ -1,6 +1,6 @@
 import { test, expect } from "vite-plus/test";
 
-import getStorynameAndMeta from "../../lib/cli/vite-plugin/parse/get-storyname-and-meta.js";
+import getStorynameAndMeta from "../../lib/cli/stories/parse/get-storyname-and-meta.js";
 import { parseWithFn, getOutput } from "./utils";
 
 test("No storyName or meta", async () => {

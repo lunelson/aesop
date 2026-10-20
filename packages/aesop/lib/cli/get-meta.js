@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 import applyCLIConfig from "./apply-cli-config.js";
-import { getMetaJson } from "./vite-plugin/generate/get-meta-json.js";
-import { discoverStories } from "./vite-plugin/parse/get-entry-data.js";
+import { getMetaJson } from "./stories/generate/get-meta-json.js";
+import { discoverStories } from "./stories/parse/get-entry-data.js";
 
 const getMeta = async (params = {}) => {
   const { config } = await applyCLIConfig(params);

@@ -5,13 +5,39 @@ import debugFactory from "debug";
 import { glob } from "tinyglobby";
 
 import { getFileId } from "../../../shared/story-id.js";
-import parseSource from "../parse-source.js";
-import { detectDuplicateStoryNames, IMPORT_ROOT } from "../utils.js";
 import getDefaultExport from "./get-default-export.js";
 import getNamedExports from "./get-named-exports.js";
 import getStorynameAndMeta from "./get-storyname-and-meta.js";
+import parseSource from "./parse-source.js";
 
 const debug = debugFactory("aesop:vite");
+
+/**
+ * @param entryData {import('../../../shared/types').EntryData}
+ */
+const detectDuplicateStoryNames = (entryData) => {
+  /** @type {{[key: string]: [string, string]}} */
+  const stories = {};
+  Object.keys(entryData).forEach((entry) => {
+    entryData[entry].stories.forEach((story) => {
+      if (Object.hasOwn(stories, story.storyId)) {
+        throw Error(
+          `
+There are two stories with the same ID ${story.storyId} as a result
+of normalized file name and story name combination.
+
+  - ${entry}: ${story.namedExport}
+  - ${stories[story.storyId][0]}: ${stories[story.storyId][1]}
+
+Story IDs need to be unique.
+`,
+        );
+      } else {
+        stories[story.storyId] = [entry, story.namedExport];
+      }
+    });
+  });
+};
 
 /**
  * Story file paths relative to the working directory.
@@ -31,9 +57,10 @@ export const discoverStories = async (stories) => {
 };
 
 /**
- * @param {string[]} entries
+ * @param {string[]} entries story file paths relative to `root`
+ * @param {string} [root]
  */
-export const getEntryData = async (entries) => {
+export const getEntryData = async (entries, root = process.cwd()) => {
   /**
    * @type {import('../../../shared/types').EntryData}
    */
@@ -41,18 +68,19 @@ export const getEntryData = async (entries) => {
   entries.sort();
   for (let entry of entries) {
     debug(`Parsing ${entry}`);
-    entryData[entry] = await getSingleEntry(entry);
+    entryData[entry] = await getSingleEntry(entry, root);
   }
   return entryData;
 };
 
 /**
- * @param {string} entry
+ * @param {string} entry story file path relative to `root`
+ * @param {string} [root]
  */
-export const getSingleEntry = async (entry) => {
+export const getSingleEntry = async (entry, root = process.cwd()) => {
   // fs.promises.readFile is much slower and we don't mind hogging
   // the whole CPU core since this is blocking everything else
-  const code = fs.readFileSync(path.join(IMPORT_ROOT, entry), "utf8");
+  const code = fs.readFileSync(path.join(root, entry), "utf8");
   /** @type {import('../../../shared/types').ParsedStoriesResult} */
   const result = {
     entry,

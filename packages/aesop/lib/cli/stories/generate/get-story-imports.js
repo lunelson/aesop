@@ -1,19 +1,19 @@
 import path from "path";
 
-import { IMPORT_ROOT } from "../utils.js";
 import cleanupWindowsPath from "./cleanup-windows-path.js";
 
 const IDENTIFIER = /^[\p{ID_Start}$_][\p{ID_Continue}$\u200C\u200D]*$/u;
 
 /**
  * @param entryData {import('../../../shared/types').EntryData}
+ * @param root {string} directory the entry paths are relative to
  */
-const getStoryImports = (entryData) => {
+const getStoryImports = (entryData, root) => {
   let storyImports = `import { lazy, createElement, Fragment } from "react";\n`;
   storyImports += `import composeEnhancers from "/src/compose-enhancers";\n`;
 
   Object.keys(entryData).forEach((entry) => {
-    const source = JSON.stringify(cleanupWindowsPath(path.join(IMPORT_ROOT, entry)));
+    const source = JSON.stringify(cleanupWindowsPath(path.join(root, entry)));
     entryData[entry].stories.forEach(({ componentName, namedExport }) => {
       if (!IDENTIFIER.test(componentName)) {
         throw new Error(

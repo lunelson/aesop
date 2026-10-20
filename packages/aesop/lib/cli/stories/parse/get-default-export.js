@@ -1,4 +1,4 @@
-import { propertyKey, staticObject, staticValue, unwrapTS } from "../static-value.js";
+import { propertyKey, staticObject, staticValue, unwrapTS } from "./static-value.js";
 
 /** @typedef {import('../../../shared/types').StoryMeta} StoryMeta */
 
@@ -25,7 +25,7 @@ const findTopLevelInit = (program, name) => {
  * identifier (`export default meta`) and TypeScript `as`/`satisfies`.
  *
  * @param {import('../../../shared/types').ParsedStoriesResult} result
- * @param {import('../parse-source.js').ParsedSource} parsed
+ * @param {import('./parse-source.js').ParsedSource} parsed
  */
 const getDefaultExport = (result, { program }) => {
   const exportDefault = program.body.find((node) => node.type === "ExportDefaultDeclaration");

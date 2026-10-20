@@ -26,7 +26,7 @@
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
     "paths": {
-      "virtual:generated-list": ["./packages/aesop/types/generated-list.d.ts"],
+      "virtual:generated-list": ["./packages/aesop/lib/cli/stories/generate/generated-list.d.ts"],
       "@/*": ["./e2e/config-ts/src/to/*"]
     }
   },

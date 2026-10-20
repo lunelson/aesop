@@ -1,6 +1,6 @@
 import { test, expect } from "vite-plus/test";
 
-import getDefaultExport from "../../lib/cli/vite-plugin/parse/get-default-export.js";
+import getDefaultExport from "../../lib/cli/stories/parse/get-default-export.js";
 import { parseWithFn, getOutput } from "./utils";
 
 test("No default export", async () => {

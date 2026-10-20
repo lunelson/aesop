@@ -6,12 +6,14 @@ import { createFilter } from "vite";
 
 import getAppRoot from "../get-app-root.js";
 import cleanupWindowsPath from "./generate/cleanup-windows-path.js";
+import { GENERATED_LIST_ID, RESOLVED_GENERATED_LIST_ID } from "./generate/generated-list-id.js";
 import getGeneratedList, { getErrorList } from "./generate/get-generated-list.js";
-import { GENERATED_LIST_ID, RESOLVED_GENERATED_LIST_ID } from "./generated-list-id.js";
 import { discoverStories } from "./parse/get-entry-data.js";
-import { printError } from "./utils.js";
 
 const debug = debugFactory("aesop:vite");
+
+/** @param {unknown} message */
+const printError = (message) => console.error("\x1b[31m%s", message);
 
 /**
  * @param config {import("../../shared/types").Config}

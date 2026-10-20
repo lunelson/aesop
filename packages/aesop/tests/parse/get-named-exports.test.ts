@@ -1,6 +1,6 @@
 import { test, expect } from "vite-plus/test";
 
-import getNamedExports from "../../lib/cli/vite-plugin/parse/get-named-exports.js";
+import getNamedExports from "../../lib/cli/stories/parse/get-named-exports.js";
 import { parseWithFn, getOutput } from "./utils";
 
 test("No named exports", async () => {

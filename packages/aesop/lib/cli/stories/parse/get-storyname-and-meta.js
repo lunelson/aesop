@@ -1,4 +1,4 @@
-import { staticObject, unwrapTS } from "../static-value.js";
+import { staticObject, unwrapTS } from "./static-value.js";
 
 /** @typedef {import('../../../shared/types').StoryMeta} StoryMeta */
 
@@ -6,7 +6,7 @@ import { staticObject, unwrapTS } from "../static-value.js";
  * Collects `Story.storyName = "..."` and `Story.meta = {...}` assignments.
  *
  * @param {import('../../../shared/types').ParsedStoriesResult} result
- * @param {import('../parse-source.js').ParsedSource} parsed
+ * @param {import('./parse-source.js').ParsedSource} parsed
  */
 const getStorynameAndMeta = (result, { program }) => {
   for (const statement of program.body) {

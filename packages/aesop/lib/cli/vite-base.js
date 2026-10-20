@@ -8,9 +8,9 @@ import { mergeConfig } from "vite";
 import debug from "./debug.js";
 import getAppRoot from "./get-app-root.js";
 import getUserViteConfig from "./get-user-vite-config.js";
-import devServerPlugin from "./vite-plugin/dev-server.js";
-import { findStoryFiles } from "./vite-plugin/parse/get-entry-data.js";
-import aesopPlugin from "./vite-plugin/vite-plugin.js";
+import devServerPlugin from "./stories/dev-server.js";
+import { findStoryFiles } from "./stories/parse/get-entry-data.js";
+import aesopPlugin from "./stories/vite-plugin.js";
 
 /**
  * @param aesopConfig {import("../shared/types").Config}

@@ -5,7 +5,7 @@ import {
   kebabCase,
   toStoryId,
 } from "../../../shared/story-id.js";
-import { exportedName } from "../static-value.js";
+import { exportedName } from "./static-value.js";
 
 const TYPE_ONLY_DECLARATIONS = new Set(["TSTypeAliasDeclaration", "TSInterfaceDeclaration"]);
 
@@ -13,7 +13,7 @@ const TYPE_ONLY_DECLARATIONS = new Set(["TSTypeAliasDeclaration", "TSInterfaceDe
  * Turns every value export into a story.
  *
  * @param {import('../../../shared/types').ParsedStoriesResult} result
- * @param {import('../parse-source.js').ParsedSource} parsed
+ * @param {import('./parse-source.js').ParsedSource} parsed
  */
 const getNamedExports = (
   {

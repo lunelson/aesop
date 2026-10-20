@@ -1,5 +1,5 @@
 /** @typedef {import("vite").ESTree.Node} Node */
-/** @typedef {import("../../shared/types").StaticValue} StaticValue */
+/** @typedef {import("../../../shared/types").StaticValue} StaticValue */
 
 /**
  * Strips TypeScript-only wrappers such as `as const` and `satisfies Meta`.

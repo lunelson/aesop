@@ -74,7 +74,7 @@ installs its own dependencies.
   unless `hmrHost`/`hmrPort` are set, Vite picks http2 for HTTPS unless a proxy
   is configured, and Vite opens the browser (honouring `BROWSER`). Aesop's
   routes (`meta.json`, `base` redirects) are a `configureServer` middleware in
-  `lib/cli/vite-plugin/dev-server.js`, which also watches story files.
+  `lib/cli/stories/dev-server.js`, which also watches story files.
 
 ## Babel story parsing and Flow
 
@@ -82,7 +82,7 @@ installs its own dependencies.
   plugin for `.js`/`.jsx`), walked with `@babel/traverse`, and the generated
   story list was built with `@babel/generator` and `@babel/template`.
 - **Now:** stories are parsed with Vite's bundled Oxc parser
-  (`lib/cli/vite-plugin/parse-source.js`) and the virtual module is emitted as
+  (`lib/cli/stories/parse/parse-source.js`) and the virtual module is emitted as
   plain strings. Oxc has no Flow support, so Flow-annotated `.js` stories no
   longer parse; `.js`/`.jsx` are parsed as JSX and `.ts`/`.tsx` as TSX.
   Ladle also enabled Babel's experimental syntax plugins (`doExpressions`,

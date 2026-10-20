@@ -1,9 +1,9 @@
 import type * as React from "react";
 
-import type { Args, ArgTypes, GlobalProvider, SourceHeader } from "../lib/app/exports";
-import type { ClientConfig, ParsedStoriesResult } from "../lib/shared/types";
+import type { Args, ArgTypes, GlobalProvider, SourceHeader } from "../../../app/exports";
+import type { ClientConfig, ParsedStoriesResult } from "../../../shared/types";
 
-// Emitted by lib/cli/vite-plugin/generate/get-generated-list.js.
+// Emitted by get-generated-list.js.
 declare module "virtual:generated-list" {
   export const config: ClientConfig;
   export const errorMessage: string;

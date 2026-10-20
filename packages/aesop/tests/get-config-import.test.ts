@@ -1,6 +1,6 @@
 import { test, expect } from "vite-plus/test";
 
-import getConfigImport from "../lib/cli/vite-plugin/generate/get-config-import.js";
+import getConfigImport from "../lib/cli/stories/generate/get-config-import.js";
 import defaultConfig from "../lib/shared/default-config.js";
 import merge from "../lib/shared/merge.js";
 import type { ClientConfig, Config } from "../lib/shared/types";
