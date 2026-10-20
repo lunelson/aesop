@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 
+import { normalizePath } from "vite";
 import { afterAll, beforeAll, test, expect } from "vite-plus/test";
 
 import { projectReactAlias } from "../lib/cli/vite-base.js";
@@ -29,7 +30,7 @@ test("React and its subpaths resolve to the project's copy, not Aesop's", () => 
     const match = alias.find(({ find }) => (find as RegExp).test(id));
     return match ? id.replace(match.find, match.replacement) : id;
   };
-  const modules = path.resolve(dir, "node_modules");
+  const modules = normalizePath(path.resolve(dir, "node_modules"));
   expect(resolve("react")).toBe(`${modules}/react`);
   expect(resolve("react/jsx-runtime")).toBe(`${modules}/react/jsx-runtime`);
   expect(resolve("react-dom/client")).toBe(`${modules}/react-dom/client`);

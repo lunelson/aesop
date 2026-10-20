@@ -4,7 +4,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 import react from "@vitejs/plugin-react";
-import { mergeConfig } from "vite";
+import { mergeConfig, normalizePath } from "vite";
 
 import debug from "./debug.js";
 import getAppRoot from "./get-app-root.js";
@@ -23,7 +23,7 @@ export const projectReactAlias = (root = process.cwd()) => {
   const projectRequire = createRequire(path.resolve(root, "package.json"));
   return ["react", "react-dom"].flatMap((name) => {
     try {
-      const dir = path.dirname(projectRequire.resolve(`${name}/package.json`));
+      const dir = normalizePath(path.dirname(projectRequire.resolve(`${name}/package.json`)));
       return [{ find: new RegExp(`^${name}(?=/|$)`), replacement: dir }];
     } catch {
       return [];
