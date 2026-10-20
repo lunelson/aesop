@@ -2,6 +2,7 @@ import boxen from "boxen";
 import { createServer, searchForWorkspaceRoot } from "vite";
 
 import debug from "./debug.js";
+import getAppRoot from "./get-app-root.js";
 import resolveOpen from "./resolve-open.js";
 import getBaseViteConfig from "./vite-base.js";
 
@@ -19,7 +20,7 @@ const bundler = async (config, configFolder) => {
       port: config.port,
       hmr,
       fs: {
-        allow: [searchForWorkspaceRoot(process.cwd())],
+        allow: [searchForWorkspaceRoot(process.cwd()), getAppRoot()],
       },
     },
   });

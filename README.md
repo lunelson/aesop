@@ -111,7 +111,7 @@ export default {
 
 | Option                | Default                              | Notes                                                                        |
 | --------------------- | ------------------------------------ | ---------------------------------------------------------------------------- |
-| `stories`             | `"src/**/*.stories.{js,jsx,ts,tsx}"` | Glob or array of globs; `!` negates                                          |
+| `stories`             | `"src/**/*.stories.{js,jsx,ts,tsx}"` | Glob or array of globs; `!` negates; `node_modules` is never searched        |
 | `defaultStory`        | first story                          | Story ID shown at `/`                                                        |
 | `storyOrder`          | alphabetical                         | `(ids) => ids`, or an array of IDs and `*` wildcards                         |
 | `port`                | `61000`                              | Dev server port                                                              |

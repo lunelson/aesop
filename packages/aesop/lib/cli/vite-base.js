@@ -35,8 +35,9 @@ const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig) => {
   debug("Executed from the aesop monorepo: %s", inaesopMonorepo);
 
   // Vite resolves tsconfig `paths` natively unless the user brings
-  // vite-tsconfig-paths.
-  const resolve = { tsconfigPaths: !hasTSConfigPathPlugin };
+  // vite-tsconfig-paths. Stories and the app must share one React, even when
+  // Aesop is linked from outside the project and has its own copy.
+  const resolve = { tsconfigPaths: !hasTSConfigPathPlugin, dedupe: ["react", "react-dom"] };
 
   const storyEntries = (await findStoryFiles(aesopConfig.stories)).map((story) =>
     path.join(process.cwd(), story),

@@ -41,10 +41,11 @@ Story IDs need to be unique.
 };
 
 /**
- * Story file paths relative to the working directory.
+ * Story file paths relative to the working directory, never inside
+ * `node_modules` (where a broad glob would otherwise follow every package).
  * @param {import('../../../shared/types').Config["stories"]} stories
  */
-export const findStoryFiles = (stories) => glob(stories);
+export const findStoryFiles = (stories) => glob(stories, { ignore: ["**/node_modules/**"] });
 
 /**
  * Finds, parses and validates every story file. Throws on parse errors and
