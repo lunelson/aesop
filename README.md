@@ -137,11 +137,11 @@ Your config is deep-merged over them; arrays replace rather than merge.
 
 CLI flags override the config file:
 
-| Command               | Flags                                                                                                                        |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `serve` (alias `dev`) | `-h, --host`, `-p, --port`, `--stories`, `--theme`, `--config`, `--viteConfig`, `--base`, `--mode`, `--noWatch`, `--no-open` |
-| `build`               | `-o, --outDir`, `--stories`, `--theme`, `--config`, `--viteConfig`, `--base`, `--mode`                                       |
-| `preview`             | `-o, --outDir`, `-h, --host`, `-p, --port`, `--config`, `--viteConfig`, `--base`, `--mode`, `--no-open`                      |
+| Command               | Flags                                                                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `serve` (alias `dev`) | `-h, --host`, `-p, --port`, `--stories`, `--theme`, `--config`, `--viteConfig`, `--base`, `--mode`, `--noWatch`, `--open`, `--no-open` |
+| `build`               | `-o, --outDir`, `--stories`, `--theme`, `--config`, `--viteConfig`, `--base`, `--mode`                                                 |
+| `preview`             | `-o, --outDir`, `-h, --host`, `-p, --port`, `--config`, `--viteConfig`, `--base`, `--mode`, `--open`, `--no-open`                      |
 
 `--config` is the config folder (default `.aesop`), `--theme` sets the initial
 theme (`light`, `dark` or `auto`), and `preview`'s `--host`/`--port` set
@@ -165,8 +165,8 @@ Every addon takes `enabled`. The rest of each addon's options:
 `width.options` replaces the default widths rather than merging with them.
 
 Vite config notes: Aesop owns `root`, `configFile`, `server.port` and
-`build.outDir`. Use absolute paths in plugins, because Aesop's Vite root is its
-own package directory. If you add `@vitejs/plugin-react` (or the SWC variant)
+`build.outDir`. Use absolute paths in plugins, because Aesop's Vite root is the
+`lib/app` directory inside its package. If you add `@vitejs/plugin-react` (or the SWC variant)
 yourself, Aesop uses yours instead of its default. `tsconfig` `paths` resolve
 natively.
 

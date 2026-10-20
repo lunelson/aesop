@@ -19,8 +19,9 @@ The repo uses Vite+ (`vp`); docs are in `node_modules/vite-plus/docs`.
 ## Layout and boundaries
 
 - `lib/cli` is Node-side plain JS with JSDoc types (type-checked). It runs
-  Vite with `configFile: false` and the Vite root set to the package directory,
-  so story paths are relative to the user's cwd, never to the root.
+  Vite with `configFile: false` and the Vite root set to `lib/app`, so story
+  paths are relative to the user's cwd, never to the root. The app modules the
+  CLI imports into generated code are named in `lib/cli/get-app-root.js`.
 - `lib/app` is the browser UI, shipped as TSX source and compiled by the user's
   Vite. It reads stories from the `virtual:generated-list` module that
   `lib/cli/stories` generates from parsed story files: `parse/` turns story
