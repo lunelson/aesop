@@ -19,17 +19,19 @@ const StoryFrame = ({
   width,
   story,
   mode,
+  rtl,
 }: {
   children: React.ReactElement;
   active: boolean;
   width: number;
   mode: ModeState;
   story: string;
+  rtl: boolean;
 }) => {
   if ((!active && width === 0) || mode === ModeState.Preview) return children;
   return (
     <Frame title={`Story ${story}`} width={width}>
-      {children}
+      <SynchronizeHead rtl={rtl}>{children}</SynchronizeHead>
     </Frame>
   );
 };
@@ -93,24 +95,20 @@ const Story = ({ globalState, dispatch }: AddonProps) => {
             story={globalState.story}
             width={width}
             mode={globalState.mode}
+            rtl={globalState.rtl}
           >
-            <SynchronizeHead
-              active={(iframeActive || width > 0) && globalState.mode !== ModeState.Preview}
-              rtl={globalState.rtl}
+            <Provider
+              config={config}
+              globalState={globalState}
+              dispatch={dispatch}
+              storyMeta={storyDataMeta}
             >
-              <Provider
-                config={config}
-                globalState={globalState}
-                dispatch={dispatch}
-                storyMeta={storyDataMeta}
-              >
-                {storyData ? (
-                  React.createElement(storyData.component)
-                ) : (
-                  <StoryNotFound activeStory={globalState.story} />
-                )}
-              </Provider>
-            </SynchronizeHead>
+              {storyData ? (
+                React.createElement(storyData.component)
+              ) : (
+                <StoryNotFound activeStory={globalState.story} />
+              )}
+            </Provider>
           </StoryFrame>
           <StoryLoaded story={globalState.story} />
         </>

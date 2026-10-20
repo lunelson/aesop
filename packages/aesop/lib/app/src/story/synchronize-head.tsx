@@ -1,12 +1,12 @@
-// copies the parent's <style>/<link> stylesheets into the iframe as
-// document.head changes, mirrors rules CSS-in-JS writes through the CSSOM,
-// and re-fires hotkey events from the iframe to the parent
+// Rendered inside the story iframe: copies the parent's <style>/<link>
+// stylesheets into the iframe as document.head changes, mirrors rules
+// CSS-in-JS writes through the CSSOM, and re-fires hotkey events from the
+// iframe to the parent
 
 import * as React from "react";
 
 import { useFrame } from "./frame";
 import { redirectKeyup, redirectKeydown } from "./redirect-events";
-const CSS_ATTR = "data-mirrored-css";
 
 /**
  * Keeps a copy of each parent-document stylesheet written through the CSSOM
@@ -19,7 +19,6 @@ function createSheetMirror(iframeDocument: Document) {
     let mirror = mirrors.get(sheet);
     if (!mirror) {
       const tag = iframeDocument.createElement("style");
-      tag.setAttribute(CSS_ATTR, "");
       iframeDocument.head.appendChild(tag);
       mirror = tag.sheet as CSSStyleSheet;
       for (const rule of sheet.cssRules) mirror.insertRule(rule.cssText, mirror.cssRules.length);
@@ -52,26 +51,17 @@ function createSheetMirror(iframeDocument: Document) {
   };
 }
 
-const SynchronizeHead = ({
-  active,
-  children,
-  rtl,
-}: {
-  active: boolean;
-  children: React.ReactNode;
-  rtl: boolean;
-}) => {
-  const { window: storyWindow, document: iframeDocument } = useFrame();
+const SynchronizeHead = ({ children, rtl }: { children: React.ReactNode; rtl: boolean }) => {
+  const { document: iframeDocument } = useFrame();
   const syncHead = () => {
-    if (!storyWindow) return;
-    storyWindow.document.documentElement.setAttribute("dir", rtl ? "rtl" : "ltr");
+    iframeDocument.documentElement.setAttribute("dir", rtl ? "rtl" : "ltr");
     [...(document.head.children as any)].forEach((child) => {
       if (
         child.tagName === "STYLE" ||
         (child.tagName === "LINK" &&
           (child.getAttribute("type") === "text/css" || child.getAttribute("rel") === "stylesheet"))
       ) {
-        const exists = [...(storyWindow.document.head.children as any)].some((el) => {
+        const exists = [...(iframeDocument.head.children as any)].some((el) => {
           if (el.tagName === "LINK") {
             return el.getAttribute("href") === child.getAttribute("href");
           }
@@ -81,13 +71,12 @@ const SynchronizeHead = ({
           return false;
         });
         if (exists) return;
-        storyWindow.document.head.appendChild(child.cloneNode(true)) as HTMLStyleElement;
+        iframeDocument.head.appendChild(child.cloneNode(true)) as HTMLStyleElement;
       }
     });
   };
 
   React.useEffect(() => {
-    if (!active || iframeDocument === document) return;
     const mirror = createSheetMirror(iframeDocument);
     mirror.mirrorExisting();
     const proto = window.CSSStyleSheet.prototype;
@@ -110,27 +99,24 @@ const SynchronizeHead = ({
       proto.insertRule = originalInsertRule;
       proto.deleteRule = originalDeleteRule;
     };
-  }, [active, iframeDocument]);
+  }, [iframeDocument]);
 
   React.useEffect(() => {
-    if (active) {
-      syncHead();
-      iframeDocument?.addEventListener("keydown", redirectKeydown);
-      iframeDocument?.addEventListener("keyup", redirectKeyup);
-      const observer = new MutationObserver(() => syncHead());
-      observer.observe(document.head, {
-        subtree: true,
-        characterData: true,
-        childList: true,
-      });
-      return () => {
-        observer && observer.disconnect();
-        iframeDocument?.removeEventListener("keydown", redirectKeydown);
-        iframeDocument?.removeEventListener("keyup", redirectKeyup);
-      };
-    }
-    return;
-  }, [active, rtl, iframeDocument]);
+    syncHead();
+    iframeDocument.addEventListener("keydown", redirectKeydown);
+    iframeDocument.addEventListener("keyup", redirectKeyup);
+    const observer = new MutationObserver(() => syncHead());
+    observer.observe(document.head, {
+      subtree: true,
+      characterData: true,
+      childList: true,
+    });
+    return () => {
+      observer.disconnect();
+      iframeDocument.removeEventListener("keydown", redirectKeydown);
+      iframeDocument.removeEventListener("keyup", redirectKeyup);
+    };
+  }, [rtl, iframeDocument]);
   return children;
 };
 
