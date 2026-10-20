@@ -1,14 +1,14 @@
 import * as React from "react";
 import { stories, Provider } from "virtual:generated-list";
 
-import type { AddonProps } from "../../shared/types";
-import { ActionType } from "../../shared/types";
-import { ModeState } from "../../shared/types";
-import { resolveMetaWidth } from "./addons/width";
+import type { AddonProps } from "../../../shared/types";
+import { ActionType } from "../../../shared/types";
+import { ModeState } from "../../../shared/types";
+import { resolveMetaWidth } from "../addons/width";
+import config from "../get-config";
+import { Ring } from "../icons";
 import ErrorBoundary from "./error-boundary";
 import { Frame } from "./frame";
-import config from "./get-config";
-import { Ring } from "./icons";
 import { set, reset } from "./mock-date";
 import StoryNotFound from "./story-not-found";
 import SynchronizeHead from "./synchronize-head";

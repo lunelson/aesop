@@ -53,7 +53,7 @@ function aesopPlugin(config, configFolder, mode) {
       // We instrument stories with a simple eventemitter like code so
       // addons can subscribe (story-hmr `watchers`) and re-run on HMR updates
       if (isStoryFile(id.split("?")[0])) {
-        const from = cleanupWindowsPath(path.join(getAppRoot(), "src/story-hmr"));
+        const from = cleanupWindowsPath(path.join(getAppRoot(), "src/story/story-hmr"));
         const watcherImport = `import { storyUpdated } from "${from}";`;
         // if stories are defined through .bind({}) we need to force full reloads since
         // react-refresh can't pick it up

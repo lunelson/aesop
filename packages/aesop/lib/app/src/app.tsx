@@ -26,8 +26,8 @@ import NoStories from "./no-stories";
 import NoStoriesError from "./no-stories-error";
 import reducer from "./reducer";
 import Navigation from "./sidebar/main";
-import Story from "./story";
 import { sortStories } from "./story-order";
+import Story from "./story/story";
 
 const stories = sortStories(Object.keys(unsortedStories), config.storyOrder);
 debug("Stories found", stories);

@@ -7,9 +7,9 @@ import {
   type Args,
   type ArgTypes,
   type ControlState,
-} from "../../shared/types";
-import { getQuery } from "./addons/control";
-import { useAesopContext } from "./context";
+} from "../../../shared/types";
+import { getQuery } from "../addons/control";
+import { useAesopContext } from "../context";
 
 const ArgsProvider = ({
   component,

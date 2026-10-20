@@ -45,7 +45,7 @@ installs its own dependencies.
   when disabled (`lib/cli/empty-module.js`), and an `optimizeDeps` entry.
 - **Kept:** the `axe-playwright` check of our own UI in the `addons` e2e suite.
 - **Plug-in points:** the button list in `addon-panel.tsx`, and the `watchers`
-  in `app/src/story-hmr.ts`, which every module matched by `config.stories`
+  in `app/src/story/story-hmr.ts`, which every module matched by `config.stories`
   notifies on hot update (a11y was the only subscriber). For a heavy optional dependency, load it with
   a lazy `import()` inside the addon, the way a11y loaded `axe-core`.
 

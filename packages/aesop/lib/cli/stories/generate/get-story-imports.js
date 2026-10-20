@@ -10,7 +10,7 @@ const IDENTIFIER = /^[\p{ID_Start}$_][\p{ID_Continue}$\u200C\u200D]*$/u;
  */
 const getStoryImports = (entryData, root) => {
   let storyImports = `import { lazy, createElement, Fragment } from "react";\n`;
-  storyImports += `import composeEnhancers from "/src/compose-enhancers";\n`;
+  storyImports += `import composeEnhancers from "/src/story/compose-enhancers";\n`;
 
   Object.keys(entryData).forEach((entry) => {
     const source = JSON.stringify(cleanupWindowsPath(path.join(root, entry)));

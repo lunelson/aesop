@@ -1,4 +1,4 @@
-import { Code, Link } from "./ui";
+import { Code, Link } from "../ui";
 
 const StoryNotFound = ({ activeStory }: { activeStory: string }) => (
   <div className="aesop-error-content">
