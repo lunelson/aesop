@@ -15,13 +15,15 @@ const loadConfig = async (configFolder) => {
     debug(`No custom config found at ${configPath}.`);
     return merge(defaultConfig);
   }
-  /** @type {import('../shared/types').UserConfig} */
-  let config;
+  /** @type {{ default?: import('../shared/types').UserConfig }} */
+  let module;
   try {
-    config = (await import(pathToFileURL(configPath).href)).default ?? {};
+    module = await import(pathToFileURL(configPath).href);
   } catch (error) {
     throw new Error(`Failed to load ${configPath}`, { cause: error });
   }
+  if (!module.default) throw new Error(`${configPath} has no default export`);
+  const config = module.default;
   debug(`Custom config found: ${JSON.stringify(config, null, "  ")}`);
   const mergedConfig = merge(defaultConfig, config);
   if (config.addons?.width?.options) {

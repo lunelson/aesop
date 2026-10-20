@@ -91,7 +91,7 @@ const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig) => {
     },
     // Story-format plugins (e.g. the removed MDX plugin, see CUTS.md) go here.
     plugins: [
-      aesopPlugin(aesopConfig, configFolder, viteConfig.mode || ""),
+      aesopPlugin(aesopConfig, configFolder),
       devServerPlugin(aesopConfig),
       !hasReactPlugin && !hasReactSwcPlugin && react(),
     ],

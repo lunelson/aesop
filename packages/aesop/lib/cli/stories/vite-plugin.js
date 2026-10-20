@@ -18,11 +18,11 @@ const printError = (message) => console.error("\x1b[31m%s", message);
 /**
  * @param config {import("../../shared/types").Config}
  * @param configFolder {string}
- * @param mode {string}
  * @returns {import("vite").Plugin}
  */
-function aesopPlugin(config, configFolder, mode) {
+function aesopPlugin(config, configFolder) {
   const headHtmlPath = path.join(configFolder, "head.html");
+  let isBuild = false;
   const storyGlobs = Array.isArray(config.stories) ? config.stories : [config.stories];
   const isStoryFile = createFilter(
     storyGlobs.filter((glob) => !glob.startsWith("!")),
@@ -31,6 +31,9 @@ function aesopPlugin(config, configFolder, mode) {
   );
   return {
     name: "aesop:core",
+    configResolved(resolved) {
+      isBuild = resolved.command === "build";
+    },
     resolveId(id) {
       if (id === GENERATED_LIST_ID) {
         return RESOLVED_GENERATED_LIST_ID;
@@ -85,7 +88,7 @@ function aesopPlugin(config, configFolder, mode) {
           printError("\nStory discovering failed:\n");
           printError(e);
           printError("\nMore info: https://github.com/lunelson/aesop#story-format");
-          if (mode === "production") throw e;
+          if (isBuild) throw e;
           return getErrorList(e instanceof Error ? e.message : String(e), config);
         }
       }
