@@ -2,10 +2,9 @@ import fs from "fs";
 import path from "path";
 
 import debugFactory from "debug";
-import { createFilter } from "vite";
+import { normalizePath } from "vite";
 
-import getAppRoot from "../get-app-root.js";
-import cleanupWindowsPath from "./generate/cleanup-windows-path.js";
+import getAppRoot, { appModules } from "../get-app-root.js";
 import { GENERATED_LIST_ID, RESOLVED_GENERATED_LIST_ID } from "./generate/generated-list-id.js";
 import getGeneratedList, { getErrorList } from "./generate/get-generated-list.js";
 import { discoverStories } from "./parse/get-entry-data.js";
@@ -23,12 +22,8 @@ const printError = (message) => console.error("\x1b[31m%s", message);
 function aesopPlugin(config, configFolder) {
   const headHtmlPath = path.join(configFolder, "head.html");
   let isBuild = false;
-  const storyGlobs = Array.isArray(config.stories) ? config.stories : [config.stories];
-  const isStoryFile = createFilter(
-    storyGlobs.filter((glob) => !glob.startsWith("!")),
-    storyGlobs.filter((glob) => glob.startsWith("!")).map((glob) => glob.slice(1)),
-    { resolve: process.cwd() },
-  );
+  /** @type {Set<string>} module IDs of the story files the last discovery found */
+  let storyFiles = new Set();
   return {
     name: "aesop:core",
     configResolved(resolved) {
@@ -55,8 +50,8 @@ function aesopPlugin(config, configFolder) {
     async transform(code, id) {
       // We instrument stories with a simple eventemitter like code so
       // addons can subscribe (story-hmr `watchers`) and re-run on HMR updates
-      if (isStoryFile(id.split("?")[0])) {
-        const from = cleanupWindowsPath(path.join(getAppRoot(), "src/story/story-hmr"));
+      if (storyFiles.has(id.split("?")[0])) {
+        const from = normalizePath(path.join(getAppRoot(), appModules.storyHmr));
         const watcherImport = `import { storyUpdated } from "${from}";`;
         // if stories are defined through .bind({}) we need to force full reloads since
         // react-refresh can't pick it up
@@ -83,7 +78,13 @@ function aesopPlugin(config, configFolder) {
         debug(`transforming: ${id}`);
         try {
           debug("Initial generation of the list");
-          return getGeneratedList(await discoverStories(config.stories), configFolder, config);
+          const entryData = await discoverStories(config.stories);
+          storyFiles = new Set(
+            Object.values(entryData).map(({ sourcePath }) =>
+              normalizePath(path.resolve(sourcePath)),
+            ),
+          );
+          return getGeneratedList(entryData, configFolder, config);
         } catch (e) {
           printError("\nStory discovering failed:\n");
           printError(e);

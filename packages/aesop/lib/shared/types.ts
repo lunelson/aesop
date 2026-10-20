@@ -307,6 +307,8 @@ export type StoryEntry = {
 };
 export type ParsedStoriesResult = {
   entry: string;
+  /** `entry` joined to the directory it was read from, with forward slashes. */
+  sourcePath: string;
   stories: StoryEntry[];
   exportDefaultProps: {
     title?: string;

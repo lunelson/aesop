@@ -10,6 +10,7 @@ exports[`Capital letters in story names converted into delimiters 1`] = `
   "fileId": "capitalization",
   "namedExportToMeta": {},
   "namedExportToStoryName": {},
+  "sourcePath": "packages/aesop/tests/fixtures/capitalization.stories.tsx",
   "stories": [
     {
       "componentName": "capitalization$$big$barking$dog",
@@ -51,6 +52,7 @@ exports[`Capital letters in the filename converted into delimiters 1`] = `
   "fileId": "filenameCapitalization",
   "namedExportToMeta": {},
   "namedExportToStoryName": {},
+  "sourcePath": "packages/aesop/tests/fixtures/filenameCapitalization.stories.tsx",
   "stories": [
     {
       "componentName": "filename$capitalization$$test",
@@ -81,6 +83,7 @@ exports[`Default title is used instead of the file name 1`] = `
   "fileId": "default-title",
   "namedExportToMeta": {},
   "namedExportToStoryName": {},
+  "sourcePath": "packages/aesop/tests/fixtures/default-title.stories.tsx",
   "stories": [
     {
       "componentName": "title$$cat",
@@ -134,6 +137,7 @@ exports[`Extract and merge story meta 1`] = `
     },
   },
   "namedExportToStoryName": {},
+  "sourcePath": "packages/aesop/tests/fixtures/story-meta.stories.tsx",
   "stories": [
     {
       "componentName": "title$$cat",
@@ -224,6 +228,7 @@ exports[`Extract default meta 1`] = `
   "fileId": "default-meta",
   "namedExportToMeta": {},
   "namedExportToStoryName": {},
+  "sourcePath": "packages/aesop/tests/fixtures/default-meta.stories.tsx",
   "stories": [
     {
       "componentName": "title$$cat",
@@ -272,6 +277,7 @@ exports[`Single file with two stories 1`] = `
   "fileId": "animals",
   "namedExportToMeta": {},
   "namedExportToStoryName": {},
+  "sourcePath": "packages/aesop/tests/fixtures/animals.stories.tsx",
   "stories": [
     {
       "componentName": "animals$$cat",
@@ -316,6 +322,7 @@ exports[`Story name replaces named export as a story name 1`] = `
     "CapitalReplaced": "Champs Élysées",
     "Cat": "Doggo",
   },
+  "sourcePath": "packages/aesop/tests/fixtures/storyname.stories.tsx",
   "stories": [
     {
       "componentName": "storyname$$capital$city",
@@ -376,6 +383,7 @@ exports[`Turn file name delimiters into spaces and levels correctly 1`] = `
   "fileId": "our-animals--mammals",
   "namedExportToMeta": {},
   "namedExportToStoryName": {},
+  "sourcePath": "packages/aesop/tests/fixtures/our-animals--mammals.stories.tsx",
   "stories": [
     {
       "componentName": "our$animals$$mammals$$cat",

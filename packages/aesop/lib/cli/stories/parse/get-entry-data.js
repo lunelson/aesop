@@ -3,6 +3,7 @@ import path from "path";
 
 import debugFactory from "debug";
 import { glob } from "tinyglobby";
+import { normalizePath } from "vite";
 
 import { getFileId } from "../../../shared/story-id.js";
 import getDefaultExport from "./get-default-export.js";
@@ -41,14 +42,14 @@ Story IDs need to be unique.
 
 /**
  * Story file paths relative to the working directory.
- * @param {string | string[]} stories
+ * @param {import('../../../shared/types').Config["stories"]} stories
  */
 export const findStoryFiles = (stories) => glob(stories);
 
 /**
  * Finds, parses and validates every story file. Throws on parse errors and
  * duplicate story IDs.
- * @param {string | string[]} stories
+ * @param {import('../../../shared/types').Config["stories"]} stories
  */
 export const discoverStories = async (stories) => {
   const entryData = await getEntryData(await findStoryFiles(stories));
@@ -75,15 +76,17 @@ export const getEntryData = async (entries, root = process.cwd()) => {
 
 /**
  * @param {string} entry story file path relative to `root`
- * @param {string} [root]
+ * @param {string} root
  */
-export const getSingleEntry = async (entry, root = process.cwd()) => {
+export const getSingleEntry = async (entry, root) => {
+  const sourcePath = normalizePath(path.join(root, entry));
   // fs.promises.readFile is much slower and we don't mind hogging
   // the whole CPU core since this is blocking everything else
-  const code = fs.readFileSync(path.join(root, entry), "utf8");
+  const code = fs.readFileSync(sourcePath, "utf8");
   /** @type {import('../../../shared/types').ParsedStoriesResult} */
   const result = {
     entry,
+    sourcePath,
     stories: [],
     exportDefaultProps: { title: undefined, meta: undefined },
     namedExportToMeta: {},

@@ -22,7 +22,7 @@ export const toClientConfig = ({
  */
 const functionExpression = (fn) => {
   const source = fn.toString();
-  return /^(async\s+)?(function\b|\(|[\w$]+\s*=>)/.test(source)
+  return /^(function\b|\(|[\w$]+\s*=>)/.test(source)
     ? `(${source})`
     : `Object.values({ ${source} })[0]`;
 };

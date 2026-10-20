@@ -3,6 +3,7 @@ import type { ParsedStoriesResult } from "../../lib/shared/types";
 
 export const getOutput = (input: Partial<ParsedStoriesResult>): ParsedStoriesResult => ({
   entry: "file.js",
+  sourcePath: "file.js",
   stories: [],
   namedExportToMeta: {},
   namedExportToStoryName: {},

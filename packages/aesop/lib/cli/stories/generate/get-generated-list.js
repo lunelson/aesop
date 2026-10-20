@@ -10,10 +10,9 @@ import getStorySource from "./get-story-source.js";
  * @param entryData {import('../../../shared/types').EntryData}
  * @param configFolder {string}
  * @param config {import("../../../shared/types").Config}
- * @param [root] {string} directory the entry paths are relative to
  */
-const getGeneratedList = (entryData, configFolder, config, root = process.cwd()) => `
-${getStoryImports(entryData, root)}
+const getGeneratedList = (entryData, configFolder, config) => `
+${getStoryImports(entryData)}
 ${getStoryList(entryData)}
 ${getConfigImport(config)}
 ${getComponentsImport(configFolder)}
