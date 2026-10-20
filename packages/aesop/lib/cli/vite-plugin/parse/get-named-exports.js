@@ -1,5 +1,10 @@
 import merge from "../../../shared/merge.js";
-import { getEncodedStoryName, storyDelimiter, titleToFileId, kebabCase } from "../naming-utils.js";
+import {
+  getEncodedStoryName,
+  titleToFileId,
+  kebabCase,
+  toStoryId,
+} from "../../../shared/story-id.js";
 import { exportedName } from "../static-value.js";
 
 const TYPE_ONLY_DECLARATIONS = new Set(["TSTypeAliasDeclaration", "TSInterfaceDeclaration"]);
@@ -41,9 +46,7 @@ const getNamedExports = (
     const storyName = namedExportToStoryName[namedExport]
       ? namedExportToStoryName[namedExport]
       : namedExport;
-    const storyId = `${kebabCase(
-      storyNamespace,
-    )}${storyDelimiter}${storyDelimiter}${kebabCase(storyName)}`;
+    const storyId = toStoryId(storyNamespace, storyName);
     // attach default meta to each story
     if (exportDefaultProps && exportDefaultProps.meta) {
       storyParams[storyId] = exportDefaultProps;

@@ -1,4 +1,43 @@
+import { levelName, storyIdLevels } from "../../../shared/story-id";
 import type { StoryTree, StoryTreeItem } from "../../../shared/types";
+
+export const getStoryTree = (stories: string[], selectedStory: string, allExpanded?: boolean) => {
+  const tree: StoryTree = [];
+  const addIntoTree = (_tree: StoryTree, parts: string[], selectedParts: string[], id: string) => {
+    const first = parts.shift();
+    let isExpanded = allExpanded ? true : false;
+    let passSelectedParts: string[] = [];
+    if (selectedParts[0] === first) {
+      passSelectedParts = selectedParts.slice(1);
+      isExpanded = true;
+    }
+    const itemIndex = _tree.findIndex((item) => item.subId === first);
+    if (!first) return;
+    if (itemIndex === -1) {
+      _tree.push({
+        id: `${id}${first}`,
+        subId: first,
+        name: levelName(first),
+        isLinkable: parts.length === 0,
+        isExpanded,
+        isFocused: false,
+        children: [],
+      });
+    }
+    addIntoTree(
+      _tree[itemIndex > -1 ? itemIndex : _tree.length - 1].children,
+      parts,
+      passSelectedParts,
+      `${id}${first}--`,
+    );
+  };
+  const selectedStoryPath = selectedStory ? storyIdLevels(selectedStory) : [];
+  stories.forEach((story) => {
+    addIntoTree(tree, storyIdLevels(story), selectedStoryPath, "");
+  });
+
+  return tree;
+};
 
 export const walkTree = (
   _tree: StoryTree,

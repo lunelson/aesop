@@ -1,6 +1,6 @@
 import { test, expect } from "vite-plus/test";
 
-import { getFileId, kebabCase } from "../lib/cli/vite-plugin/naming-utils.js";
+import { getFileId, kebabCase, storyIdToMeta, storyIdToTitle } from "../lib/shared/story-id.js";
 
 test("kebabCase", () => {
   expect(kebabCase("ChampsÉlysées")).toBe("champs-élysées");
@@ -17,4 +17,13 @@ test("getFileId is the filename up to the first dot, whatever the story suffix",
   expect(getFileId("src/button.stories.tsx")).toBe("button");
   expect(getFileId("src/hello.show.tsx")).toBe("hello");
   expect(getFileId("src/widget.v2.stories.tsx")).toBe("widget");
+});
+
+test("storyIdToMeta and storyIdToTitle read levels from the ID", () => {
+  expect(storyIdToMeta("our-animals--mammals--big-dog")).toEqual({
+    name: "Big dog",
+    levels: ["Our animals", "Mammals"],
+  });
+  expect(storyIdToTitle("our-animals--big-dog")).toBe("Big dog - Our animals");
+  expect(storyIdToTitle("")).toBe("");
 });

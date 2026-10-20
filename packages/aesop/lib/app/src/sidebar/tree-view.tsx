@@ -6,7 +6,6 @@ import type { StoryTree, StoryTreeItem, UpdateStory } from "../../../shared/type
 import config from "../get-config";
 import { getHref } from "../history";
 import { Page, Down } from "../icons";
-import { getStoryTree } from "../story-name";
 import {
   getEndId,
   getFirstChildId,
@@ -16,6 +15,7 @@ import {
   getParentId,
   getPrevId,
   toggleIsExpanded,
+  getStoryTree,
 } from "./utils";
 
 type TreeItemRefs = {

@@ -9,6 +9,12 @@ import config from "./get-config";
 export const history = createBrowserHistory();
 export { Action } from "history";
 
+export const getQueryStory = (locationSearch: string, defaultStory: string) =>
+  (queryString.parse(locationSearch).story as string) || defaultStory;
+
+export const isQueryStorySet = (locationSearch: string) =>
+  !!queryString.parse(locationSearch).story;
+
 export const resetParams = () => {
   history.push(getHref({}));
 };

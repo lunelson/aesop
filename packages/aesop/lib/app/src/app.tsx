@@ -2,6 +2,7 @@ import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 import { stories as unsortedStories, errorMessage } from "virtual:generated-list";
 
+import { storyIdToTitle } from "../../shared/story-id";
 import { ModeState, GlobalState, ActionType, ControlState } from "../../shared/types";
 import AddonPanel from "./addon-panel";
 import { getQuery as getQueryControl } from "./addons/control";
@@ -13,13 +14,20 @@ import { getQuery as getQueryWidth } from "./addons/width";
 import { Context } from "./context";
 import debug from "./debug";
 import config from "./get-config";
-import { modifyParams, history, Action, resetParams } from "./history";
+import {
+  modifyParams,
+  history,
+  Action,
+  resetParams,
+  getQueryStory,
+  isQueryStorySet,
+} from "./history";
 import NoStories from "./no-stories";
 import NoStoriesError from "./no-stories-error";
 import reducer from "./reducer";
 import Navigation from "./sidebar/main";
 import Story from "./story";
-import { getQueryStory, storyIdToTitle, isQueryStorySet, sortStories } from "./story-name";
+import { sortStories } from "./story-order";
 
 const stories = sortStories(Object.keys(unsortedStories), config.storyOrder);
 debug("Stories found", stories);

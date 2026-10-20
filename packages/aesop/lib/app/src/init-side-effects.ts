@@ -1,9 +1,10 @@
+import { storyIdToTitle } from "../../shared/story-id";
 import { ThemeState } from "../../shared/types";
 import { getQuery as getQueryTheme } from "./addons/theme";
 // a separate non-react script, to ensure this is executed asap
 import debug from "./debug";
 import config from "./get-config";
-import { storyIdToTitle, getQueryStory } from "./story-name";
+import { getQueryStory } from "./history";
 
 const title = storyIdToTitle(getQueryStory(location.search, config.defaultStory));
 debug(`Initial document.title: ${title}`);

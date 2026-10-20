@@ -1,6 +1,6 @@
 import { test, expect, describe } from "vite-plus/test";
 
-import { sortStories } from "../lib/app/src/story-name";
+import { sortStories } from "../lib/app/src/story-order";
 
 const identity = (s: string[]) => s;
 

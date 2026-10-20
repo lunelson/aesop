@@ -4,7 +4,7 @@ import path from "path";
 import debugFactory from "debug";
 import { glob } from "tinyglobby";
 
-import { getFileId } from "../naming-utils.js";
+import { getFileId } from "../../../shared/story-id.js";
 import parseSource from "../parse-source.js";
 import { detectDuplicateStoryNames, IMPORT_ROOT } from "../utils.js";
 import getDefaultExport from "./get-default-export.js";
