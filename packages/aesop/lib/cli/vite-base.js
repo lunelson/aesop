@@ -1,4 +1,5 @@
 import fs from "fs";
+import { createRequire } from "module";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -11,6 +12,24 @@ import getUserViteConfig from "./get-user-vite-config.js";
 import devServerPlugin from "./stories/dev-server.js";
 import { findStoryFiles } from "./stories/parse/get-entry-data.js";
 import aesopPlugin from "./stories/vite-plugin.js";
+
+/**
+ * Stories and the app must share the project's React, even when Aesop is
+ * linked from outside the project and has its own copy (possibly another major).
+ * @param root {string}
+ * @returns {import('vite').Alias[]}
+ */
+export const projectReactAlias = (root = process.cwd()) => {
+  const projectRequire = createRequire(path.resolve(root, "package.json"));
+  return ["react", "react-dom"].flatMap((name) => {
+    try {
+      const dir = path.dirname(projectRequire.resolve(`${name}/package.json`));
+      return [{ find: new RegExp(`^${name}(?=/|$)`), replacement: dir }];
+    } catch {
+      return [];
+    }
+  });
+};
 
 /**
  * @param aesopConfig {import("../shared/types").Config}
@@ -35,9 +54,8 @@ const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig) => {
   debug("Executed from the aesop monorepo: %s", inaesopMonorepo);
 
   // Vite resolves tsconfig `paths` natively unless the user brings
-  // vite-tsconfig-paths. Stories and the app must share one React, even when
-  // Aesop is linked from outside the project and has its own copy.
-  const resolve = { tsconfigPaths: !hasTSConfigPathPlugin, dedupe: ["react", "react-dom"] };
+  // vite-tsconfig-paths.
+  const resolve = { tsconfigPaths: !hasTSConfigPathPlugin, alias: projectReactAlias() };
 
   const storyEntries = (await findStoryFiles(aesopConfig.stories)).map((story) =>
     path.join(process.cwd(), story),
