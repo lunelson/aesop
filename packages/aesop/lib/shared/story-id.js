@@ -1,8 +1,8 @@
 // Story IDs are kebab-case levels joined by "--", e.g. `our-animals--mammals--dog`:
 // the file ID (or default title) levels, then the story name.
 
-export const storyDelimiter = "-";
-export const storyEncodeDelimiter = "$";
+const storyDelimiter = "-";
+const storyEncodeDelimiter = "$";
 const levelSeparator = `${storyDelimiter}${storyDelimiter}`;
 
 // BUT preserving delimiters --
@@ -21,7 +21,7 @@ export const kebabCase = (str) => {
     .trim()
     .split(wordSeparators)
     .join("-")
-    .toLocaleLowerCase();
+    .toLowerCase();
 };
 
 /**
@@ -29,7 +29,7 @@ export const kebabCase = (str) => {
  */
 export const titleToFileId = (title) =>
   title
-    .toLocaleLowerCase()
+    .toLowerCase()
     .replace(/\s*\/\s*/g, levelSeparator)
     .replace(/\s+/g, storyDelimiter);
 
@@ -42,22 +42,30 @@ export const getFileId = (filename) => {
 };
 
 /**
+ * @param {string[]} levels
+ */
+export const levelsToStoryId = (levels) => levels.join(levelSeparator);
+
+/**
  * @param {string} namespace file ID or default title
  * @param {string} storyName
  */
 export const toStoryId = (namespace, storyName) =>
-  `${kebabCase(namespace)}${levelSeparator}${kebabCase(storyName)}`;
+  levelsToStoryId([kebabCase(namespace), kebabCase(storyName)]);
 
 /**
- * Identifier the generated module uses for a story's component.
- * @param {string} fileId
- * @param {string} namedExport
+ * Identifier the generated module uses for a story's component:
+ * `our-animals--dog` -> `our$animals$$dog`.
+ * @param {string} storyId
  */
-export const getEncodedStoryName = (fileId, namedExport) => {
-  return `${fileId}${storyEncodeDelimiter}${storyEncodeDelimiter}${namedExport}`
-    .toLocaleLowerCase()
-    .replace(new RegExp(storyDelimiter, "g"), storyEncodeDelimiter);
-};
+export const storyIdToComponentName = (storyId) =>
+  storyId.replaceAll(storyDelimiter, storyEncodeDelimiter);
+
+/**
+ * A story ID, ID prefix or search typed by a user, e.g. in `storyOrder`.
+ * @param {string} storyId
+ */
+export const normalizeStoryId = (storyId) => storyId.toLowerCase().replace(/\s+/g, storyDelimiter);
 
 /**
  * @param {string} storyId

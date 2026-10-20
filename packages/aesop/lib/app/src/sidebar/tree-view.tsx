@@ -2,6 +2,7 @@ import cx from "classnames";
 import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 
+import { storyIdLevels } from "../../../shared/story-id";
 import type { StoryTree, StoryTreeItem, UpdateStory } from "../../../shared/types";
 import config from "../get-config";
 import { getHref } from "../history";
@@ -17,6 +18,9 @@ import {
   toggleIsExpanded,
   getStoryTree,
 } from "./utils";
+
+/** The level above the story name: the component the story belongs to. */
+const componentOf = (storyId: string) => storyIdLevels(storyId).at(-2);
 
 type TreeItemRefs = {
   current: { [key: string]: HTMLElement | null };
@@ -83,11 +87,9 @@ const TreeView = ({
     config.hotkeys.nextComponent,
     () => {
       const currentIndex = stories.findIndex((s) => s === story);
-      const storyParts = stories[currentIndex].split("--");
-      const componentPart = storyParts[storyParts.length - 2];
+      const componentPart = componentOf(stories[currentIndex]);
       for (let i = currentIndex + 1; i < stories.length; i++) {
-        const parts = stories[i].split("--");
-        if (parts[parts.length - 2] !== componentPart) {
+        if (componentOf(stories[i]) !== componentPart) {
           hotkeyStoryTransition(stories[i]);
           return;
         }
@@ -99,15 +101,11 @@ const TreeView = ({
     config.hotkeys.previousComponent,
     () => {
       const currentIndex = stories.findIndex((s) => s === story);
-      const storyParts = stories[currentIndex].split("--");
-      const componentPart = storyParts[storyParts.length - 2];
+      const componentPart = componentOf(stories[currentIndex]);
       for (let i = currentIndex - 1; i >= 0; i--) {
-        const parts = stories[i].split("--");
-        const prevParts = i > 0 ? stories[i - 1].split("--") : ["", ""];
-        if (
-          parts[parts.length - 2] !== componentPart &&
-          prevParts[prevParts.length - 2] !== parts[parts.length - 2]
-        ) {
+        const part = componentOf(stories[i]);
+        const prevPart = i > 0 ? componentOf(stories[i - 1]) : "";
+        if (part !== componentPart && prevPart !== part) {
           hotkeyStoryTransition(stories[i]);
           return;
         }

@@ -2,6 +2,7 @@ import cx from "classnames";
 import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 
+import { normalizeStoryId } from "../../../shared/story-id";
 import type { UpdateStory } from "../../../shared/types";
 import config from "../get-config";
 import { getSettings, updateSettings } from "../local-storage";
@@ -85,7 +86,7 @@ const Main = ({
     preventDefault: true,
     enabled: hotkeys,
   });
-  const canonicalSearch = search.toLocaleLowerCase().replace(new RegExp("\\s+", "g"), "-");
+  const canonicalSearch = normalizeStoryId(search);
 
   const filteredStories = stories.filter((story) => story.includes(canonicalSearch));
 

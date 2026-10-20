@@ -1,4 +1,4 @@
-import { storyIdLevels } from "../../shared/story-id";
+import { normalizeStoryId, storyIdLevels } from "../../shared/story-id";
 import type { StoryOrder } from "../../shared/types";
 
 // alphabetically sort stories but prefering "folders" over leaf nodes
@@ -29,7 +29,7 @@ export const sortStories = (stories: string[], storyOrder: StoryOrder) => {
   const configSort = Array.isArray(storyOrder) ? storyOrder : storyOrder(initialSort);
   const finalSort = new Set<string>();
   configSort.forEach((storyOrig) => {
-    const story = storyOrig.toLowerCase();
+    const story = normalizeStoryId(storyOrig);
     if (story.includes("*")) {
       const prefix = story.split("*")[0];
       initialSort.forEach((s) => {

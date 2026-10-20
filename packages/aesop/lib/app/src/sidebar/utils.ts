@@ -1,9 +1,14 @@
-import { levelName, storyIdLevels } from "../../../shared/story-id";
+import { levelName, levelsToStoryId, storyIdLevels } from "../../../shared/story-id";
 import type { StoryTree, StoryTreeItem } from "../../../shared/types";
 
 export const getStoryTree = (stories: string[], selectedStory: string, allExpanded?: boolean) => {
   const tree: StoryTree = [];
-  const addIntoTree = (_tree: StoryTree, parts: string[], selectedParts: string[], id: string) => {
+  const addIntoTree = (
+    _tree: StoryTree,
+    parts: string[],
+    selectedParts: string[],
+    parentLevels: string[],
+  ) => {
     const first = parts.shift();
     let isExpanded = allExpanded ? true : false;
     let passSelectedParts: string[] = [];
@@ -13,9 +18,10 @@ export const getStoryTree = (stories: string[], selectedStory: string, allExpand
     }
     const itemIndex = _tree.findIndex((item) => item.subId === first);
     if (!first) return;
+    const levels = [...parentLevels, first];
     if (itemIndex === -1) {
       _tree.push({
-        id: `${id}${first}`,
+        id: levelsToStoryId(levels),
         subId: first,
         name: levelName(first),
         isLinkable: parts.length === 0,
@@ -28,12 +34,12 @@ export const getStoryTree = (stories: string[], selectedStory: string, allExpand
       _tree[itemIndex > -1 ? itemIndex : _tree.length - 1].children,
       parts,
       passSelectedParts,
-      `${id}${first}--`,
+      levels,
     );
   };
   const selectedStoryPath = selectedStory ? storyIdLevels(selectedStory) : [];
   stories.forEach((story) => {
-    addIntoTree(tree, storyIdLevels(story), selectedStoryPath, "");
+    addIntoTree(tree, storyIdLevels(story), selectedStoryPath, []);
   });
 
   return tree;

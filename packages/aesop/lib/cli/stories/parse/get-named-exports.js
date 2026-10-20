@@ -1,10 +1,5 @@
 import merge from "../../../shared/merge.js";
-import {
-  getEncodedStoryName,
-  titleToFileId,
-  kebabCase,
-  toStoryId,
-} from "../../../shared/story-id.js";
+import { storyIdToComponentName, titleToFileId, toStoryId } from "../../../shared/story-id.js";
 import { exportedName } from "./static-value.js";
 
 const TYPE_ONLY_DECLARATIONS = new Set(["TSTypeAliasDeclaration", "TSInterfaceDeclaration"]);
@@ -33,12 +28,6 @@ const getNamedExports = (
    * @returns {import('../../../shared/types').StoryEntry} result
    */
   const namedExportToStory = (namedExportDeclaration, namedExport) => {
-    if (namedExport.includes("__")) {
-      throw new Error(
-        `Story named ${namedExport} can't contain "__". It's reserved for internal encoding. Please rename this export.`,
-      );
-    }
-
     let storyNamespace = fileId;
     if (exportDefaultProps && exportDefaultProps.title) {
       storyNamespace = titleToFileId(exportDefaultProps.title);
@@ -57,10 +46,9 @@ const getNamedExports = (
         meta: namedExportToMeta[namedExport],
       });
     }
-    const componentName = getEncodedStoryName(kebabCase(storyNamespace), kebabCase(storyName));
     const story = {
       storyId,
-      componentName,
+      componentName: storyIdToComponentName(storyId),
       namedExport,
       locStart: lineAt(namedExportDeclaration.start),
       locEnd: lineAt(namedExportDeclaration.end),
