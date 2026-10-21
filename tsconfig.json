@@ -38,7 +38,7 @@
     "e2e/*/.aesop/*",
     "e2e/*/src/*",
     "e2e/*/tests/*",
-    "type-tests/*"
+    "packages/*/tests/types/*"
   ],
   "exclude": ["packages/example/src/button.stories.js"]
 }

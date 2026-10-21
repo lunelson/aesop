@@ -3,6 +3,5 @@
 
 set -eo pipefail
 
-vp run @lunelson/aesop#types
 cd packages/aesop
 vp pm publish --no-git-checks "$@"

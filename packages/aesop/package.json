@@ -57,6 +57,7 @@
   },
   "scripts": {
     "cli": "node ./lib/cli/cli.js",
+    "prepack": "pnpm run types",
     "serve": "node ./lib/cli/cli.js serve",
     "types": "rm -rf typings-for-build && tsc -p tsconfig.typesoutput.json"
   },

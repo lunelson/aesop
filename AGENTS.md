@@ -8,7 +8,9 @@ fixtures, one per feature area.
 
 The repo uses Vite+ (`vp`); docs are in `node_modules/vite-plus/docs`.
 
-1. `vp check --fix` — format, lint and type check. Fix what it reports.
+1. `vp check --fix` — format, lint and type check. Fix what it reports. This
+   also checks `packages/aesop/tests/types/*.types.tsx`: compile-time-only
+   tests that are never run, using `@ts-expect-error` to assert bad usage fails.
 2. `vp test` — unit tests in `packages/aesop/tests`. `vp test -u` rewrites
    codegen snapshots; read the snapshot diff before accepting it.
 3. `CI=1 vp run e2e` — builds, then runs every fixture's suite in dev and prod
@@ -41,7 +43,8 @@ back in. Add an entry when removing a feature; start there when restoring one.
 
 ## Releases
 
-`./release.sh` publishes to npm. Run it only when the user asks. It emits
-declarations into `packages/aesop/typings-for-build`, and `publishConfig` in
+`./release.sh` publishes to npm. Run it only when the user asks. The package's
+`prepack` script emits declarations into `packages/aesop/typings-for-build`
+whenever it is packed or published, and `publishConfig` in
 `packages/aesop/package.json` points the published types there; check the
 result with `vp pm pack`.

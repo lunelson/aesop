@@ -1,4 +1,4 @@
-import type { Story, StoryDecorator } from "../packages/aesop/lib/app/exports";
+import type { Story, StoryDecorator } from "../../lib/app/exports";
 
 type FooProps = {
   foo: string;
