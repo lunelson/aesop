@@ -3,6 +3,7 @@ import { args, argTypes } from "virtual:generated-list";
 
 import type { Story, StoryDecorator, StoryDefault, StoryParameters } from "../../../shared/types";
 import { useAesopContext } from "../context";
+import config from "../get-config";
 import ArgsProvider from "./args-provider";
 
 type StoryModule = { default?: StoryDefault } & { [namedExport: string]: Story };
@@ -22,6 +23,7 @@ export default function composeEnhancers(module: StoryModule, storyName: string)
       ...(module[storyName].argTypes ? module[storyName].argTypes : {}),
     },
     component: module[storyName],
+    defaultStory: config.defaultStory,
   };
   if (module[storyName] && Array.isArray(module[storyName].decorators)) {
     decorators = [...decorators, ...module[storyName].decorators];

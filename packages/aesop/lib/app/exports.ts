@@ -34,18 +34,21 @@ export { useAesopContext, ActionType, ThemeState, ModeState };
 export type ControlType = ArgControlType;
 
 export const linkTo = (value: string) => {
-  const dispatch = (window as any).aesopDispatch as React.Dispatch<GlobalAction>;
-  return () => dispatch({ type: ActionType.UpdateStory, value });
+  return () => {
+    const dispatch = (window as any).aesopDispatch as React.Dispatch<GlobalAction>;
+    dispatch({ type: ActionType.UpdateStory, value });
+  };
 };
 
 export const action = (name: string) => {
-  const dispatch = (window as any).aesopDispatch as React.Dispatch<GlobalAction>;
-  return (event?: any) =>
+  return (event?: any) => {
+    const dispatch = (window as any).aesopDispatch as React.Dispatch<GlobalAction>;
     dispatch({
       type: ActionType.UpdateAction,
       value: { name, event },
       clear: false,
     });
+  };
 };
 
 export type MetaJson = BaseMetaJson<Meta>;

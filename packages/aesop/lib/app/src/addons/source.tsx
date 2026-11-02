@@ -1,6 +1,5 @@
 import type { Language } from "prism-react-renderer";
 import { Highlight } from "prism-react-renderer";
-import queryString from "query-string";
 import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 import { stories, storySource, StorySourceHeader } from "virtual:generated-list";
@@ -9,13 +8,6 @@ import { ActionType, AddonProps, GlobalState } from "../../../shared/types";
 import config from "../get-config";
 import { Source } from "../icons";
 import { Modal } from "../ui";
-
-export const getQuery = (locationSearch: string) => {
-  const urlVal = queryString.parse(locationSearch).source;
-  if (urlVal === "true") return true;
-  if (urlVal === "false") return false;
-  return config.addons.source.defaultState;
-};
 
 export const CodeHighlight = ({
   children,

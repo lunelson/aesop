@@ -1,23 +1,8 @@
-import queryString from "query-string";
 import { useHotkeys } from "react-hotkeys-hook";
 
 import { ThemeState, AddonProps, ActionType } from "../../../shared/types";
 import config from "../get-config";
 import { Bulb } from "../icons";
-
-export const getQuery = (locationSearch: string) => {
-  const theme = queryString.parse(locationSearch).theme as string;
-  switch (theme) {
-    case ThemeState.Light:
-      return ThemeState.Light;
-    case ThemeState.Dark:
-      return ThemeState.Dark;
-    case ThemeState.Auto:
-      return ThemeState.Auto;
-    default:
-      return (import.meta as any).env.VITE_PUBLIC_AESOP_THEME as ThemeState;
-  }
-};
 
 export const Button = ({ globalState, dispatch }: AddonProps) => {
   const darkText = "Switch to dark theme.";
