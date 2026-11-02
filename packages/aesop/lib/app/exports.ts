@@ -14,6 +14,7 @@ import { useAesopContext } from "./src/context";
 
 export type {
   UserConfig,
+  ClientConfig,
   StoryDecorator,
   Args,
   ArgType,

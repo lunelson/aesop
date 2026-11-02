@@ -5,21 +5,27 @@ import { build } from "vite";
 import getBaseViteConfig from "./vite-base.js";
 
 /**
- * @param config {import("../shared/types").Config}
- * @param configFolder {string}
+ * @param {import("../shared/types").Config} config
+ * @param {string} configFolder
+ * @param {import("../shared/types").EntryData} [entryData]
  */
-const viteProd = async (config, configFolder) => {
+const viteProd = async (config, configFolder, entryData) => {
   /**
    * @type {import('vite').InlineConfig}
    */
-  const viteConfig = await getBaseViteConfig(config, configFolder, {
-    mode: config.mode || "production",
-    build: {
-      outDir: path.join(process.cwd(), config.outDir),
-      emptyOutDir: true,
-      chunkSizeWarningLimit: 2000,
+  const viteConfig = await getBaseViteConfig(
+    config,
+    configFolder,
+    {
+      mode: config.mode || "production",
+      build: {
+        outDir: path.join(process.cwd(), config.outDir),
+        emptyOutDir: true,
+        chunkSizeWarningLimit: 2000,
+      },
     },
-  });
+    entryData,
+  );
   await build(viteConfig);
 };
 

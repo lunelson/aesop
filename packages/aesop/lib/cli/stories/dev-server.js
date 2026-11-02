@@ -70,7 +70,7 @@ export default function devServerPlugin(config) {
         const files = await findStoryFiles(storyGlobs);
         let checksum;
         try {
-          const metaJson = getMetaJson(await discoverStories(storyGlobs));
+          const metaJson = getMetaJson(await discoverStories(storyGlobs, files));
           for (const story of Object.values(metaJson.stories)) {
             story.locStart = 0;
             story.locEnd = 0;

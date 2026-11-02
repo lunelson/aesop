@@ -1,4 +1,4 @@
-import { isAbsolute, join } from "path";
+import path from "path";
 
 import { loadConfigFromFile } from "vite";
 
@@ -6,34 +6,7 @@ import debug from "./debug.js";
 
 // vite.config.js paths are relative to the project root
 // but for aesop, the root is in a different package, so
-// we just magically fix it for the user
-// users can should use absolute paths in the config to be safe
-
-/**
- * @param publicDir {string | false}
- */
-const getPublicDir = (publicDir) => {
-  if (!publicDir) {
-    return false;
-  }
-  if (isAbsolute(publicDir)) {
-    return publicDir;
-  }
-  return join(process.cwd(), publicDir || "public");
-};
-
-/**
- * @param cacheDir {string | undefined}
- */
-const getCacheDir = (cacheDir) => {
-  if (!cacheDir) {
-    return join(process.cwd(), "node_modules/.vite");
-  }
-  if (isAbsolute(cacheDir)) {
-    return cacheDir;
-  }
-  return join(process.cwd(), cacheDir);
-};
+// we rebase them relative to the user's cwd.
 
 /**
  * Whether a plugin with this name is in the (possibly nested) plugin list.
@@ -49,39 +22,49 @@ const hasPlugin = (plugins = [], name) =>
   );
 
 /**
- * @param {import("vite").ConfigEnv["command"]} command
- * @param {string} mode
- * @param {string | undefined} viteConfig
+ * Pure decision: rebases user Vite config paths relative to `cwd` and
+ * detects React / tsconfig-paths plugins.
+ *
+ * @param {import("vite").UserConfig | undefined} loadedConfig
+ * @param {string} [cwd]
  */
-export default async (command, mode, viteConfig) => {
-  const userViteConfig = await loadConfigFromFile({ command, mode }, viteConfig).then(
-    (loaded) => loaded?.config,
-  );
-  if (!userViteConfig) {
-    return {
-      userViteConfig: /** @type {import("vite").UserConfig} */ ({}),
-      hasReactPlugin: false,
-      hasReactSwcPlugin: false,
-      hasTSConfigPathPlugin: false,
-    };
-  }
+export const resolveUserViteConfig = (loadedConfig = {}, cwd = process.cwd()) => {
+  /** @type {import("vite").UserConfig} */
+  const userViteConfig = {
+    ...loadedConfig,
+    publicDir:
+      loadedConfig.publicDir === false || loadedConfig.publicDir === ""
+        ? false
+        : path.resolve(cwd, loadedConfig.publicDir || "public"),
+    cacheDir: path.resolve(cwd, loadedConfig.cacheDir || "node_modules/.vite"),
+    envDir: loadedConfig.envDir === false ? false : path.resolve(cwd, loadedConfig.envDir || "."),
+    css: {
+      ...loadedConfig.css,
+      postcss:
+        typeof loadedConfig.css?.postcss === "string"
+          ? path.resolve(cwd, loadedConfig.css.postcss)
+          : (loadedConfig.css?.postcss ?? cwd),
+    },
+  };
 
-  debug(`user vite config loaded:`);
-  debug(userViteConfig);
-
-  if (userViteConfig.publicDir) {
-    userViteConfig.publicDir = getPublicDir(userViteConfig.publicDir);
-  }
-  if (userViteConfig.cacheDir) {
-    userViteConfig.cacheDir = getCacheDir(userViteConfig.cacheDir);
-  }
-
-  // detect the user's react and tsconfig-paths plugins so the
-  // defaults don't add them again
   return {
     userViteConfig,
     hasReactPlugin: hasPlugin(userViteConfig.plugins, "vite:react-babel"),
     hasReactSwcPlugin: hasPlugin(userViteConfig.plugins, "vite:react-swc"),
     hasTSConfigPathPlugin: hasPlugin(userViteConfig.plugins, "vite:tsconfig-paths"),
   };
+};
+
+/**
+ * @param {import("vite").ConfigEnv["command"]} command
+ * @param {string} mode
+ * @param {string | undefined} viteConfig
+ */
+export default async (command, mode, viteConfig) => {
+  const loaded = await loadConfigFromFile({ command, mode }, viteConfig).then((res) => res?.config);
+  if (loaded) {
+    debug(`user vite config loaded:`);
+    debug(loaded);
+  }
+  return resolveUserViteConfig(loaded);
 };

@@ -51,9 +51,10 @@ export const findStoryFiles = (stories) => glob(stories, { ignore: ["**/node_mod
  * Finds, parses and validates every story file. Throws on parse errors and
  * duplicate story IDs.
  * @param {import('../../../shared/types').Config["stories"]} stories
+ * @param {string[]} [files]
  */
-export const discoverStories = async (stories) => {
-  const entryData = await getEntryData(await findStoryFiles(stories));
+export const discoverStories = async (stories, files) => {
+  const entryData = await getEntryData(files ?? (await findStoryFiles(stories)));
   detectDuplicateStoryNames(entryData);
   return entryData;
 };

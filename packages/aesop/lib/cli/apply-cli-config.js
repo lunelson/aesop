@@ -18,6 +18,5 @@ export default async function applyCLIConfig({ config: configDir = ".aesop", the
   if (theme) loadedConfig.addons.theme.defaultState = theme;
   const config = merge(loadedConfig, params);
   debug(`Final config:\n${JSON.stringify(config, null, "  ")}`);
-  process.env["VITE_PUBLIC_AESOP_THEME"] = config.addons.theme.defaultState;
   return { configFolder, config };
 }

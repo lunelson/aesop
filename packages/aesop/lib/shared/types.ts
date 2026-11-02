@@ -197,10 +197,23 @@ export interface Story<P = {}> extends React.FC<P> {
 
 type ReactNodeWithoutObject = React.ReactElement | string | number | boolean | null | undefined;
 
+export type ClientConfig = Pick<
+  Config,
+  | "stories"
+  | "addons"
+  | "hotkeys"
+  | "defaultStory"
+  | "base"
+  | "mode"
+  | "i18n"
+  | "expandStoryTree"
+  | "storyOrder"
+>;
+
 export type GlobalProvider = React.FC<{
   globalState: GlobalState;
   dispatch: React.Dispatch<GlobalAction>;
-  config: Config;
+  config: ClientConfig;
   children: ReactNodeWithoutObject;
   storyMeta?: Meta;
 }>;

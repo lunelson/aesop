@@ -2,7 +2,6 @@
 
 import applyCLIConfig from "./apply-cli-config.js";
 import debug from "./debug.js";
-import getAppId from "./get-app-id.js";
 import viteDev from "./vite-dev.js";
 
 /**
@@ -10,7 +9,6 @@ import viteDev from "./vite-dev.js";
  */
 const serve = async (params = {}) => {
   debug("Starting serve command");
-  process.env["VITE_AESOP_APP_ID"] = getAppId();
   const { configFolder, config } = await applyCLIConfig(params);
   await viteDev(config, configFolder);
 };

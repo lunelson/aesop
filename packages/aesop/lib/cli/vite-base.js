@@ -32,14 +32,16 @@ export const projectReactAlias = (root = process.cwd()) => {
 };
 
 /**
- * @param aesopConfig {import("../shared/types").Config}
- * @param configFolder {string}
- * @param viteConfig {import('vite').InlineConfig}
+ * @param {import("../shared/types").Config} aesopConfig
+ * @param {string} configFolder
+ * @param {import('vite').InlineConfig} viteConfig
+ * @param {import("../shared/types").EntryData} [entryData]
  */
-const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig) => {
+const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig, entryData) => {
+  const isServe = !viteConfig.build;
   const { userViteConfig, hasReactPlugin, hasReactSwcPlugin, hasTSConfigPathPlugin } =
     await getUserViteConfig(
-      viteConfig.build ? "build" : "serve",
+      viteConfig.build && !viteConfig.preview ? "build" : "serve",
       viteConfig.mode || "production",
       aesopConfig.viteConfig,
     );
@@ -57,10 +59,6 @@ const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig) => {
   // vite-tsconfig-paths.
   const resolve = { tsconfigPaths: !hasTSConfigPathPlugin, alias: projectReactAlias() };
 
-  const storyEntries = (await findStoryFiles(aesopConfig.stories)).map((story) =>
-    path.join(process.cwd(), story),
-  );
-
   /**
    * @type {import('vite').InlineConfig}
    */
@@ -68,49 +66,41 @@ const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig) => {
     ...viteConfig,
     base: aesopConfig.base,
     configFile: false,
-    publicDir:
-      typeof userViteConfig.publicDir === "undefined"
-        ? path.join(process.cwd(), "public")
-        : userViteConfig.publicDir,
-    cacheDir: userViteConfig.cacheDir
-      ? userViteConfig.cacheDir
-      : path.join(process.cwd(), "node_modules/.vite"),
     root: getAppRoot(),
-    css: {
-      postcss:
-        userViteConfig.css && userViteConfig.css.postcss
-          ? userViteConfig.css.postcss
-          : process.cwd(),
-    },
-    envDir: userViteConfig.envDir ? userViteConfig.envDir : process.cwd(),
     resolve,
-    optimizeDeps: {
-      include: [
-        "react",
-        "react-dom",
-        "react-dom/client",
-        "react-hotkeys-hook",
-        "react/jsx-runtime",
-        "react/jsx-dev-runtime",
-        "react-inspector",
-        "classnames",
-        "debug",
-        "history",
-        "query-string",
-        "prism-react-renderer",
-        ...(inaesopMonorepo ? [] : ["@lunelson/aesop"]),
-      ],
-      entries: [
-        path.join(configFolder, "components.js"),
-        path.join(configFolder, "components.jsx"),
-        path.join(configFolder, "components.tsx"),
-        path.join(configFolder, "components.ts"),
-        ...storyEntries,
-      ],
-    },
+    ...(isServe
+      ? {
+          optimizeDeps: {
+            include: [
+              "react",
+              "react-dom",
+              "react-dom/client",
+              "react-hotkeys-hook",
+              "react/jsx-runtime",
+              "react/jsx-dev-runtime",
+              "react-inspector",
+              "classnames",
+              "debug",
+              "history",
+              "query-string",
+              "prism-react-renderer",
+              ...(inaesopMonorepo ? [] : ["@lunelson/aesop"]),
+            ],
+            entries: [
+              path.join(configFolder, "components.js"),
+              path.join(configFolder, "components.jsx"),
+              path.join(configFolder, "components.tsx"),
+              path.join(configFolder, "components.ts"),
+              ...(await findStoryFiles(aesopConfig.stories)).map((story) =>
+                path.join(process.cwd(), story),
+              ),
+            ],
+          },
+        }
+      : {}),
     // Story-format plugins (e.g. the removed MDX plugin, see CUTS.md) go here.
     plugins: [
-      aesopPlugin(aesopConfig, configFolder),
+      aesopPlugin(aesopConfig, configFolder, entryData),
       devServerPlugin(aesopConfig),
       !hasReactPlugin && !hasReactSwcPlugin && react(),
     ],
