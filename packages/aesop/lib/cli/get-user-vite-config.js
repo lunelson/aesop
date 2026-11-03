@@ -56,12 +56,11 @@ export const resolveUserViteConfig = (loadedConfig = {}, cwd = process.cwd()) =>
 };
 
 /**
- * @param {import("vite").ConfigEnv["command"]} command
- * @param {string} mode
+ * @param {import("vite").ConfigEnv} configEnv
  * @param {string | undefined} viteConfig
  */
-export default async (command, mode, viteConfig) => {
-  const loaded = await loadConfigFromFile({ command, mode }, viteConfig).then((res) => res?.config);
+export default async (configEnv, viteConfig) => {
+  const loaded = await loadConfigFromFile(configEnv, viteConfig).then((res) => res?.config);
   if (loaded) {
     debug(`user vite config loaded:`);
     debug(loaded);

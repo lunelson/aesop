@@ -39,10 +39,15 @@ export const projectReactAlias = (root = process.cwd()) => {
  */
 const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig, entryData) => {
   const isServe = !viteConfig.build;
+  // Preview passes `build` (for outDir) too; Vite runs it as `serve` with `isPreview`.
+  const isPreview = Boolean(viteConfig.preview);
   const { userViteConfig, hasReactPlugin, hasReactSwcPlugin, hasTSConfigPathPlugin } =
     await getUserViteConfig(
-      viteConfig.build && !viteConfig.preview ? "build" : "serve",
-      viteConfig.mode || "production",
+      {
+        command: viteConfig.build && !isPreview ? "build" : "serve",
+        mode: viteConfig.mode || "production",
+        isPreview,
+      },
       aesopConfig.viteConfig,
     );
 
