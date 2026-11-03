@@ -10,8 +10,7 @@ import {
 } from "../../shared/types";
 import debug from "./debug";
 
-export const history =
-  typeof document !== "undefined" ? createBrowserHistory() : (undefined as never);
+export const history = createBrowserHistory();
 export { Action } from "history";
 
 type UrlConfig = Pick<Config, "addons" | "defaultStory">;

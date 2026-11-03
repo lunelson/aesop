@@ -22,7 +22,7 @@ debug("Stories found", stories);
 const App = () => {
   const initialGlobalState = getUrlState(location.search, undefined, config);
   const [globalState, dispatch] = React.useReducer(reducer, initialGlobalState);
-  const prevGlobalStateRef = React.useRef<GlobalState>(initialGlobalState);
+  const prevGlobalStateRef = React.useRef<Partial<GlobalState>>({});
   const isPopRef = React.useRef(false);
   const [search, setSearch] = React.useState("");
 

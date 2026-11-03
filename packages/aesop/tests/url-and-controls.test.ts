@@ -1,9 +1,14 @@
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, test, vi } from "vite-plus/test";
 
 import { computeSearch, getHref, getUrlState } from "../lib/app/src/history";
 import { buildControls, mapControlProps } from "../lib/app/src/story/args-provider";
 import defaultConfig from "../lib/shared/default-config.js";
 import { ModeState, ThemeState } from "../lib/shared/types";
+
+vi.mock("history", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("history")>();
+  return { ...actual, createBrowserHistory: actual.createMemoryHistory };
+});
 
 const config = {
   ...defaultConfig,
