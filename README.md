@@ -181,6 +181,8 @@ export const Provider: GlobalProvider = ({ children, globalState }) => (
 );
 ```
 
+The Provider's `config` prop is the browser slice of the config, typed as the exported `ClientConfig`: `stories`, `addons`, `hotkeys`, `defaultStory`, `base`, `mode`, `i18n`, `expandStoryTree` and `storyOrder`. CLI-only fields such as `port` or `outDir` are not included, and the browser no longer fills in fallback defaults for them.
+
 ### Programmatic API
 
 ```js
