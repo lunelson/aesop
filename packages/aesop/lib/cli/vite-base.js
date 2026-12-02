@@ -10,7 +10,7 @@ import debug from "./debug.js";
 import getAppRoot from "./get-app-root.js";
 import getUserViteConfig from "./get-user-vite-config.js";
 import devServerPlugin from "./stories/dev-server.js";
-import { findStoryFiles } from "./stories/parse/get-entry-data.js";
+import { createStoryDiscovery } from "./stories/discovery.js";
 import aesopPlugin from "./stories/vite-plugin.js";
 
 /**
@@ -34,22 +34,16 @@ export const projectReactAlias = (root = process.cwd()) => {
 /**
  * @param {import("../shared/types").Config} aesopConfig
  * @param {string} configFolder
+ * @param {import('vite').ConfigEnv} configEnv how Vite will run this config
  * @param {import('vite').InlineConfig} viteConfig
- * @param {import("../shared/types").EntryData} [entryData]
+ * @param {import("../shared/types").EntryData} [entryData] stories the caller
+ *   already discovered
  */
-const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig, entryData) => {
-  const isServe = !viteConfig.build;
-  // Preview passes `build` (for outDir) too; Vite runs it as `serve` with `isPreview`.
-  const isPreview = Boolean(viteConfig.preview);
+const getBaseViteConfig = async (aesopConfig, configFolder, configEnv, viteConfig, entryData) => {
+  const isDev = configEnv.command === "serve" && !configEnv.isPreview;
   const { userViteConfig, hasReactPlugin, hasReactSwcPlugin, hasTSConfigPathPlugin } =
-    await getUserViteConfig(
-      {
-        command: viteConfig.build && !isPreview ? "build" : "serve",
-        mode: viteConfig.mode || "production",
-        isPreview,
-      },
-      aesopConfig.viteConfig,
-    );
+    await getUserViteConfig(configEnv, aesopConfig.viteConfig);
+  const discovery = createStoryDiscovery(aesopConfig.stories, entryData);
 
   debug("User provided @vite/plugin-react: %s", hasReactPlugin);
   debug("User provided @vite/plugin-react-swc: %s", hasReactSwcPlugin);
@@ -69,11 +63,12 @@ const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig, entryDat
    */
   const config = {
     ...viteConfig,
+    mode: configEnv.mode,
     base: aesopConfig.base,
     configFile: false,
     root: getAppRoot(),
     resolve,
-    ...(isServe
+    ...(isDev
       ? {
           optimizeDeps: {
             include: [
@@ -96,17 +91,15 @@ const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig, entryDat
               path.join(configFolder, "components.jsx"),
               path.join(configFolder, "components.tsx"),
               path.join(configFolder, "components.ts"),
-              ...(await findStoryFiles(aesopConfig.stories)).map((story) =>
-                path.join(process.cwd(), story),
-              ),
+              ...(await discovery.getFiles()).map((story) => path.join(process.cwd(), story)),
             ],
           },
         }
       : {}),
     // Story-format plugins (e.g. the removed MDX plugin, see CUTS.md) go here.
     plugins: [
-      aesopPlugin(aesopConfig, configFolder, entryData),
-      devServerPlugin(aesopConfig),
+      aesopPlugin(aesopConfig, configFolder, discovery),
+      devServerPlugin(aesopConfig, discovery),
       !hasReactPlugin && !hasReactSwcPlugin && react(),
     ],
   };

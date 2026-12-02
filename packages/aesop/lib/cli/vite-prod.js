@@ -16,8 +16,8 @@ const viteProd = async (config, configFolder, entryData) => {
   const viteConfig = await getBaseViteConfig(
     config,
     configFolder,
+    { command: "build", mode: config.mode || "production", isPreview: false },
     {
-      mode: config.mode || "production",
       build: {
         outDir: path.join(process.cwd(), config.outDir),
         emptyOutDir: true,

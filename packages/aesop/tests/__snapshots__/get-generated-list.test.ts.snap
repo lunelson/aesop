@@ -27,6 +27,7 @@ export let storySource = {
 };
 
 export const errorMessage = "";
+export const appId = "abc123";
 "
 `;
 
@@ -54,6 +55,7 @@ export let storySource = {
 };
 
 export const errorMessage = "";
+export const appId = "abc123";
 "
 `;
 
@@ -81,6 +83,7 @@ export let storySource = {
 };
 
 export const errorMessage = "";
+export const appId = "abc123";
 "
 `;
 
@@ -111,6 +114,7 @@ export let storySource = {
 };
 
 export const errorMessage = "";
+export const appId = "abc123";
 "
 `;
 
@@ -138,6 +142,7 @@ export let storySource = {
 };
 
 export const errorMessage = "";
+export const appId = "abc123";
 "
 `;
 
@@ -168,6 +173,7 @@ export let storySource = {
 };
 
 export const errorMessage = "";
+export const appId = "abc123";
 "
 `;
 
@@ -201,6 +207,7 @@ export let storySource = {
 };
 
 export const errorMessage = "";
+export const appId = "abc123";
 "
 `;
 
@@ -228,5 +235,6 @@ export let storySource = {
 };
 
 export const errorMessage = "";
+export const appId = "abc123";
 "
 `;
