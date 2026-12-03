@@ -48,15 +48,22 @@ Story IDs need to be unique.
 export const findStoryFiles = (stories) => glob(stories, { ignore: ["**/node_modules/**"] });
 
 /**
+ * Parses and validates the given story files. Throws on parse errors and
+ * duplicate story IDs.
+ * @param {string[]} files story file paths relative to the working directory
+ */
+export const parseStories = async (files) => {
+  const entryData = await getEntryData(files);
+  detectDuplicateStoryNames(entryData);
+  return entryData;
+};
+
+/**
  * Finds, parses and validates every story file. Throws on parse errors and
  * duplicate story IDs.
  * @param {import('../../../shared/types').Config["stories"]} stories
  */
-export const discoverStories = async (stories) => {
-  const entryData = await getEntryData(await findStoryFiles(stories));
-  detectDuplicateStoryNames(entryData);
-  return entryData;
-};
+export const discoverStories = async (stories) => parseStories(await findStoryFiles(stories));
 
 /**
  * @param {string[]} entries story file paths relative to `root`

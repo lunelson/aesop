@@ -13,17 +13,21 @@ import getBaseViteConfig from "./vite-base.js";
 const bundler = async (config, configFolder) => {
   const hmr =
     config.hmrHost || config.hmrPort ? { host: config.hmrHost, port: config.hmrPort } : undefined;
-  const viteConfig = await getBaseViteConfig(config, configFolder, {
-    mode: config.mode || "development",
-    server: {
-      host: config.host,
-      port: config.port,
-      hmr,
-      fs: {
-        allow: [searchForWorkspaceRoot(process.cwd()), getAppRoot()],
+  const viteConfig = await getBaseViteConfig(
+    config,
+    configFolder,
+    { command: "serve", mode: config.mode || "development", isPreview: false },
+    {
+      server: {
+        host: config.host,
+        port: config.port,
+        hmr,
+        fs: {
+          allow: [searchForWorkspaceRoot(process.cwd()), getAppRoot()],
+        },
       },
     },
-  });
+  );
   viteConfig.server = {
     ...viteConfig.server,
     open: resolveOpen(viteConfig.server?.open, config.open),

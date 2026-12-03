@@ -3,15 +3,16 @@ import type * as React from "react";
 import type {
   Args,
   ArgTypes,
+  ClientConfig,
   GlobalProvider,
   ParsedStoriesResult,
   SourceHeader,
 } from "../../../shared/types";
-import type { toClientConfig } from "./get-config-import.js";
 
 // Emitted by get-generated-list.js.
 declare module "virtual:generated-list" {
-  export const config: ReturnType<typeof toClientConfig>;
+  export const config: ClientConfig;
+  export const appId: string;
   export const errorMessage: string;
   export const args: Args;
   export const argTypes: ArgTypes;

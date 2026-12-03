@@ -1,8 +1,8 @@
 import path from "path";
 
+import { createStoryDiscovery } from "./discovery.js";
 import { RESOLVED_GENERATED_LIST_ID } from "./generate/generated-list-id.js";
 import { getMetaJson } from "./generate/get-meta-json.js";
-import { discoverStories, findStoryFiles } from "./parse/get-entry-data.js";
 
 /**
  * Static directory prefix of a glob, e.g. `src/**\/*.stories.tsx` -> `src`.
@@ -23,9 +23,10 @@ const globBase = (pattern) => {
  * starts or stops failing (the app then shows the error).
  *
  * @param {import("../../shared/types").Config} config
+ * @param {import("./discovery.js").StoryDiscovery} [discovery]
  * @returns {import("vite").Plugin}
  */
-export default function devServerPlugin(config) {
+export default function devServerPlugin(config, discovery = createStoryDiscovery(config.stories)) {
   const storyGlobs = Array.isArray(config.stories) ? config.stories : [config.stories];
 
   return {
@@ -37,13 +38,10 @@ export default function devServerPlugin(config) {
       server.middlewares.use(async (req, res, next) => {
         const url = (req.url ?? "/").split("?")[0];
         if (req.method === "GET" && url === `${base}meta.json`) {
-          try {
-            const metaJson = getMetaJson(await discoverStories(storyGlobs));
-            res.setHeader("Content-Type", "application/json; charset=utf-8");
-            res.end(JSON.stringify(metaJson));
-          } catch (error) {
-            next(error);
-          }
+          const { entryData, error } = await discovery.get();
+          if (!entryData) return next(error);
+          res.setHeader("Content-Type", "application/json; charset=utf-8");
+          res.end(JSON.stringify(getMetaJson(entryData)));
           return;
         }
         if (base !== "/" && req.method === "GET") {
@@ -66,23 +64,23 @@ export default function devServerPlugin(config) {
       if (config.noWatch) return;
 
       // locStart/locEnd changes alone should not force a full reload
-      const snapshot = async () => {
-        const files = await findStoryFiles(storyGlobs);
+      /** @param {import("./discovery.js").StoryDiscoveryResult} result */
+      const snapshot = ({ files, entryData, error }) => {
         let checksum;
-        try {
-          const metaJson = getMetaJson(await discoverStories(storyGlobs));
+        if (entryData) {
+          const metaJson = getMetaJson(entryData);
           for (const story of Object.values(metaJson.stories)) {
             story.locStart = 0;
             story.locEnd = 0;
           }
           checksum = JSON.stringify(metaJson);
-        } catch (error) {
+        } else {
           checksum = `error:${String(error)}`;
         }
         return { files: new Set(files.map((file) => path.resolve(file))), checksum };
       };
 
-      let current = await snapshot();
+      let current = snapshot(await discovery.get());
 
       /**
        * @param {"add" | "change" | "unlink"} event
@@ -90,7 +88,7 @@ export default function devServerPlugin(config) {
        */
       const onStoryFileEvent = async (event, file) => {
         if (event === "change" && !current.files.has(path.resolve(file))) return;
-        const next = await snapshot();
+        const next = snapshot(await discovery.refresh());
         const changed = next.checksum !== current.checksum;
         current = next;
         if (!changed) return;

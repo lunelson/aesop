@@ -6,8 +6,8 @@ import { performance } from "perf_hooks";
 
 import applyCLIConfig from "./apply-cli-config.js";
 import debug from "./debug.js";
-import getAppId from "./get-app-id.js";
 import getFolderSize from "./get-folder-size.js";
+import { printDiscoveryError } from "./stories/discovery.js";
 import { getMetaJsonString } from "./stories/generate/get-meta-json.js";
 import { discoverStories } from "./stories/parse/get-entry-data.js";
 import viteProd from "./vite-prod.js";
@@ -18,10 +18,12 @@ import viteProd from "./vite-prod.js";
 const build = async (params = {}) => {
   const startTime = performance.now();
   debug("Starting build command");
-  process.env["VITE_AESOP_APP_ID"] = getAppId();
   const { configFolder, config } = await applyCLIConfig(params);
-  await viteProd(config, configFolder);
-  const entryData = await discoverStories(config.stories);
+  const entryData = await discoverStories(config.stories).catch((error) => {
+    printDiscoveryError(error);
+    throw error;
+  });
+  await viteProd(config, configFolder, entryData);
   const jsonContent = getMetaJsonString(entryData);
   await fs.writeFile(path.join(process.cwd(), config.outDir, "meta.json"), jsonContent);
   console.log("✓  Meta.json successfully created.");

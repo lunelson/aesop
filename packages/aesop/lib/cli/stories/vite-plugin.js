@@ -4,23 +4,23 @@ import path from "path";
 import debugFactory from "debug";
 import { normalizePath } from "vite";
 
+import getAppId from "../get-app-id.js";
 import getAppRoot, { appModules } from "../get-app-root.js";
+import { createStoryDiscovery, printDiscoveryError } from "./discovery.js";
 import { GENERATED_LIST_ID, RESOLVED_GENERATED_LIST_ID } from "./generate/generated-list-id.js";
 import getGeneratedList, { getErrorList } from "./generate/get-generated-list.js";
-import { discoverStories } from "./parse/get-entry-data.js";
 
 const debug = debugFactory("aesop:vite");
 
-/** @param {unknown} message */
-const printError = (message) => console.error("\x1b[31m%s", message);
-
 /**
- * @param config {import("../../shared/types").Config}
- * @param configFolder {string}
+ * @param {import("../../shared/types").Config} config
+ * @param {string} configFolder
+ * @param {import("./discovery.js").StoryDiscovery} [discovery]
  * @returns {import("vite").Plugin}
  */
-function aesopPlugin(config, configFolder) {
+function aesopPlugin(config, configFolder, discovery = createStoryDiscovery(config.stories)) {
   const headHtmlPath = path.join(configFolder, "head.html");
+  const appId = getAppId();
   let isBuild = false;
   /** @type {Set<string>} module IDs of the story files the last discovery found */
   let storyFiles = new Set();
@@ -76,22 +76,20 @@ function aesopPlugin(config, configFolder) {
     async load(id) {
       if (id === RESOLVED_GENERATED_LIST_ID) {
         debug(`transforming: ${id}`);
-        try {
-          debug("Initial generation of the list");
-          const entryData = await discoverStories(config.stories);
-          storyFiles = new Set(
-            Object.values(entryData).map(({ sourcePath }) =>
-              normalizePath(path.resolve(sourcePath)),
-            ),
+        const { entryData, error } = await discovery.get();
+        if (!entryData) {
+          printDiscoveryError(error);
+          if (isBuild) throw error;
+          return getErrorList(
+            error instanceof Error ? error.message : String(error),
+            config,
+            appId,
           );
-          return getGeneratedList(entryData, configFolder, config);
-        } catch (e) {
-          printError("\nStory discovering failed:\n");
-          printError(e);
-          printError("\nMore info: https://github.com/lunelson/aesop#story-format");
-          if (isBuild) throw e;
-          return getErrorList(e instanceof Error ? e.message : String(e), config);
         }
+        storyFiles = new Set(
+          Object.values(entryData).map(({ sourcePath }) => normalizePath(path.resolve(sourcePath))),
+        );
+        return getGeneratedList(entryData, configFolder, config, appId);
       }
       return;
     },

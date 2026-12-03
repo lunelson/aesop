@@ -3,25 +3,12 @@ import { useHotkeys } from "react-hotkeys-hook";
 import { stories as unsortedStories, errorMessage } from "virtual:generated-list";
 
 import { storyIdToTitle } from "../../shared/story-id";
-import { ModeState, GlobalState, ActionType, ControlState } from "../../shared/types";
+import { ModeState, GlobalState, ActionType } from "../../shared/types";
 import AddonPanel from "./addon-panel";
-import { getQuery as getQueryControl } from "./addons/control";
-import { getQuery as getQueryMode } from "./addons/mode";
-import { getQuery as getQueryRtl } from "./addons/rtl";
-import { getQuery as getQuerySource } from "./addons/source";
-import { getQuery as getQueryTheme } from "./addons/theme";
-import { getQuery as getQueryWidth } from "./addons/width";
 import { Context } from "./context";
 import debug from "./debug";
 import config from "./get-config";
-import {
-  modifyParams,
-  history,
-  Action,
-  resetParams,
-  getQueryStory,
-  isQueryStorySet,
-} from "./history";
+import { Action, applyThemeToDocument, getUrlState, history, modifyParams } from "./history";
 import NoStories from "./no-stories";
 import NoStoriesError from "./no-stories-error";
 import reducer from "./reducer";
@@ -32,23 +19,11 @@ import Story from "./story/story";
 const stories = sortStories(Object.keys(unsortedStories), config.storyOrder);
 debug("Stories found", stories);
 
-const getUrlState = (search: string, globalState?: GlobalState): GlobalState => ({
-  theme: getQueryTheme(search),
-  mode: getQueryMode(search),
-  story: getQueryStory(search, config.defaultStory),
-  rtl: getQueryRtl(search),
-  source: getQuerySource(search),
-  width: getQueryWidth(search),
-  control: getQueryControl(search, globalState ? globalState.control : {}),
-  action: [],
-  controlInitialized: false,
-  hotkeys: true,
-});
-
 const App = () => {
-  const initialGlobalState = getUrlState(location.search);
+  const initialGlobalState = getUrlState(location.search, undefined, config);
   const [globalState, dispatch] = React.useReducer(reducer, initialGlobalState);
   const prevGlobalStateRef = React.useRef<Partial<GlobalState>>({});
+  const isPopRef = React.useRef(false);
   const [search, setSearch] = React.useState("");
 
   let customBackground = "";
@@ -89,15 +64,18 @@ const App = () => {
   const prevGlobalState = prevGlobalStateRef.current;
   React.useEffect(() => {
     debug("Global state update", globalState);
-    if (!isQueryStorySet(location.search)) {
-      modifyParams(globalState);
+    if (isPopRef.current) {
+      isPopRef.current = false;
+    } else {
+      const replace =
+        prevGlobalState.story === globalState.story && !prevGlobalState.controlInitialized;
+      modifyParams(globalState, config, replace);
     }
-    modifyParams(globalState);
     if (globalState.story !== prevGlobalState.story) {
       document.title = `${storyIdToTitle(globalState.story)} | Aesop`;
     }
     if (globalState.theme !== prevGlobalState.theme) {
-      document.documentElement.setAttribute("data-theme", globalState.theme);
+      applyThemeToDocument(globalState.theme);
     }
     if (globalState.rtl !== prevGlobalState.rtl) {
       if (globalState.rtl) {
@@ -120,22 +98,10 @@ const App = () => {
   React.useEffect(() => {
     const unlisten = history.listen(({ location, action }) => {
       if (action === Action.Pop) {
-        const controls: ControlState = {};
-        Object.keys(globalState.control).forEach((control) => {
-          const urlControl = getUrlState(location.search, globalState).control[control];
-          controls[control] = {
-            ...globalState.control[control],
-            value: urlControl ? urlControl.value : globalState.control[control].defaultValue,
-          };
-        });
-        const newState = getUrlState(location.search, globalState);
+        isPopRef.current = true;
         dispatch({
           type: ActionType.UpdateAll,
-          value: {
-            ...newState,
-            control: controls,
-            controlInitialized: globalState.story === newState.story ? true : false,
-          },
+          value: getUrlState(location.search, globalState, config),
         });
       }
     });
@@ -167,14 +133,6 @@ const App = () => {
         hotkeys={globalState.hotkeys}
         story={globalState.story}
         updateStory={(story) => {
-          resetParams();
-          // we need to strip the control state from the URL first
-          // so it doesn't leak into other stories with the same named controls
-          modifyParams({
-            ...globalState,
-            story,
-            control: {},
-          });
           dispatch({ type: ActionType.UpdateStory, value: story });
         }}
       />

@@ -2,6 +2,8 @@ import type { PrismTheme } from "prism-react-renderer";
 import type * as React from "react";
 import type { ServerOptions } from "vite";
 
+import type { toClientConfig } from "../cli/stories/generate/get-config-import.js";
+
 /** Deep partial of plain objects; arrays and functions are replaced whole, as in `merge`. */
 export type RecursivePartial<T> = T extends readonly unknown[] | ((...args: never[]) => unknown)
   ? T
@@ -197,10 +199,13 @@ export interface Story<P = {}> extends React.FC<P> {
 
 type ReactNodeWithoutObject = React.ReactElement | string | number | boolean | null | undefined;
 
+/** The browser's slice of the merged config; `toClientConfig` owns the keys. */
+export type ClientConfig = Pick<Config, keyof ReturnType<typeof toClientConfig>>;
+
 export type GlobalProvider = React.FC<{
   globalState: GlobalState;
   dispatch: React.Dispatch<GlobalAction>;
-  config: Config;
+  config: ClientConfig;
   children: ReactNodeWithoutObject;
   storyMeta?: Meta;
 }>;

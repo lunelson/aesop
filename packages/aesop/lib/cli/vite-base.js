@@ -10,7 +10,7 @@ import debug from "./debug.js";
 import getAppRoot from "./get-app-root.js";
 import getUserViteConfig from "./get-user-vite-config.js";
 import devServerPlugin from "./stories/dev-server.js";
-import { findStoryFiles } from "./stories/parse/get-entry-data.js";
+import { createStoryDiscovery } from "./stories/discovery.js";
 import aesopPlugin from "./stories/vite-plugin.js";
 
 /**
@@ -32,17 +32,18 @@ export const projectReactAlias = (root = process.cwd()) => {
 };
 
 /**
- * @param aesopConfig {import("../shared/types").Config}
- * @param configFolder {string}
- * @param viteConfig {import('vite').InlineConfig}
+ * @param {import("../shared/types").Config} aesopConfig
+ * @param {string} configFolder
+ * @param {import('vite').ConfigEnv} configEnv how Vite will run this config
+ * @param {import('vite').InlineConfig} viteConfig
+ * @param {import("../shared/types").EntryData} [entryData] stories the caller
+ *   already discovered
  */
-const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig) => {
+const getBaseViteConfig = async (aesopConfig, configFolder, configEnv, viteConfig, entryData) => {
+  const isDev = configEnv.command === "serve" && !configEnv.isPreview;
   const { userViteConfig, hasReactPlugin, hasReactSwcPlugin, hasTSConfigPathPlugin } =
-    await getUserViteConfig(
-      viteConfig.build ? "build" : "serve",
-      viteConfig.mode || "production",
-      aesopConfig.viteConfig,
-    );
+    await getUserViteConfig(configEnv, aesopConfig.viteConfig);
+  const discovery = createStoryDiscovery(aesopConfig.stories, entryData);
 
   debug("User provided @vite/plugin-react: %s", hasReactPlugin);
   debug("User provided @vite/plugin-react-swc: %s", hasReactSwcPlugin);
@@ -57,61 +58,48 @@ const getBaseViteConfig = async (aesopConfig, configFolder, viteConfig) => {
   // vite-tsconfig-paths.
   const resolve = { tsconfigPaths: !hasTSConfigPathPlugin, alias: projectReactAlias() };
 
-  const storyEntries = (await findStoryFiles(aesopConfig.stories)).map((story) =>
-    path.join(process.cwd(), story),
-  );
-
   /**
    * @type {import('vite').InlineConfig}
    */
   const config = {
     ...viteConfig,
+    mode: configEnv.mode,
     base: aesopConfig.base,
     configFile: false,
-    publicDir:
-      typeof userViteConfig.publicDir === "undefined"
-        ? path.join(process.cwd(), "public")
-        : userViteConfig.publicDir,
-    cacheDir: userViteConfig.cacheDir
-      ? userViteConfig.cacheDir
-      : path.join(process.cwd(), "node_modules/.vite"),
     root: getAppRoot(),
-    css: {
-      postcss:
-        userViteConfig.css && userViteConfig.css.postcss
-          ? userViteConfig.css.postcss
-          : process.cwd(),
-    },
-    envDir: userViteConfig.envDir ? userViteConfig.envDir : process.cwd(),
     resolve,
-    optimizeDeps: {
-      include: [
-        "react",
-        "react-dom",
-        "react-dom/client",
-        "react-hotkeys-hook",
-        "react/jsx-runtime",
-        "react/jsx-dev-runtime",
-        "react-inspector",
-        "classnames",
-        "debug",
-        "history",
-        "query-string",
-        "prism-react-renderer",
-        ...(inaesopMonorepo ? [] : ["@lunelson/aesop"]),
-      ],
-      entries: [
-        path.join(configFolder, "components.js"),
-        path.join(configFolder, "components.jsx"),
-        path.join(configFolder, "components.tsx"),
-        path.join(configFolder, "components.ts"),
-        ...storyEntries,
-      ],
-    },
+    ...(isDev
+      ? {
+          optimizeDeps: {
+            include: [
+              "react",
+              "react-dom",
+              "react-dom/client",
+              "react-hotkeys-hook",
+              "react/jsx-runtime",
+              "react/jsx-dev-runtime",
+              "react-inspector",
+              "classnames",
+              "debug",
+              "history",
+              "query-string",
+              "prism-react-renderer",
+              ...(inaesopMonorepo ? [] : ["@lunelson/aesop"]),
+            ],
+            entries: [
+              path.join(configFolder, "components.js"),
+              path.join(configFolder, "components.jsx"),
+              path.join(configFolder, "components.tsx"),
+              path.join(configFolder, "components.ts"),
+              ...(await discovery.getFiles()).map((story) => path.join(process.cwd(), story)),
+            ],
+          },
+        }
+      : {}),
     // Story-format plugins (e.g. the removed MDX plugin, see CUTS.md) go here.
     plugins: [
-      aesopPlugin(aesopConfig, configFolder),
-      devServerPlugin(aesopConfig),
+      aesopPlugin(aesopConfig, configFolder, discovery),
+      devServerPlugin(aesopConfig, discovery),
       !hasReactPlugin && !hasReactSwcPlugin && react(),
     ],
   };

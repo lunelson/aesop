@@ -1,4 +1,3 @@
-import queryString from "query-string";
 import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 import { stories } from "virtual:generated-list";
@@ -11,17 +10,6 @@ import { Modal } from "../ui";
 /** A story's `meta.width` in pixels: a number, or the name of a width option. */
 export const resolveMetaWidth = (width: KnownMeta["width"]): number =>
   typeof width === "number" ? width : (width && config.addons.width.options[width]) || 0;
-
-export const getQuery = (locationSearch: string) => {
-  const urlVal = queryString.parse(locationSearch).width;
-  let res = 0;
-  Object.keys(config.addons.width.options).forEach((key) => {
-    if (key === urlVal || parseInt(urlVal as string, 10) === config.addons.width.options[key]) {
-      res = config.addons.width.options[key];
-    }
-  });
-  return res !== 0 ? res : config.addons.width.defaultState;
-};
 
 export const Button = ({ globalState, dispatch }: AddonProps) => {
   const text = "Change the story viewport.";

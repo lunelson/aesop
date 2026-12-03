@@ -239,7 +239,7 @@ const NavigationSection = ({
                 <a
                   tabIndex={treeProps.id === selectedItemId ? 0 : -1}
                   ref={(element) => (treeItemRefs.current[treeProps.id] = element) as any}
-                  href={getHref({ story: treeProps.id })}
+                  href={getHref({ story: treeProps.id }, config)}
                   onKeyDown={(e) => story !== treeProps.id && onKeyDownFn(e, treeProps)}
                   onClick={(e) => {
                     if (!e.ctrlKey && !e.metaKey) {

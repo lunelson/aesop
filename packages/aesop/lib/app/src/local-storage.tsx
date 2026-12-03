@@ -1,12 +1,12 @@
+import { appId } from "virtual:generated-list";
+
 export type Settings = {
   appId?: string;
   sidebarWidth?: number;
 };
 
-// @ts-ignore
-const APP_ID = import.meta.env.VITE_AESOP_APP_ID;
-const storageKey = `aesop-settings-${APP_ID}`;
-const defaultValue = { appId: APP_ID };
+const storageKey = `aesop-settings-${appId}`;
+const defaultValue = { appId };
 
 export const updateSettings = (settings: Settings) => {
   const storageValue = localStorage.getItem(storageKey);

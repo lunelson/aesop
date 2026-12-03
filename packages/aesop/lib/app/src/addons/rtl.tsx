@@ -1,16 +1,8 @@
-import queryString from "query-string";
 import { useHotkeys } from "react-hotkeys-hook";
 
 import { AddonProps, ActionType } from "../../../shared/types";
 import config from "../get-config";
 import { Rtl } from "../icons";
-
-export const getQuery = (locationSearch: string) => {
-  const urlVal = queryString.parse(locationSearch).rtl;
-  if (urlVal === "true") return true;
-  if (urlVal === "false") return false;
-  return config.addons.rtl.defaultState;
-};
 
 export const Button = ({ dispatch, globalState }: AddonProps) => {
   const rtlText = "Switch text direction to right to left.";

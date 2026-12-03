@@ -1,20 +1,6 @@
-import queryString from "query-string";
-
 import { ModeState, AddonProps, ActionType } from "../../../shared/types";
 import config from "../get-config";
 import { Preview } from "../icons";
-
-export const getQuery = (locationSearch: string) => {
-  const mode = queryString.parse(locationSearch).mode as string;
-  switch (mode) {
-    case ModeState.Full:
-      return ModeState.Full;
-    case ModeState.Preview:
-      return ModeState.Preview;
-    default:
-      return config.addons.mode.defaultState;
-  }
-};
 
 export const Button = ({ dispatch }: AddonProps) => {
   const text = `Open fullscreen mode. Can be toggled by pressing ${config.hotkeys.fullscreen.join(

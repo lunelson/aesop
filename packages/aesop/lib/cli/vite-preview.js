@@ -11,17 +11,21 @@ import getBaseViteConfig from "./vite-base.js";
  * @param configFolder {string}
  */
 const vitePreview = async (config, configFolder) => {
-  const viteConfig = await getBaseViteConfig(config, configFolder, {
-    mode: config.mode || "production",
-    build: {
-      outDir: path.join(process.cwd(), config.outDir),
-      emptyOutDir: true,
+  const viteConfig = await getBaseViteConfig(
+    config,
+    configFolder,
+    { command: "serve", mode: config.mode || "production", isPreview: true },
+    {
+      build: {
+        outDir: path.join(process.cwd(), config.outDir),
+        emptyOutDir: true,
+      },
+      preview: {
+        host: config.previewHost,
+        port: config.previewPort,
+      },
     },
-    preview: {
-      host: config.previewHost,
-      port: config.previewPort,
-    },
-  });
+  );
   viteConfig.preview = {
     ...viteConfig.preview,
     open: resolveOpen(viteConfig.preview?.open ?? viteConfig.server?.open, config.open),

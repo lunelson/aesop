@@ -1,10 +1,10 @@
-import queryString from "query-string";
 import * as React from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 
 import type { AddonProps, ControlKind, ControlState } from "../../../shared/types";
 import { ActionType } from "../../../shared/types";
 import config from "../get-config";
+import { coerceString } from "../history";
 import { Controls } from "../icons";
 import { Modal } from "../ui";
 
@@ -31,70 +31,6 @@ const getInputValue = (target: HTMLInputElement, type?: ControlKind) => {
     default:
       return target.value;
   }
-};
-
-const coerceString = (value: string, options?: any[]) => {
-  if (options && options.some((option) => option === Number(value))) {
-    return Number(value);
-  }
-  const isBoolean = value === "true" || value === "false";
-  return isBoolean ? (value === "false" ? false : true) : value;
-};
-
-export const getQuery = (locationSearch: string, controlState: ControlState) => {
-  const params = queryString.parse(locationSearch);
-  const controls: { [key: string]: any } = {};
-  // we first need controls being initialized from stories so we know types
-  // before taking over from url
-  if (Object.keys(controlState).length === 0) {
-    return controlState;
-  }
-  Object.keys(params).forEach((paramKey) => {
-    if (paramKey.startsWith("arg-") && controlState[paramKey.split("-")[1]]) {
-      const keyParts = paramKey.split("-");
-      const argKey = keyParts[1];
-      const argValue = params[paramKey] as string;
-      const argType = controlState[argKey].type;
-      if (argType !== "action") {
-        let realValue: any = argValue;
-        switch (argType) {
-          case "string":
-            realValue = decodeURI(argValue);
-            break;
-          case "boolean":
-            realValue = argValue === "true";
-            break;
-          case "range":
-            realValue = parseFloat(argValue);
-            break;
-          case "number":
-            realValue = parseInt(argValue, 10);
-            break;
-          case "complex":
-            realValue = JSON.parse(decodeURI(argValue));
-            break;
-          case "radio":
-          case "inline-radio":
-          case "select":
-          case "background":
-            realValue = coerceString(decodeURI(argValue), controlState[argKey].options);
-            break;
-          case "inline-check":
-          case "multi-select":
-          case "check":
-            realValue = coerceString(JSON.parse(decodeURI(argValue)), controlState[argKey].options);
-            break;
-        }
-        controls[argKey] = {
-          value: realValue,
-          defaultValue: controlState[argKey].defaultValue,
-          description: controlState[argKey].description,
-          type: controlState[argKey].type,
-        };
-      }
-    }
-  });
-  return controls;
 };
 
 const Control = ({ controlKey, globalState, dispatch }: AddonProps & { controlKey: string }) => {
