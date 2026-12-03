@@ -39,6 +39,7 @@ vi.mock("../lib/cli/stories/parse/parse-source.js", async (importOriginal) => {
 const globCalls = () => vi.mocked(glob).mock.calls.length;
 const parseCalls = () => vi.mocked(parseSource).mock.calls.length;
 
+const origCwd = process.cwd();
 let dir: string;
 let storyFile: string;
 let aesopConfig: Config;
@@ -46,20 +47,21 @@ let aesopConfig: Config;
 beforeEach(() => {
   vi.mocked(glob).mockClear();
   vi.mocked(parseSource).mockClear();
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), "aesop-discovery-"));
+  dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "aesop-discovery-")));
+  process.chdir(dir);
   storyFile = path.join(dir, "a.stories.tsx");
   fs.writeFileSync(storyFile, "export const First = () => null;\n");
   fs.writeFileSync(path.join(dir, "vite.config.mjs"), "export default {};\n");
   aesopConfig = {
     ...defaultConfig,
-    // Story paths are relative to the working directory, as in the CLI.
-    stories: `${path.relative(process.cwd(), dir)}/*.stories.tsx`,
+    stories: "*.stories.tsx",
     viteConfig: path.join(dir, "vite.config.mjs"),
   };
 });
 
 afterEach(() => {
   vi.restoreAllMocks();
+  process.chdir(origCwd);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
