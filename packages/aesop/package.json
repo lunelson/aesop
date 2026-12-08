@@ -1,6 +1,6 @@
 {
   "name": "@lunelson/aesop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A Vite-native workbench for React components. Forked from Ladle.",
   "keywords": [
     "components",
