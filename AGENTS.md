@@ -43,8 +43,14 @@ back in. Add an entry when removing a feature; start there when restoring one.
 
 ## Releases
 
-`./release.sh` publishes to npm. Run it only when the user asks. The package's
-`prepack` script emits declarations into `packages/aesop/typings-for-build`
-whenever it is packed or published, and `publishConfig` in
-`packages/aesop/package.json` points the published types there; check the
-result with `vp pm pack`.
+Pushing a `v<version>` tag matching `packages/aesop/package.json` triggers
+`.github/workflows/release.yml`, which runs the full check/test/e2e suite,
+stages `@lunelson/aesop` on npm via OIDC Trusted Publishing with provenance
+(`npm stage publish --provenance`, `--tag next` for prerelease versions — then
+approve with 2FA on npmjs.com or via `npm stage approve`), and creates a GitHub
+Release with generated notes. `./release.sh` is for local dry-runs (`./release.sh --dry-run`)
+or the one-time bootstrap publish before configuring the Trusted Publisher on
+npmjs.com; run it only when the user asks. The package's `prepack` script emits
+declarations into `packages/aesop/typings-for-build` whenever it is packed or
+published, and `publishConfig` in `packages/aesop/package.json` points the
+published types there; check the result with `vp pm pack -- --dry-run`.

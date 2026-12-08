@@ -284,9 +284,6 @@ importers:
       tinyglobby:
         specifier: ^0.2.17
         version: 0.2.17
-      vite:
-        specifier: ^8.1.0
-        version: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.37.0)(yaml@2.9.0)
     devDependencies:
       '@types/debug':
         specifier: ^4.1.13
@@ -300,6 +297,9 @@ importers:
       react-dom:
         specifier: ^19.2.7
         version: 19.2.7(react@19.2.7)
+      vite:
+        specifier: ^8.1.0
+        version: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.37.0)(yaml@2.9.0)
 
   packages/example:
     dependencies:

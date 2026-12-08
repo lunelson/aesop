@@ -9,7 +9,7 @@ Requires Node 22.12+, React 18+ and runs on Vite 8.
 ## Quick start
 
 ```bash
-pnpm add -D @lunelson/aesop react react-dom
+pnpm add -D @lunelson/aesop vite react react-dom
 mkdir -p src
 echo "export const World = () => <p>Hey</p>;" > src/hello.stories.tsx
 pnpm aesop serve
